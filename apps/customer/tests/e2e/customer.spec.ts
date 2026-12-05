@@ -15,3 +15,98 @@ test("customer can search demo data and review basket", async ({ page }) => {
     page.getByLabel("Prescription image", { exact: true }),
   ).toBeDisabled();
 });
+
+test("mobile filters, area persistence and language controls work together", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Pain relief", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Demo Paracetamol 500", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Demo Amoxicillin 500", exact: true }),
+  ).toHaveCount(0);
+  await page.getByLabel("Maximum pack price").fill("1");
+  await expect(
+    page.getByText("No matches. Try a different search or clear a filter."),
+  ).toBeVisible();
+  await page.getByLabel("Area / pincode").selectOption("26.86,80.98");
+  await page.getByLabel("Search radius").selectOption("5");
+  await page.reload();
+  await expect(page.getByLabel("Area / pincode")).toHaveValue("26.86,80.98");
+  await expect(page.getByLabel("Search radius")).toHaveValue("5");
+  await page.getByRole("button", { name: "English / हिन्दी" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "hi");
+  await expect(
+    page.getByRole("heading", { name: "अपने पास दवाएँ खोजें" }),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(375);
+});
+
+test("scan-to-stock keeps ambiguous offers behind mandatory review", async ({
+  page,
+}) => {
+  const medicineId = "10000000-0000-4000-8000-000000000003";
+  await page.route("**/v1/scan/prescription/stock?*", async (route) => {
+    expect(new URL(route.request().url()).searchParams.get("radius_km")).toBe(
+      "10",
+    );
+    await route.fulfill({
+      headers: { "access-control-allow-origin": "*" },
+      json: {
+        scan_id: "test-scan",
+        rx_token: null,
+        warnings: [],
+        items: [
+          {
+            raw_text: "Amoxicillin 500",
+            parsed: { name: "Amoxicillin", strength: "500 mg" },
+            match: {
+              medicine_id: null,
+              confidence: 0.8,
+              candidates: [
+                {
+                  medicine_id: medicineId,
+                  brand: "Demo Amoxicillin 500",
+                  score: 0.8,
+                },
+              ],
+            },
+            needs_review: true,
+            in_stock: false,
+            offers: [],
+            candidate_offers: [
+              { medicine_id: medicineId, price: 42, distance_km: 1 },
+            ],
+          },
+        ],
+      },
+    });
+  });
+  await page.goto("/");
+  await page.getByLabel("I consent to image processing.").check();
+  await page.getByLabel("Prescription image", { exact: true }).setInputFiles({
+    name: "prescription.png",
+    mimeType: "image/png",
+    buffer: Buffer.from("mock image; the OCR API is stubbed for this test"),
+  });
+  await expect(
+    page.getByText("Top candidate’s offers — verify the match"),
+  ).toContainText("₹42");
+  const confirm = page.getByRole("button", { name: "Confirm reviewed list" });
+  await expect(confirm).toBeDisabled();
+  await page
+    .getByLabel("Catalog match for medicine 1")
+    .selectOption(medicineId);
+  await expect(confirm).toBeDisabled();
+  await page.getByLabel("I checked every medicine, strength and form.").check();
+  await confirm.click();
+  await expect(page.locator("#basket")).toContainText("Demo Amoxicillin 500");
+  await expect(page.locator("#basket")).toContainText(
+    "Rx: prescription review required",
+  );
+});
