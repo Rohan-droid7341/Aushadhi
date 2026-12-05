@@ -22,6 +22,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/catalog/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Search Catalog
+         * @description Search reference medicine records independently of pharmacy stock.
+         */
+        get: operations["search_catalog_v1_catalog_search_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/match": {
         parameters: {
             query?: never;
@@ -202,6 +222,35 @@ export interface components {
             brand: string;
             /** Score */
             score: number;
+        };
+        /** CatalogIngredient */
+        CatalogIngredient: {
+            /** Salt */
+            salt: string;
+            /** Strength */
+            strength: string;
+        };
+        /** CatalogMedicine */
+        CatalogMedicine: {
+            /**
+             * Medicine Id
+             * Format: uuid
+             */
+            medicine_id: string;
+            /** Brand */
+            brand: string;
+            /** Manufacturer */
+            manufacturer: string;
+            /** Strength */
+            strength: string;
+            /** Form */
+            form: string;
+            /** Pack Size */
+            pack_size: string;
+            /** Composition */
+            composition: components["schemas"]["CatalogIngredient"][];
+            /** Mrp */
+            mrp: number | null;
         };
         /** CheckResult */
         CheckResult: {
@@ -522,6 +571,38 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+        };
+    };
+    search_catalog_v1_catalog_search_get: {
+        parameters: {
+            query: {
+                q: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogMedicine"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

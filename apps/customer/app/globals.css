@@ -345,3 +345,8 @@ h4 {
   background: #fff;
   scroll-snap-align: start;
 }
+
+.catalog-name {
+  margin-top: 0;
+  font-size: 1.2rem;
+}

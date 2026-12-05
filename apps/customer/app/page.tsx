@@ -1,6 +1,7 @@
 // Owner: Rohan (P2 / customer home, review, basket and results journeys)
 "use client";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useEffect, useState, useRef } from "react";
 import {
   LUCKNOW,
@@ -111,6 +112,11 @@ export default function Home() {
   const t = copy[lang];
   const searchKey = JSON.stringify([query.trim(), category, location, retry]);
   const loadingSearch = searching && loadedSearch !== searchKey;
+
+  useEffect(() => {
+    const term = new URLSearchParams(window.location.search).get("q");
+    if (term) setQuery(term.slice(0, 100));
+  }, []);
 
   async function action(region: ActionRegion, work: () => Promise<void>) {
     if (actionLock.current) return;
@@ -437,6 +443,15 @@ export default function Home() {
           Sasta Dawa<span>{t.city}</span>
         </a>
         <p>{t.tagline}</p>
+        <Link
+          href={
+            query.trim()
+              ? `/catalog?q=${encodeURIComponent(query.trim())}`
+              : "/catalog"
+          }
+        >
+          {lang === "hi" ? "दवाओं की सूची" : "Medicine catalog"}
+        </Link>
         {(process.env.NEXT_PUBLIC_SHOP_URL || demo) && (
           <a
             href={

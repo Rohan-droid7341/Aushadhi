@@ -15,10 +15,15 @@ export const demo =
   process.env.NODE_ENV !== "production" &&
   process.env.NEXT_PUBLIC_USE_MOCKS !== "0";
 
-export async function api<T>(path: string, body?: unknown): Promise<T> {
+export async function api<T>(
+  path: string,
+  body?: unknown,
+  signal?: AbortSignal,
+): Promise<T> {
   const response = await fetch(
     `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"}${path}`,
     {
+      signal,
       method: body === undefined ? "GET" : "POST",
       headers:
         body instanceof FormData ? {} : { "Content-Type": "application/json" },

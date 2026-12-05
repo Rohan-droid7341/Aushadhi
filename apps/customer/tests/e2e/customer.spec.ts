@@ -206,3 +206,46 @@ test("OCR unavailability is shown alongside manual entry", async ({ page }) => {
     scan.getByRole("button", { name: "Confirm reviewed list" }),
   ).toHaveCount(0);
 });
+
+test("medicine catalog search opens reference details and links to pharmacy comparison", async ({
+  page,
+}) => {
+  await page.route("**/v1/catalog/search?*", async (route) => {
+    expect(new URL(route.request().url()).searchParams.get("q")).toBe(
+      "Augmentin 625",
+    );
+    await route.fulfill({
+      headers: { "access-control-allow-origin": "*" },
+      json: [
+        {
+          medicine_id: "0d4ff5dd-2c12-5961-8a18-257dedcb91df",
+          brand: "augmentin 625 duo tablet",
+          manufacturer: "Example manufacturer",
+          strength: "500 mg+125 mg",
+          form: "tablet",
+          pack_size: "strip of 10 tablets",
+          composition: [{ salt: "amoxycillin", strength: "500 mg" }],
+          mrp: 223.42,
+        },
+      ],
+    });
+  });
+  await page.goto("/");
+  await page.getByRole("searchbox").fill("Augmentin 625");
+  await page.getByRole("link", { name: "Medicine catalog" }).click();
+  await expect(
+    page.getByRole("heading", { name: "augmentin 625 duo tablet" }),
+  ).toBeVisible();
+  await page.getByText("Product details").click();
+  await expect(page.getByText("amoxycillin · 500 mg")).toBeVisible();
+  await expect(
+    page.getByText("Source-listed MRP per pack: ₹223.42"),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Check pharmacy offers" }).click();
+  await expect(page.getByRole("searchbox")).toHaveValue(
+    "augmentin 625 duo tablet",
+  );
+  await expect(
+    page.getByText("No matches. Try a different search or clear a filter."),
+  ).toBeVisible();
+});
