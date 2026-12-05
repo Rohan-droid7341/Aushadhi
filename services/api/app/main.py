@@ -1,0 +1,177 @@
+# Owner: Vaidick (P3 / FastAPI routes, observability, rate limiting)
+import logging
+import asyncio
+import time
+from collections import defaultdict, deque
+from contextlib import asynccontextmanager
+from uuid import UUID, uuid4
+
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from starlette.concurrency import run_in_threadpool
+from . import gemini, matching, repository, tokens
+from .config import settings
+from .models import (
+    Texts, BasketCheck, Optimize, Plans, Match, Scan, ScanItem, Strip,
+    CheckResult, Info, Explainer, ReservationInput, Reservation,
+)
+from .optimizer import optimize
+
+DISCLAIMER = "AI-generated educational information, not medical advice. Ask a doctor or pharmacist. No dosage advice."
+log = logging.getLogger("sasta.api")
+limits = defaultdict(deque)
+info_cache = {}
+
+
+@asynccontextmanager
+async def lifespan(app):
+    settings().validate_runtime()
+    async def expiry_worker():
+        while True:
+            try:
+                await run_in_threadpool(repository.query, "select public.expire_reservations()", write=True)
+            except HTTPException:
+                log.warning('{"event":"reservation_expiry_failed"}')
+            await asyncio.sleep(30)
+    worker = None
+    if settings().enable_reservations and not settings().use_demo_data:
+        worker = asyncio.create_task(expiry_worker())
+    try:
+        yield
+    finally:
+        if worker:
+            worker.cancel()
+            try:
+                await worker
+            except asyncio.CancelledError:
+                pass
+
+
+app = FastAPI(title="Sasta Dawa Intelligence API", version="1.0.0", lifespan=lifespan)
+app.add_middleware(CORSMiddleware, allow_origins=settings().cors_origins.split(","),
+                   allow_methods=["GET", "POST"], allow_headers=["Content-Type", "Authorization"])
+
+
+@app.middleware("http")
+async def observe(request: Request, call_next):
+    started = time.monotonic()
+    request_id = uuid4().hex
+    # Trust the connection address, not client-supplied forwarding headers.
+    host = request.client.host if request.client else "unknown"
+    bucket = limits[host]
+    while bucket and bucket[0] < started-60:
+        bucket.popleft()
+    if len(bucket) >= 60:
+        return JSONResponse({"detail": "Rate limit exceeded"}, 429, headers={"Retry-After": "60"})
+    bucket.append(started)
+    if len(limits) > 10000:
+        for key in list(limits):
+            if not limits[key] or limits[key][-1] < started-60:
+                del limits[key]
+    response = await call_next(request)
+    response.headers["X-Request-ID"] = request_id
+    response.headers["Cache-Control"] = "no-store"
+    log.info('{"request_id":"%s","method":"%s","status":%s,"latency_ms":%.2f}',
+             request_id, request.method, response.status_code, (time.monotonic()-started)*1000)
+    return response
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok", "mode": "demo" if settings().use_demo_data else "live"}
+
+
+@app.post("/v1/match", response_model=list[Match])
+def match_texts(body: Texts):
+    if any(len(t) > 300 for t in body.texts):
+        raise HTTPException(422, "Each medicine text must be at most 300 characters")
+    data = repository.catalog()
+    return [matching.match(text, data) for text in body.texts]
+
+
+UPLOAD_SCHEMA = {"requestBody": {"required": True, "content": {"multipart/form-data": {
+    "schema": {"type": "object", "properties": {"image": {"type": "string", "format": "binary"}},
+               "required": ["image"]}}}}}
+
+
+@app.post("/v1/scan/prescription", response_model=Scan, openapi_extra=UPLOAD_SCHEMA)
+async def scan_prescription(request: Request):
+    parsed = await gemini.extract(request)
+    data = await run_in_threadpool(repository.catalog)
+    items = []
+    for item in parsed:
+        text = " ".join(t for t in (item.name, item.strength, item.form) if t)
+        result = matching.match(text, data)
+        items.append(ScanItem(raw_text=text, parsed=item, match=result, needs_review=result.medicine_id is None))
+    covered = [i.match.medicine_id for i in items if i.match.medicine_id]
+    return Scan(scan_id=uuid4().hex, items=items,
+                warnings=["Review every medicine before continuing. A scan is not clinical verification."],
+                rx_token=tokens.issue(covered) if covered else None)
+
+
+@app.post("/v1/scan/strip", response_model=Strip, openapi_extra=UPLOAD_SCHEMA)
+async def scan_strip(request: Request):
+    parsed = await gemini.extract(request)
+    data = await run_in_threadpool(repository.catalog)
+    results = [matching.match(" ".join(t for t in (p.name, p.strength, p.form) if t), data) for p in parsed]
+    return Strip(candidates=sorted([c for r in results for c in r.candidates], key=lambda c: -c.score)[:5])
+
+
+@app.post("/v1/basket/check", response_model=CheckResult)
+def basket_check(body: BasketCheck):
+    groups = defaultdict(list)
+    rx = []
+    for mid in dict.fromkeys(body.medicine_ids):
+        m = repository.medicine(mid)
+        groups[m["salt_key"]].append(mid)
+        if m["rx_required"]:
+            rx.append(mid)
+    return {"duplicate_salt": [{"salt_key": k, "medicine_ids": v} for k, v in groups.items() if len(v)>1],
+            "rx_required": rx}
+
+
+@app.post("/v1/basket/optimize", response_model=Plans)
+def basket_optimize(body: Optimize):
+    data = repository.catalog()
+    known = {str(m["medicine_id"]) for m in data}
+    if any(str(i.medicine_id) not in known for i in body.items):
+        raise HTTPException(404, "Unknown medicine")
+    rows = repository.candidates([i.medicine_id for i in body.items], body.lat, body.lng, body.radius_km)
+    return Plans(plans=optimize(body, rows, data))
+
+
+@app.get("/v1/medicines/{id}/info", response_model=Info)
+async def medicine_info(id: UUID):
+    medicine = await run_in_threadpool(repository.medicine, id)
+    if medicine["rx_required"]:
+        raise HTTPException(403, "AI medicine information is available only for OTC medicines")
+    cached = info_cache.get(str(id)) or await run_in_threadpool(repository.cached_info, id)
+    if cached:
+        return Info(**{k: cached[k] for k in ("uses", "side_effects", "precautions", "source")},
+                    generated_at=str(cached["generated_at"]), disclaimer=DISCLAIMER,
+                    reviewed=cached.get("reviewed", False))
+    generated = await gemini.information(medicine)
+    generated.update(source=f"AI-generated: {settings().gemini_model}", generated_at=repository.now())
+    await run_in_threadpool(repository.save_info, id, generated, settings().gemini_model)
+    info_cache[str(id)] = generated
+    return Info(**generated, disclaimer=DISCLAIMER)
+
+
+@app.get("/v1/medicines/{id}/generic-explainer", response_model=Explainer)
+def generic_explainer(id: UUID):
+    repository.medicine(id)
+    return Explainer(why_same=["Alternatives are grouped by normalized salt, strength and dosage form.",
+                              "Brand, packaging and inactive ingredients can differ."],
+                     ask_your_pharmacist=["Is this formulation suitable for my prescription?",
+                                          "Check with a doctor or pharmacist before switching. Never auto-substitute."])
+
+
+@app.post("/v1/reservations", response_model=Reservation)
+def reservations(body: ReservationInput):
+    if not settings().enable_reservations:
+        raise HTTPException(404, "Reservations are disabled")
+    medicine = repository.medicine(body.medicine_id)
+    if medicine["rx_required"]:
+        tokens.verify(body.rx_token, body.medicine_id)
+    return repository.reserve(body)

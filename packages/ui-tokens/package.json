@@ -1,0 +1,10 @@
+{
+  "_owner": "Rohan (P2 / design system)",
+  "name": "@sasta/ui-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./tailwind.config.ts"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "_owner": "Vinayak (P4 / shop portal)",
+  "name": "@sasta/shop",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 3001",
+    "build": "next build",
+    "start": "next start --port 3001",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@sasta/contracts": "*",
+    "@sasta/ui-tokens": "*",
+    "@supabase/supabase-js": "^2.80.0",
+    "next": "^15.5.12",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "papaparse": "^5.5.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/papaparse": "^5.3.16",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0"
+  }
+}

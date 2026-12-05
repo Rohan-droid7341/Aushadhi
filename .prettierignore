@@ -1,0 +1,11 @@
+# Owner: Shared — Anjali (P1 / tooling)
+node_modules
+.next
+package-lock.json
+docs/repository-files.md
+packages/contracts/openapi.yaml
+packages/contracts/src/api.generated.ts
+supabase/migrations
+*.sql
+*.py
+.venv

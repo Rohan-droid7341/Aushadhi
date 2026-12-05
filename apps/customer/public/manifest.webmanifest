@@ -1,0 +1,17 @@
+{
+  "_owner": "Rohan (P2 / installable customer shell)",
+  "name": "Sasta Dawa",
+  "short_name": "Sasta Dawa",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f8f3",
+  "theme_color": "#146c43",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

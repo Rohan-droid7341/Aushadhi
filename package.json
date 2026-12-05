@@ -1,0 +1,41 @@
+{
+  "_owner": "Shared — Anjali (P1 / platform maintainer)",
+  "name": "sasta-dawa",
+  "version": "0.1.0",
+  "private": true,
+  "overrides": {
+    "postcss": "^8.5.34"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n customer,shop \"npm run dev -w @sasta/customer\" \"npm run dev -w @sasta/shop\"",
+    "build": "npm run build -w @sasta/customer && npm run build -w @sasta/shop",
+    "lint": "eslint apps packages && prettier --check .",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "tsx --test apps/*/tests/*.test.ts",
+    "test:e2e": "playwright test",
+    "format": "prettier --write .",
+    "db:prepare": "python3 scripts/prepare_migrations.py",
+    "db:start": "npm run db:prepare && supabase start",
+    "db:reset": "npm run db:prepare && supabase db reset",
+    "contracts": "python3 scripts/export_contracts.py",
+    "docs:files": "python3 scripts/repository_files.py"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^22.19.0",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "^15.5.12",
+    "prettier": "^3.6.2",
+    "supabase": "^2.58.5",
+    "openapi-typescript": "^7.10.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.0"
+  }
+}

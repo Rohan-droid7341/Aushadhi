@@ -1,0 +1,16 @@
+# Owner: Shared — Anjali (P1 / build context); Vaidick (P3 / API image)
+.git
+.env
+**/.env.local
+node_modules
+**/node_modules
+.venv
+**/.next
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/.hypothesis
+**/*.egg-info
+test-results
+playwright-report
+docs/repository-files.md

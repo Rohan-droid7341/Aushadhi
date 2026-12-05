@@ -1,0 +1,131 @@
+/* Owner: Vinayak (P4 / keyboard-first shop and 80 mm invoice styles) */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f4f7f5;
+  color: #152c21;
+  font:
+    18px/1.5 Arial,
+    sans-serif;
+}
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 24px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+h1 {
+  font-size: 28px;
+}
+small {
+  display: block;
+  font-size: 16px;
+  font-weight: normal;
+}
+section,
+details,
+aside {
+  background: white;
+  border: 1px solid #ccd8d0;
+  border-radius: 12px;
+  padding: 24px;
+  margin: 20px 0;
+}
+form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+  align-items: end;
+}
+label {
+  display: block;
+  margin: 8px 0;
+}
+input,
+select,
+button {
+  font: inherit;
+  padding: 12px;
+  border-radius: 6px;
+  min-height: 48px;
+}
+input,
+select {
+  width: 100%;
+  border: 1px solid #718679;
+  background: white;
+}
+button {
+  background: #146c43;
+  color: white;
+  border: 0;
+  margin: 4px;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+button[aria-pressed="true"] {
+  background: #8b4300;
+}
+:focus-visible {
+  outline: 3px solid #b66000;
+  outline-offset: 3px;
+}
+.error {
+  color: #8b180f;
+  background: #ffe5e3;
+  padding: 16px;
+}
+.table {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+  padding: 12px;
+}
+footer {
+  padding: 32px 0;
+  font-size: 14px;
+}
+@media print {
+  @page {
+    size: 80mm auto;
+    margin: 4mm;
+  }
+  body {
+    background: white;
+    font-size: 10pt;
+  }
+  main {
+    padding: 0;
+    width: 72mm;
+  }
+  main > :not(#invoice) {
+    display: none !important;
+  }
+  #invoice {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    width: 72mm;
+  }
+  #invoice button {
+    display: none;
+  }
+}
