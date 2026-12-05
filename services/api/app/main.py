@@ -83,8 +83,11 @@ async def observe(request: Request, call_next):
     while bucket and bucket[0] < started-60:
         bucket.popleft()
     if len(bucket) >= 60:
+        log.info('{"request_id":"%s","method":"%s","status":429,"latency_ms":%.2f}',
+                 request_id, request.method, (time.monotonic()-started)*1000)
         return JSONResponse({"detail": "Rate limit exceeded"}, 429,
-                            headers={"Retry-After": "60", "X-Request-ID": request_id})
+                            headers={"Retry-After": "60", "X-Request-ID": request_id,
+                                     "Cache-Control": "no-store"})
     bucket.append(started)
     if len(limits) > 10000:
         for key in list(limits):
@@ -95,7 +98,9 @@ async def observe(request: Request, call_next):
     except Exception:
         log.exception('{"request_id":"%s","method":"%s","status":500,"latency_ms":%.2f}',
                       request_id, request.method, (time.monotonic()-started)*1000)
-        raise
+        # Never leak internals; still return the correlation ID for support.
+        return JSONResponse({"detail": "Internal server error"}, 500,
+                            headers={"X-Request-ID": request_id, "Cache-Control": "no-store"})
     response.headers["X-Request-ID"] = request_id
     response.headers["Cache-Control"] = "no-store"
     log.info('{"request_id":"%s","method":"%s","status":%s,"latency_ms":%.2f}',

@@ -93,8 +93,17 @@ def test_plans_are_disjoint_and_balanced_respects_appendix_b(qty):
 def test_matching_normalizes_pharmacy_shorthand_and_strength_units():
     assert matching.normalize("Tab. 500 MG") == "tablet 500 mg"
     assert matching.strengths("500 mg") == matching.strengths("500MG") == {"500mg"}
-    assert matching.strengths("250 mcg") == {"250ug"}
+    assert matching.strengths("250 mcg") == matching.strengths("250 µg") == {"250ug"}
     assert matching.requested_forms("1 TAB") == {"tablet"}
+
+
+def test_matching_keeps_uncertainty_and_non_latin_text():
+    single = [{"medicine_id": UUID(MID), "brand": "Demo Paracetamol 500", "generic_name": "Paracetamol",
+               "composition": [{"salt": "paracetamol"}], "strength": "500 mg", "form": "tablet"}]
+    assert matching.match("Demo Paracetamol 500", single).medicine_id == UUID(MID)
+    # The "?" must be the reason for not selecting, not a low score.
+    assert matching.match("?Demo Paracetamol 500", single).medicine_id is None
+    assert matching.normalize("पैरासिटामोल 500") != ""
 
 
 def test_basket_check_groups_salts_and_flags_rx():
@@ -209,3 +218,43 @@ def test_rate_limit_response_carries_request_id():
         assert response.headers["X-Request-ID"]
     finally:
         limits.clear()
+
+
+def test_success_response_carries_request_id_and_no_store():
+    response = client.get("/health")
+    assert response.status_code == 200
+    assert response.headers["X-Request-ID"]
+    assert response.headers["Cache-Control"] == "no-store"
+
+
+def test_input_validation_and_error_paths():
+    # Malformed / out-of-range request bodies are rejected by the contract models.
+    assert client.post("/v1/match", json={"texts": []}).status_code == 422
+    assert client.post("/v1/match", json={"texts": ["x"*301]}).status_code == 422
+    assert client.post("/v1/basket/check", json={"medicine_ids": []}).status_code == 422
+    assert client.post("/v1/basket/optimize", json={"items": [], "lat": 0, "lng": 0}).status_code == 422
+    assert client.post("/v1/basket/optimize",
+                       json={"items": [{"medicine_id": MID, "qty": 1}], "lat": 91, "lng": 0}).status_code == 422
+    assert client.post("/v1/basket/optimize",
+                       json={"items": [{"medicine_id": "00000000-0000-4000-8000-000000000000", "qty": 1}],
+                             "lat": 0, "lng": 0}).status_code == 404
+    # Rx-gated AI information and disabled reservations.
+    assert client.get(f"/v1/medicines/{RX_ID}/info").status_code == 403
+    assert client.get(f"/v1/medicines/{MID}/generic-explainer").status_code == 200
+
+    # Upload guardrails: content type, size, image signature and the image field.
+    assert client.post("/v1/scan/prescription", content=b"x",
+                       headers={"content-type": "application/json"}).status_code == 415
+    assert client.post("/v1/scan/prescription",
+                       files={"image": ("x.gif", b"GIF89a", "image/gif")}).status_code == 415
+    assert client.post("/v1/scan/prescription",
+                       files={"other": ("x.png", b"\x89PNG\r\n\x1a\n", "image/png")}).status_code == 422
+
+
+def test_partial_plan_lists_missing_items_instead_of_inventing_offers():
+    request = Optimize(items=[{"medicine_id": MID, "qty": 1}], lat=0, lng=0, radius_km=1)
+    plans = optimize(request, [], repository.catalog())
+    partial = next(plan for plan in plans if plan.plan_id == "partial")
+    assert [str(mid) for mid in partial.missing] == [MID]
+    assert partial.stores == []
+    assert partial.total == 0

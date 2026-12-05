@@ -12,21 +12,22 @@ ABBREVIATIONS = {
     "oint": "ointment", "dt": "tablet", "md": "tablet",
 }
 FORMS = {
-    "tablet": ("tablet", "tab", "dt", "md"),
-    "capsule": ("capsule", "cap"),
-    "syrup": ("syrup", "syp", "syr"),
-    "suspension": ("suspension", "susp"),
-    "injection": ("injection", "inj"),
-    "ointment": ("ointment", "oint"),
-    "cream": ("cream",),
+    "tablet": ("tablet", "tablets", "tab", "tabs", "dt", "md"),
+    "capsule": ("capsule", "capsules", "cap", "caps"),
+    "syrup": ("syrup", "syrups", "syp", "syr"),
+    "suspension": ("suspension", "suspensions", "susp"),
+    "injection": ("injection", "injections", "inj"),
+    "ointment": ("ointment", "ointments", "oint"),
+    "cream": ("cream", "creams"),
     "drops": ("drops", "drop"),
 }
-STRENGTH = re.compile(r"\d+(?:\.\d+)?\s*(?:mg|mcg|ug|g|ml|iu|%)", re.I)
+STRENGTH = re.compile(r"\d+(?:\.\d+)?\s*(?:mg|mcg|µg|μg|ug|g|ml|iu|%)", re.I)
 
 
 def normalize(text):
     text = unicodedata.normalize("NFKC", str(text or "")).lower()
-    text = re.sub(r"[^a-z0-9%.]+", " ", text)
+    # Keep letters from any script (Hindi is in scope) plus decimals and percent.
+    text = re.sub(r"[^\w%.]+", " ", text)
     words = [ABBREVIATIONS.get(word.strip("."), word.strip(".")) for word in text.split()]
     return " ".join(words).strip()
 
@@ -35,7 +36,9 @@ def strengths(text):
     """Canonical strength tokens, unit-normalised so text and catalog agree."""
     found = set()
     for token in STRENGTH.findall(str(text or "")):
-        token = token.replace(" ", "").lower().replace("mcg", "ug").replace("µg", "ug")
+        token = token.replace(" ", "").lower()
+        for micro in ("mcg", "µg", "μg"):
+            token = token.replace(micro, "ug")
         found.add(token)
     return found
 
@@ -46,22 +49,37 @@ def requested_forms(text):
             if any(re.search(rf"\b{re.escape(alias)}\b", text) for alias in aliases)}
 
 
+def prepare(catalog):
+    """Pre-normalize a catalog once (the eval harness reuses it across lines)."""
+    prepared = []
+    for medicine in catalog:
+        names = [medicine.get("brand"), medicine.get("generic_name")]
+        names += [part.get("salt") for part in medicine.get("composition") or []]
+        prepared.append((
+            medicine,
+            [normalize(name) for name in names if name],
+            strengths(medicine.get("strength")),
+            medicine.get("form"),
+        ))
+    return prepared
+
+
 def match(text, catalog):
+    return match_prepared(text, prepare(catalog))
+
+
+def match_prepared(text, prepared):
+    uncertain = "?" in str(text)
     text = normalize(text)
     want_strengths = strengths(text)
     want_forms = requested_forms(text)
     ranked = []
-    for medicine in catalog:
-        # Compare against every name the medicine is known by, not just the brand.
-        names = [medicine.get("brand"), medicine.get("generic_name")]
-        names += [part.get("salt") for part in medicine.get("composition") or []]
-        names = [normalize(name) for name in names if name]
+    for medicine, names, have_strengths, form in prepared:
         score = max((WRatio(text, name) for name in names), default=0) / 100
 
-        have_strengths = strengths(medicine.get("strength"))
         if want_strengths and have_strengths and not (want_strengths & have_strengths):
             score = min(score, 0.49)  # a strength conflict can never be confident
-        if want_forms and medicine.get("form") not in want_forms:
+        if want_forms and form not in want_forms:
             score = min(score, 0.49)
 
         if score >= 0.35:
@@ -71,7 +89,9 @@ def match(text, catalog):
     ranked = ranked[:5]
     confidence = ranked[0].score if ranked else 0
     margin = confidence - ranked[1].score if len(ranked) > 1 else confidence
+    # An exact unique name wins even when a similar sibling exists.
+    exact = bool(ranked) and confidence == 1.0 and (len(ranked) == 1 or ranked[1].score < 1.0)
     # Never auto-select an ambiguous or explicitly uncertain ("?") reading.
-    confident = confidence >= 0.90 and margin >= 0.08 and "?" not in text
+    confident = (exact or (confidence >= 0.90 and margin >= 0.05)) and not uncertain
     return Match(medicine_id=ranked[0].medicine_id if confident else None,
                  candidates=ranked, confidence=confidence)
