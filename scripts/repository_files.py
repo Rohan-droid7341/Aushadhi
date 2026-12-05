@@ -6,14 +6,14 @@ ROOT = Path(__file__).resolve().parents[1]
 excluded = {
     ".git", "node_modules", ".next", ".venv", "__pycache__", ".pytest_cache",
     ".ruff_cache", ".temp", "test-results", "playwright-report",
-    ".hypothesis",
+    ".hypothesis", ".agents", "data", "data_out",
 }
 out = ROOT / "docs/repository-files.md"
 files = sorted(
     p for p in ROOT.rglob("*")
     if p.is_file() and not any(part in excluded for part in p.relative_to(ROOT).parts)
     and not any(part.endswith(".egg-info") for part in p.parts)
-    and p != out and p.name not in {".env", ".env.local"}
+    and p != out and p.name not in {".env", ".env.local", "skills-lock.json"}
     and not p.name.endswith((".pyc", ".tsbuildinfo"))
     and "supabase/migrations" not in str(p)
 )
