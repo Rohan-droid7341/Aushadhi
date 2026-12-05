@@ -10,11 +10,11 @@ from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
-from . import ai, matching, repository, tokens
+from . import ai, catalog, matching, repository, tokens
 from .config import settings
 from .models import (
     Texts, BasketCheck, Optimize, Plans, Match, Scan, ScanItem, ScanStock, ScanStockItem, StockOffer, Strip,
-    CheckResult, Info, Explainer, ReservationInput, Reservation,
+    CheckResult, Info, Explainer, ReservationInput, Reservation, CatalogMedicine,
 )
 from .optimizer import optimize
 
@@ -111,6 +111,18 @@ async def observe(request: Request, call_next):
 @app.get("/health")
 def health():
     return {"status": "ok", "mode": "demo" if settings().use_demo_data else "live"}
+
+
+@app.get("/v1/catalog/search", response_model=list[CatalogMedicine])
+def search_catalog(
+    q: str = Query(min_length=2, max_length=100),
+    limit: int = Query(default=20, ge=1, le=50),
+):
+    """Search reference medicine records independently of pharmacy stock."""
+    try:
+        return catalog.search(q, limit)
+    except FileNotFoundError as exc:
+        raise HTTPException(503, "Reference medicine catalog is unavailable") from exc
 
 
 @app.post("/v1/match", response_model=list[Match])

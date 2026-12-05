@@ -22,6 +22,64 @@
         }
       }
     },
+    "/v1/catalog/search": {
+      "get": {
+        "summary": "Search Catalog",
+        "description": "Search reference medicine records independently of pharmacy stock.",
+        "operationId": "search_catalog_v1_catalog_search_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 100,
+              "title": "Q"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CatalogMedicine"
+                  },
+                  "title": "Response Search Catalog V1 Catalog Search Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/match": {
       "post": {
         "summary": "Match Texts",
@@ -467,6 +525,85 @@
           "score"
         ],
         "title": "Candidate"
+      },
+      "CatalogIngredient": {
+        "properties": {
+          "salt": {
+            "type": "string",
+            "title": "Salt"
+          },
+          "strength": {
+            "type": "string",
+            "title": "Strength"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "salt",
+          "strength"
+        ],
+        "title": "CatalogIngredient"
+      },
+      "CatalogMedicine": {
+        "properties": {
+          "medicine_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Medicine Id"
+          },
+          "brand": {
+            "type": "string",
+            "title": "Brand"
+          },
+          "manufacturer": {
+            "type": "string",
+            "title": "Manufacturer"
+          },
+          "strength": {
+            "type": "string",
+            "title": "Strength"
+          },
+          "form": {
+            "type": "string",
+            "title": "Form"
+          },
+          "pack_size": {
+            "type": "string",
+            "title": "Pack Size"
+          },
+          "composition": {
+            "items": {
+              "$ref": "#/components/schemas/CatalogIngredient"
+            },
+            "type": "array",
+            "title": "Composition"
+          },
+          "mrp": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mrp"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "medicine_id",
+          "brand",
+          "manufacturer",
+          "strength",
+          "form",
+          "pack_size",
+          "composition",
+          "mrp"
+        ],
+        "title": "CatalogMedicine"
       },
       "CheckResult": {
         "properties": {

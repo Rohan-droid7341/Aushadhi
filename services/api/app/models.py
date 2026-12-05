@@ -8,6 +8,22 @@ class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
+class CatalogIngredient(StrictModel):
+    salt: str
+    strength: str
+
+
+class CatalogMedicine(StrictModel):
+    medicine_id: UUID
+    brand: str
+    manufacturer: str
+    strength: str
+    form: str
+    pack_size: str
+    composition: list[CatalogIngredient]
+    mrp: float | None
+
+
 class Candidate(StrictModel):
     medicine_id: UUID
     brand: str
