@@ -1,4 +1,4 @@
-# Owner: Vaidick (P3 / FastAPI dependencies and tooling)
+# Owner: Vaidik (P3 / FastAPI dependencies and tooling)
 [build-system]
 requires = ["setuptools>=75"]
 build-backend = "setuptools.build_meta"

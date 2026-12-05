@@ -1,4 +1,4 @@
-# Owner: Anjali (P1 / OpenAPI contract keeper); Vaidick (P3 / API schema source)
+# Owner: Anjali (P1 / OpenAPI contract keeper); Vaidik (P3 / API schema source)
 import json
 import sys
 import importlib
@@ -12,12 +12,12 @@ app = importlib.import_module("app.main").app
 
 target = ROOT / "packages/contracts/openapi.yaml"
 # JSON is a valid YAML document; use YAML comment for ownership.
-target.write_text("# Owner: Anjali (P1 / contract keeper); Vaidick (P3 / generated API schema)\n"
+target.write_text("# Owner: Anjali (P1 / contract keeper); Vaidik (P3 / generated API schema)\n"
                   + json.dumps(app.openapi(), indent=2) + "\n")
 print(target)
 generated = ROOT / "packages/contracts/src/api.generated.ts"
 subprocess.run(["npx", "openapi-typescript", str(target), "-o", str(generated)], cwd=ROOT, check=True)
-generated.write_text("// Owner: Anjali (P1 / contract keeper); Vaidick (P3 / generated API types)\n"
+generated.write_text("// Owner: Anjali (P1 / contract keeper); Vaidik (P3 / generated API types)\n"
                      + generated.read_text())
 if os.environ.get("CONTRACT_DATABASE_URL"):
     result = subprocess.run(

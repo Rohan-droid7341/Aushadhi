@@ -1,4 +1,4 @@
--- Owner: Vinayak (P4 / pickup completion and expiry release); Vaidick (P3 / scheduler caller)
+-- Owner: Vinayak (P4 / pickup completion and expiry release); Vaidik (P3 / scheduler caller)
 create function public.expire_reservations() returns integer language plpgsql security definer
 set search_path='' as $$
 declare r record; n integer=0;

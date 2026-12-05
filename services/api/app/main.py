@@ -1,4 +1,4 @@
-# Owner: Vaidick (P3 / FastAPI routes, observability, rate limiting)
+# Owner: Vaidik (P3 / FastAPI routes, observability, rate limiting)
 import logging
 import asyncio
 import time
@@ -21,7 +21,27 @@ from .optimizer import optimize
 DISCLAIMER = "AI-generated educational information, not medical advice. Ask a doctor or pharmacist. No dosage advice."
 log = logging.getLogger("sasta.api")
 limits = defaultdict(deque)
+INFO_TTL_SECONDS = 3600
+INFO_CACHE_MAX = 512
 info_cache = {}
+
+
+def cache_get(key):
+    entry = info_cache.get(key)
+    if not entry:
+        return None
+    value, stored = entry
+    if time.monotonic() - stored > INFO_TTL_SECONDS:
+        info_cache.pop(key, None)
+        return None
+    return value
+
+
+def cache_set(key, value):
+    if key not in info_cache and len(info_cache) >= INFO_CACHE_MAX:
+        oldest = min(info_cache, key=lambda item: info_cache[item][1])
+        info_cache.pop(oldest, None)
+    info_cache[key] = (value, time.monotonic())
 
 
 @asynccontextmanager
@@ -63,13 +83,19 @@ async def observe(request: Request, call_next):
     while bucket and bucket[0] < started-60:
         bucket.popleft()
     if len(bucket) >= 60:
-        return JSONResponse({"detail": "Rate limit exceeded"}, 429, headers={"Retry-After": "60"})
+        return JSONResponse({"detail": "Rate limit exceeded"}, 429,
+                            headers={"Retry-After": "60", "X-Request-ID": request_id})
     bucket.append(started)
     if len(limits) > 10000:
         for key in list(limits):
             if not limits[key] or limits[key][-1] < started-60:
                 del limits[key]
-    response = await call_next(request)
+    try:
+        response = await call_next(request)
+    except Exception:
+        log.exception('{"request_id":"%s","method":"%s","status":500,"latency_ms":%.2f}',
+                      request_id, request.method, (time.monotonic()-started)*1000)
+        raise
     response.headers["X-Request-ID"] = request_id
     response.headers["Cache-Control"] = "no-store"
     log.info('{"request_id":"%s","method":"%s","status":%s,"latency_ms":%.2f}',
@@ -120,12 +146,15 @@ async def scan_strip(request: Request):
 
 @app.post("/v1/basket/check", response_model=CheckResult)
 def basket_check(body: BasketCheck):
+    catalog = {str(m["medicine_id"]): m for m in repository.catalog()}
     groups = defaultdict(list)
     rx = []
     for mid in dict.fromkeys(body.medicine_ids):
-        m = repository.medicine(mid)
-        groups[m["salt_key"]].append(mid)
-        if m["rx_required"]:
+        medicine = catalog.get(str(mid))
+        if not medicine:
+            raise HTTPException(404, "Unknown medicine")
+        groups[medicine["salt_key"]].append(mid)
+        if medicine["rx_required"]:
             rx.append(mid)
     return {"duplicate_salt": [{"salt_key": k, "medicine_ids": v} for k, v in groups.items() if len(v)>1],
             "rx_required": rx}
@@ -146,15 +175,16 @@ async def medicine_info(id: UUID):
     medicine = await run_in_threadpool(repository.medicine, id)
     if medicine["rx_required"]:
         raise HTTPException(403, "AI medicine information is available only for OTC medicines")
-    cached = info_cache.get(str(id)) or await run_in_threadpool(repository.cached_info, id)
+    cached = cache_get(str(id)) or await run_in_threadpool(repository.cached_info, id)
     if cached:
+        cache_set(str(id), cached)
         return Info(**{k: cached[k] for k in ("uses", "side_effects", "precautions", "source")},
                     generated_at=str(cached["generated_at"]), disclaimer=DISCLAIMER,
                     reviewed=cached.get("reviewed", False))
     generated = await gemini.information(medicine)
     generated.update(source=f"AI-generated: {settings().gemini_model}", generated_at=repository.now())
     await run_in_threadpool(repository.save_info, id, generated, settings().gemini_model)
-    info_cache[str(id)] = generated
+    cache_set(str(id), generated)
     return Info(**generated, disclaimer=DISCLAIMER)
 
 

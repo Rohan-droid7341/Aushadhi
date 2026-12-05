@@ -1,4 +1,4 @@
-<!-- Owner: Shared — Anjali (P1 / architecture keeper), Rohan, Vaidick, Vinayak -->
+<!-- Owner: Shared — Anjali (P1 / architecture keeper), Rohan, Vaidik, Vinayak -->
 
 # Architecture and contract decisions
 

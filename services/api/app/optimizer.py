@@ -1,4 +1,4 @@
-# Owner: Vaidick (P3 / deterministic four-plan optimizer)
+# Owner: Vaidik (P3 / deterministic four-plan optimizer)
 from collections import defaultdict
 from decimal import Decimal
 from itertools import combinations

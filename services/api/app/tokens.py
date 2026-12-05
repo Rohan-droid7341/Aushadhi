@@ -1,4 +1,4 @@
-# Owner: Vaidick (P3 / short-lived scoped Rx tokens)
+# Owner: Vaidik (P3 / short-lived scoped Rx tokens)
 import secrets
 import time
 import jwt

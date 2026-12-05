@@ -1,18 +1,24 @@
-# Owner: Vaidick (P3 / matching, optimizer and privacy guardrails)
+# Owner: Vaidik (P3 / matching, optimizer and privacy guardrails)
+import asyncio
+import json
+from types import SimpleNamespace
 from uuid import UUID
+import httpx
 import pytest
 import time
 import jwt
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 from hypothesis import given, strategies as st
+from app import gemini, matching, repository, tokens
+from app import main as api_main
 from app.main import app, limits
-from app import repository, matching, tokens
 from app.models import Optimize
 from app.optimizer import optimize
 
 client = TestClient(app)
 MID = "10000000-0000-4000-8000-000000000001"
+RX_ID = "10000000-0000-4000-8000-000000000003"
 
 
 def test_health_and_unknown_refusal():
@@ -62,3 +68,112 @@ def test_plan_totals_and_no_invented_offers(qty):
         assert not plan.missing
         for store in plan.stores:
             assert any(str(store.store_id) == str(row["store_id"]) for row in rows)
+
+
+@given(st.integers(min_value=1, max_value=100))
+def test_plans_are_disjoint_and_balanced_respects_appendix_b(qty):
+    request = Optimize(items=[{"medicine_id": MID, "qty": qty}], lat=26.8467, lng=80.9462)
+    plans = optimize(request, repository.candidates([MID], request.lat, request.lng, 10),
+                     repository.catalog())
+    for plan in plans:
+        store_ids = [store.store_id for store in plan.stores]
+        item_ids = [item.medicine_id for store in plan.stores for item in store.items]
+        assert len(store_ids) == len(set(store_ids))
+        assert len(item_ids) == len(set(item_ids))
+
+    def score(plan):
+        return plan.total + 8*plan.total_distance_km + 15*(len(plan.stores)-1)
+
+    balanced = next(p for p in plans if p.plan_id == "balanced")
+    nearest = next(p for p in plans if p.plan_id == "nearest")
+    assert len(balanced.stores) <= 2
+    assert score(balanced) <= score(nearest)
+
+
+def test_matching_normalizes_pharmacy_shorthand_and_strength_units():
+    assert matching.normalize("Tab. 500 MG") == "tablet 500 mg"
+    assert matching.strengths("500 mg") == matching.strengths("500MG") == {"500mg"}
+    assert matching.strengths("250 mcg") == {"250ug"}
+    assert matching.requested_forms("1 TAB") == {"tablet"}
+
+
+def test_basket_check_groups_salts_and_flags_rx():
+    response = client.post("/v1/basket/check",
+                           json={"medicine_ids": [MID, "10000000-0000-4000-8000-000000000002", RX_ID]})
+    assert response.status_code == 200
+    body = response.json()
+    assert body["duplicate_salt"] == [{"salt_key": "paracetamol:500mg",
+                                       "medicine_ids": [MID, "10000000-0000-4000-8000-000000000002"]}]
+    assert body["rx_required"] == [RX_ID]
+    assert client.post("/v1/basket/check",
+                       json={"medicine_ids": ["00000000-0000-4000-8000-000000000000"]}).status_code == 404
+
+
+def test_info_cache_expires_and_is_bounded(monkeypatch):
+    api_main.info_cache.clear()
+    api_main.cache_set("a", {"uses": ["demo"]})
+    assert api_main.cache_get("a") == {"uses": ["demo"]}
+    monkeypatch.setattr(api_main, "INFO_TTL_SECONDS", -1)
+    assert api_main.cache_get("a") is None
+
+    api_main.info_cache.clear()
+    monkeypatch.setattr(api_main, "INFO_CACHE_MAX", 2)
+    for key in ("a", "b", "c"):
+        api_main.cache_set(key, key)
+        time.sleep(0.001)  # make eviction order deterministic
+    assert set(api_main.info_cache) == {"b", "c"}
+
+
+class FakeGeminiClient:
+    def __init__(self, responses):
+        self.responses = list(responses)
+        self.calls = 0
+
+    async def __aenter__(self):
+        return self
+
+    async def __aexit__(self, *exc):
+        return False
+
+    async def post(self, *args, **kwargs):
+        self.calls += 1
+        return self.responses.pop(0)
+
+
+def gemini_response(status, text=None, retry_after=None):
+    payload = {"candidates": [{"content": {"parts": [{"text": text}]}}]} if text is not None else {}
+    headers = {"retry-after": retry_after} if retry_after is not None else {}
+    return httpx.Response(status, json=payload, headers=headers,
+                          request=httpx.Request("POST", "https://example.test"))
+
+
+def test_gemini_retries_transient_failures(monkeypatch):
+    client_stub = FakeGeminiClient([gemini_response(429, retry_after="0"),
+                                    gemini_response(200, json.dumps({"items": []}))])
+    monkeypatch.setattr(gemini.httpx, "AsyncClient", lambda **kwargs: client_stub)
+    monkeypatch.setattr(gemini, "settings",
+                        lambda: SimpleNamespace(gemini_api_key="key", gemini_model="model"))
+    assert asyncio.run(gemini.generate([{"text": "hello"}])) == {"items": []}
+    assert client_stub.calls == 2
+
+
+def test_gemini_gives_up_after_bounded_retries(monkeypatch):
+    client_stub = FakeGeminiClient([gemini_response(503, retry_after="0")] * gemini.MAX_ATTEMPTS)
+    monkeypatch.setattr(gemini.httpx, "AsyncClient", lambda **kwargs: client_stub)
+    monkeypatch.setattr(gemini, "settings",
+                        lambda: SimpleNamespace(gemini_api_key="key", gemini_model="model"))
+    with pytest.raises(HTTPException) as error:
+        asyncio.run(gemini.generate([{"text": "hello"}]))
+    assert error.value.status_code == 503
+    assert client_stub.calls == gemini.MAX_ATTEMPTS
+
+
+def test_rate_limit_response_carries_request_id():
+    limits.clear()
+    limits["testclient"].extend([time.monotonic()] * 60)
+    try:
+        response = client.get("/health")
+        assert response.status_code == 429
+        assert response.headers["X-Request-ID"]
+    finally:
+        limits.clear()

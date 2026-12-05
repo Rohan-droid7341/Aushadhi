@@ -1,4 +1,4 @@
-# Owner: Vaidick (P3 / environment configuration)
+# Owner: Vaidik (P3 / environment configuration)
 from functools import lru_cache
 from pydantic_settings import BaseSettings, SettingsConfigDict
 

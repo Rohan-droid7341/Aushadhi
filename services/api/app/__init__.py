@@ -1,1 +1,1 @@
-# Owner: Vaidick (P3 / intelligence service)
+# Owner: Vaidik (P3 / intelligence service)

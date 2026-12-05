@@ -126,7 +126,7 @@ sasta-dawa/
 ## `.dockerignore`
 
 ````
-# Owner: Shared — Anjali (P1 / build context); Vaidick (P3 / API image)
+# Owner: Shared — Anjali (P1 / build context); Vaidik (P3 / API image)
 .git
 .env
 **/.env.local
@@ -148,7 +148,7 @@ docs/repository-files.md
 ## `.env.example`
 
 ````example
-# Owner: Shared — Anjali (P1 / environments); Vaidick (P3 / API secrets)
+# Owner: Shared — Anjali (P1 / environments); Vaidik (P3 / API secrets)
 APP_ENV=development
 USE_DEMO_DATA=true
 NEXT_PUBLIC_USE_MOCKS=1
@@ -301,7 +301,7 @@ contracts:
 ## `README.md`
 
 ````md
-<!-- Owner: Shared — Anjali (P1 / primary repository maintainer); Rohan, Vaidick, Vinayak -->
+<!-- Owner: Shared — Anjali (P1 / primary repository maintainer); Rohan, Vaidik, Vinayak -->
 
 # Sasta Dawa
 
@@ -389,7 +389,7 @@ The public anon key is intentionally browser-visible.
 | -------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | **Anjali (P1)**            | Data & Platform, contract keeper   | `db/migrations/catalog/**`, `db/seed/**`, `supabase/**`, `packages/contracts/**`; platform/RLS tests |
 | **Rohan (P2)**             | Customer App & design system       | `apps/customer/**`, `packages/ui-tokens/**`, `playwright.config.ts`                                  |
-| **Vaidick (P3)**           | Intelligence Services              | `services/api/**`, `db/migrations/intel/**`; API/OCR/matching/optimizer/token tests                  |
+| **Vaidik (P3)**            | Intelligence Services              | `services/api/**`, `db/migrations/intel/**`; API/OCR/matching/optimizer/token tests                  |
 | **Vinayak (P4)**           | Shop Portal & Ledger               | `apps/shop/**`, `db/migrations/ledger/**`; ledger/concurrency/CSV tests                              |
 | **Shared; Anjali primary** | Repository infrastructure          | Root configs, dependency lock, `Makefile`, `scripts/**`, `.github/**`, `docs/**`, this README        |
 | **Anjali + Vinayak**       | Cross-module database verification | `db/tests/test_database.py`                                                                          |
@@ -3539,7 +3539,7 @@ grant execute on function
 ## `db/migrations/intel/20260101000300_intel.sql`
 
 ````sql
--- Owner: Vaidick (P3 / cached medicine information)
+-- Owner: Vaidik (P3 / cached medicine information)
 create table public.medicine_info (
   medicine_id uuid primary key references public.medicines,
   uses jsonb not null default '[]', side_effects jsonb not null default '[]',
@@ -3802,7 +3802,7 @@ end $$;
 ## `db/migrations/ledger/20260101000600_pickup.sql`
 
 ````sql
--- Owner: Vinayak (P4 / pickup completion and expiry release); Vaidick (P3 / scheduler caller)
+-- Owner: Vinayak (P4 / pickup completion and expiry release); Vaidik (P3 / scheduler caller)
 create function public.expire_reservations() returns integer language plpgsql security definer
 set search_path='' as $$
 declare r record; n integer=0;
@@ -4115,7 +4115,7 @@ def test_rx_invoice_requires_pharmacist_reference():
 ## `docs/PRD.md`
 
 ````md
-<!-- Owner: Shared — Anjali (P1 / PRD keeper); Rohan (P2), Vaidick (P3), Vinayak (P4) -->
+<!-- Owner: Shared — Anjali (P1 / PRD keeper); Rohan (P2), Vaidik (P3), Vinayak (P4) -->
 
 # Sasta Dawa — Product Requirements Document v1.0
 
@@ -4123,7 +4123,7 @@ def test_rx_invoice_requires_pharmacist_reference():
 
 This repository's implementation brief preserves the supplied PRD's requirements,
 contracts, assignments and acceptance targets. Team aliases resolve as:
-P1 **Anjali**, P2 **Rohan**, P3 **Vaidick**, P4 **Vinayak**.
+P1 **Anjali**, P2 **Rohan**, P3 **Vaidik**, P4 **Vinayak**.
 
 ## 1. Summary
 
@@ -4170,27 +4170,27 @@ that these release targets have been met.
 
 ## 4. Scope and ownership
 
-| Feature                                            | Priority | Ownership                                                       |
-| -------------------------------------------------- | -------- | --------------------------------------------------------------- |
-| Catalog, stores, search, comparisons               | Must     | Anjali data; Rohan UI                                           |
-| Blinkit-style home, categories, deals carousel     | Must     | Rohan                                                           |
-| Detail, store prices, generic alternatives         | Must     | Anjali data; Rohan UI                                           |
-| Closest/cheapest map, Call, Directions             | Must     | Rohan                                                           |
-| Prescription/receipt OCR and review                | Must     | Vaidick service; Rohan UI                                       |
-| Basket and Cheapest / Nearest / Balanced optimizer | Must     | Vaidick logic; Rohan UI                                         |
-| Rx gating                                          | Must     | Vaidick token; Anjali flag; Rohan UI; Vinayak shop verification |
-| OTC uses/side effects                              | Must     | Vaidick generation; Rohan UI                                    |
-| Duplicate salts and generic trust explainer        | Must     | Vaidick; Rohan                                                  |
-| Ledger, purchase, quick-sell, invoice print        | Must     | Vinayak                                                         |
-| CSV, price/deal edits, expiry alerts               | Must     | Vinayak                                                         |
-| Realtime stock                                     | Must     | Vinayak writes; Anjali platform; Rohan subscribes               |
-| Pharmacist trust                                   | Should   | Anjali schema; Vinayak profile; Rohan display                   |
-| Strip scan                                         | Should   | Vaidick; Rohan                                                  |
-| WhatsApp, offline saved results, refill/savings    | Should   | Rohan                                                           |
-| Large text, contrast, Hindi                        | Should   | Rohan                                                           |
-| Pickup reservations                                | Should   | Vinayak holds; Vaidick Rx; Rohan UI                             |
-| Daily sales/expiry reports                         | Could    | Vinayak                                                         |
-| Offline shop, purchase-bill OCR, delivery          | Future   | Future work                                                     |
+| Feature                                            | Priority | Ownership                                                      |
+| -------------------------------------------------- | -------- | -------------------------------------------------------------- |
+| Catalog, stores, search, comparisons               | Must     | Anjali data; Rohan UI                                          |
+| Blinkit-style home, categories, deals carousel     | Must     | Rohan                                                          |
+| Detail, store prices, generic alternatives         | Must     | Anjali data; Rohan UI                                          |
+| Closest/cheapest map, Call, Directions             | Must     | Rohan                                                          |
+| Prescription/receipt OCR and review                | Must     | Vaidik service; Rohan UI                                       |
+| Basket and Cheapest / Nearest / Balanced optimizer | Must     | Vaidik logic; Rohan UI                                         |
+| Rx gating                                          | Must     | Vaidik token; Anjali flag; Rohan UI; Vinayak shop verification |
+| OTC uses/side effects                              | Must     | Vaidik generation; Rohan UI                                    |
+| Duplicate salts and generic trust explainer        | Must     | Vaidik; Rohan                                                  |
+| Ledger, purchase, quick-sell, invoice print        | Must     | Vinayak                                                        |
+| CSV, price/deal edits, expiry alerts               | Must     | Vinayak                                                        |
+| Realtime stock                                     | Must     | Vinayak writes; Anjali platform; Rohan subscribes              |
+| Pharmacist trust                                   | Should   | Anjali schema; Vinayak profile; Rohan display                  |
+| Strip scan                                         | Should   | Vaidik; Rohan                                                  |
+| WhatsApp, offline saved results, refill/savings    | Should   | Rohan                                                          |
+| Large text, contrast, Hindi                        | Should   | Rohan                                                          |
+| Pickup reservations                                | Should   | Vinayak holds; Vaidik Rx; Rohan UI                             |
+| Daily sales/expiry reports                         | Could    | Vinayak                                                        |
+| Offline shop, purchase-bill OCR, delivery          | Future   | Future work                                                    |
 
 ## 5. Independent working principles
 
@@ -4204,7 +4204,7 @@ Integrate at planned windows. Gate Should/Could features behind flags.
 ```text
 Customer Next.js (Rohan) ── public RPC / broadcast ─┐
 Shop Next.js (Vinayak) ── JWT / write RPC ─────────┼─ Supabase (Anjali)
-FastAPI (Vaidick) ── read role / scoped writer ───┘
+FastAPI (Vaidik) ── read role / scoped writer ───┘
         └─ Gemini: ephemeral OCR and constrained OTC text
 ```
 
@@ -4218,7 +4218,7 @@ prices, deals and distances. The LLM never supplies optimizer offers.
 
 `packages/contracts`, `db/migrations/catalog`, `db/seed`: Anjali.
 `apps/customer`, `packages/ui-tokens`: Rohan.
-`services/api`, `db/migrations/intel`: Vaidick.
+`services/api`, `db/migrations/intel`: Vaidik.
 `apps/shop`, `db/migrations/ledger`: Vinayak.
 Root tooling and documentation: shared; Anjali maintains.
 
@@ -4237,7 +4237,7 @@ Root tooling and documentation: shared; Anjali maintains.
 | Vinayak | deals            | id, store_id, medicine_id?, category?, type, discount_pct, valid_from, valid_to                                                                                                                 |
 | Vinayak | reservations     | id, store_id, medicine_id, qty, contact, status, expires_at, created_at                                                                                                                         |
 | Vinayak | store_stock      | (store_id,medicine_id) PK, qty, best_price, mrp, nearest_expiry, updated_at                                                                                                                     |
-| Vaidick | medicine_info    | medicine_id, uses[], side_effects[], precautions[], source, model, generated_at, reviewed                                                                                                       |
+| Vaidik  | medicine_info    | medicine_id, uses[], side_effects[], precautions[], source, model, generated_at, reviewed                                                                                                       |
 
 Movement types: purchase, sale, sale_return, purchase_return, adjustment,
 expiry_writeoff, reservation_hold, reservation_release. Quantities are signed.
@@ -4258,7 +4258,7 @@ Store sources: `shop_signup`, `osm`, `demo`.
 | deals_near            | lat, lng, radius_km                 | active deals                                                                |
 | categories            | none                                | category counts                                                             |
 
-### 7.4 FastAPI — Vaidick
+### 7.4 FastAPI — Vaidik
 
 | Method/path                              | Input                                                | Output                                                                    |
 | ---------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------- |
@@ -4309,8 +4309,8 @@ changes require agreement.
 | Consumer | Dependency                    | Development path                                    |
 | -------- | ----------------------------- | --------------------------------------------------- |
 | Rohan    | Anjali public RPCs            | development fixture adapter, NEXT_PUBLIC_USE_MOCKS  |
-| Rohan    | Vaidick OCR/optimizer/info    | local API; real OCR key or explicit manual fallback |
-| Vaidick  | Anjali catalog, Vinayak stock | demo fixture or local seeded Supabase               |
+| Rohan    | Vaidik OCR/optimizer/info     | local API; real OCR key or explicit manual fallback |
+| Vaidik   | Anjali catalog, Vinayak stock | demo fixture or local seeded Supabase               |
 | Vinayak  | Anjali catalog                | local seed and real search RPC                      |
 | Anjali   | store_stock shape             | frozen table contract and ledger-derived dev seed   |
 
@@ -4360,7 +4360,7 @@ as demo. Do not edit other owners' folders.
 Kickoff: build customer app and design tokens only. Mobile-first English/Hindi;
 use frozen contracts and mocks until live endpoints. Never call an LLM in browser.
 
-### P3 — Vaidick: Intelligence Services
+### P3 — Vaidik: Intelligence Services
 
 | ID    | Assignment / done when                                                               |
 | ----- | ------------------------------------------------------------------------------------ |
@@ -4429,7 +4429,7 @@ scraping.
 ## 13. Testing and demo
 
 Anjali: RPC/index/performance/RLS. Rohan: components and Playwright
-search/scan/results/offline. Vaidick: matching/OCR goldens, optimizer properties,
+search/scan/results/offline. Vaidik: matching/OCR goldens, optimizer properties,
 unknown/dosage guardrails. Vinayak: concurrent last-unit, stock invariant, CSV.
 
 Three-minute demo: search prices/deals → scan/fix flagged item/review/plans →
@@ -4494,7 +4494,7 @@ claims; disclaimer always. Refuse unknown medicines and dosage/diagnosis request
 ## `docs/architecture.md`
 
 ````md
-<!-- Owner: Shared — Anjali (P1 / architecture keeper), Rohan, Vaidick, Vinayak -->
+<!-- Owner: Shared — Anjali (P1 / architecture keeper), Rohan, Vaidik, Vinayak -->
 
 # Architecture and contract decisions
 
@@ -4633,49 +4633,49 @@ means a real-world release acceptance task, not missing starter code.
 
 ## Functional modules
 
-| PRD tasks/features                                        | Files                                                                                          | Owner / acceptance notes                                      |
-| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| P1-1, P1-2, P1-8 platform/migrations/seed                 | `supabase/config.toml`, `scripts/prepare_migrations.py`, `db/migrations/**`, `db/seed/dev.sql` | Anjali coordinates owner migrations                           |
-| P1-3 catalog import/QA                                    | `db/seed/import_catalog.py`, catalog migration                                                 | Anjali; licensed ≥2,000-record import is a gate               |
-| P1-4 reference ceilings/Jan Aushadhi                      | catalog migration and `generic_alternatives` RPC                                               | Anjali; reference dataset ingestion is a gate                 |
-| P1-5 OSM and pilot shops                                  | `db/seed/import_osm.py`, store schema; shop onboarding                                         | Anjali/Vinayak; 3–5 verified pilot shops are a gate           |
-| P1-6 search/comparison/alternatives                       | `db/migrations/catalog/20260101000400_public_rpcs.sql`, `db/tests/test_database.py`            | Anjali; representative p95/EXPLAIN is a gate                  |
-| P1-7, P2-12 live stock/freshness                          | ledger refresh/deal functions; `apps/customer/lib/client.ts`, customer `app/page.tsx`          | Vinayak writes, Anjali broadcast contract, Rohan UI           |
-| P1-9 contracts/CI                                         | `packages/contracts/**`, `scripts/export_contracts.py`, `.github/workflows/ci.yml`             | Anjali keeper; Vaidick OpenAPI source                         |
-| P1-10 trust signals                                       | store schema, shop onboarding, customer store cards                                            | Anjali schema, Vinayak entry, Rohan display                   |
-| P1-11 hosting/backups/monitoring                          | `README.md`, API Dockerfile/logging, CI                                                        | Anjali platform; deployment/restore drills are gates          |
-| P2-1 app/tokens/PWA/i18n                                  | customer layout/CSS/manifest/icon/button, `packages/ui-tokens/**`, `lib/features.ts`           | Rohan; full medical Hindi copy is a gate                      |
-| P2-2 typed adapters/mocks                                 | customer `lib/client.ts`, `packages/contracts/src/**`, fixtures                                | Rohan; production fixture import excluded                     |
-| P2-3 location                                             | customer `app/page.tsx`                                                                        | Rohan; GPS/manual-area fallback/local persistence             |
-| P2-4, P2-5 home/search/category/filter                    | customer `app/page.tsx`, search/categories/deals RPCs                                          | Rohan; functional starter merchandising                       |
-| P2-6 detail/generics/OTC                                  | customer selected-medicine panel, public RPCs, API info routes                                 | Rohan UI, Anjali data, Vaidick content                        |
-| P2-7 basket/duplicates/Rx                                 | customer basket panel, API basket/check and tokens                                             | Rohan/Vaidick                                                 |
-| P2-8 scan/review/receipt/strip                            | customer scan panel; API `gemini.py`, `matching.py`, scan routes                               | Rohan/Vaidick; receipts use the same medicine extraction path |
-| P2-9 results/map/call/directions                          | customer results panel, `components/store-map.tsx`                                             | Rohan                                                         |
-| P2-10 public store detail                                 | store cards and `store_detail` RPC                                                             | Rohan/Anjali                                                  |
-| P2-11 optional share/offline/refill/savings/accessibility | customer `lib/features.ts`, feature-gated page sections                                        | Rohan; saved results/refill date are opt-in device storage    |
-| P2-13 browser tests/deploy                                | customer tests, Playwright config, README deployment                                           | Rohan                                                         |
-| P3-1 config/CORS/rate limits/Docker/health                | API `config.py`, `main.py`, Dockerfile                                                         | Vaidick                                                       |
-| P3-2 DB read adapter                                      | API `repository.py`, role provisioning script                                                  | Vaidick; Anjali defines grants                                |
-| P3-3 matching                                             | API `matching.py`, tests                                                                       | Vaidick; ~100-line labelled ≥85% evaluation is a gate         |
-| P3-4, P3-5 OCR/strip/no persistence                       | API `gemini.py`, `models.py`, scan routes                                                      | Vaidick; Gemini credentials required                          |
-| P3-6 basket/token                                         | API `tokens.py`, basket/check route                                                            | Vaidick; HMAC scope/expiry tests                              |
-| P3-7 optimizer                                            | API `optimizer.py`, property tests                                                             | Vaidick; DB offers only                                       |
-| P3-8 info/cache/review                                    | API info route, `repository.py`, intel migration                                               | Vaidick; popular batch scheduling is a deployment refinement  |
-| P3-9 generic trust                                        | generic-explainer API route, customer panel                                                    | Vaidick/Rohan                                                 |
-| P3-10 reservations/Rx                                     | reservations API, token verifier, pickup migration                                             | Vaidick API; Vinayak stock                                    |
-| P3-11 guardrails/quota/manual fallback                    | `gemini.py`, `matching.py`, API tests                                                          | Vaidick; no fake fallback predictions                         |
-| P3-12 observability                                       | API request middleware/request ID/status/latency logs                                          | Vaidick                                                       |
-| P4-1 auth/onboarding/profile                              | shop `app/shop/page.tsx`, `lib/client.ts`, `onboard_store` RPC                                 | Vinayak; coordinate entry supplies map pin                    |
-| P4-2, P4-3 ledger/atomic FEFO                             | ledger migration and database tests                                                            | Vinayak                                                       |
-| P4-4 purchase/inventory/alerts                            | shop inventory section, add_stock/list_expiring RPCs                                           | Vinayak                                                       |
-| P4-5 sell/barcode/discount/payment/print                  | shop quick-sell section, barcode-aware search RPC, print CSS                                   | Vinayak; timing target requires shop testing                  |
-| P4-6 CSV dry-run/export                                   | shop `lib/csv.ts`, CSV section and tests                                                       | Vinayak                                                       |
-| P4-7 prices/deals                                         | shop prices/deals section, set_price/create_deal                                               | Vinayak                                                       |
-| P4-8 Rx details/licence/pharmacist                        | create_invoice, shop sale warning/receipt                                                      | Vinayak; pharmacist-approved billing is a gate                |
-| P4-9 hold/pickup/cancel/expiry                            | pickup migration, API worker, shop reservations panel                                          | Vinayak/Vaidick/Rohan                                         |
-| P4-10 daily/expiry reports                                | flagged shop reports and inventory expiry panel                                                | Vinayak                                                       |
-| P4-11 Hindi/help/pilot                                    | shop labels, README, PRD acceptance gates                                                      | Vinayak; real-shop feedback is a gate                         |
+| PRD tasks/features                                        | Files                                                                                          | Owner / acceptance notes                                     |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| P1-1, P1-2, P1-8 platform/migrations/seed                 | `supabase/config.toml`, `scripts/prepare_migrations.py`, `db/migrations/**`, `db/seed/dev.sql` | Anjali coordinates owner migrations                          |
+| P1-3 catalog import/QA                                    | `db/seed/import_catalog.py`, catalog migration                                                 | Anjali; licensed ≥2,000-record import is a gate              |
+| P1-4 reference ceilings/Jan Aushadhi                      | catalog migration and `generic_alternatives` RPC                                               | Anjali; reference dataset ingestion is a gate                |
+| P1-5 OSM and pilot shops                                  | `db/seed/import_osm.py`, store schema; shop onboarding                                         | Anjali/Vinayak; 3–5 verified pilot shops are a gate          |
+| P1-6 search/comparison/alternatives                       | `db/migrations/catalog/20260101000400_public_rpcs.sql`, `db/tests/test_database.py`            | Anjali; representative p95/EXPLAIN is a gate                 |
+| P1-7, P2-12 live stock/freshness                          | ledger refresh/deal functions; `apps/customer/lib/client.ts`, customer `app/page.tsx`          | Vinayak writes, Anjali broadcast contract, Rohan UI          |
+| P1-9 contracts/CI                                         | `packages/contracts/**`, `scripts/export_contracts.py`, `.github/workflows/ci.yml`             | Anjali keeper; Vaidik OpenAPI source                         |
+| P1-10 trust signals                                       | store schema, shop onboarding, customer store cards                                            | Anjali schema, Vinayak entry, Rohan display                  |
+| P1-11 hosting/backups/monitoring                          | `README.md`, API Dockerfile/logging, CI                                                        | Anjali platform; deployment/restore drills are gates         |
+| P2-1 app/tokens/PWA/i18n                                  | customer layout/CSS/manifest/icon/button, `packages/ui-tokens/**`, `lib/features.ts`           | Rohan; full medical Hindi copy is a gate                     |
+| P2-2 typed adapters/mocks                                 | customer `lib/client.ts`, `packages/contracts/src/**`, fixtures                                | Rohan; production fixture import excluded                    |
+| P2-3 location                                             | customer `app/page.tsx`                                                                        | Rohan; GPS/manual-area fallback/local persistence            |
+| P2-4, P2-5 home/search/category/filter                    | customer `app/page.tsx`, search/categories/deals RPCs                                          | Rohan; functional starter merchandising                      |
+| P2-6 detail/generics/OTC                                  | customer selected-medicine panel, public RPCs, API info routes                                 | Rohan UI, Anjali data, Vaidik content                        |
+| P2-7 basket/duplicates/Rx                                 | customer basket panel, API basket/check and tokens                                             | Rohan/Vaidik                                                 |
+| P2-8 scan/review/receipt/strip                            | customer scan panel; API `gemini.py`, `matching.py`, scan routes                               | Rohan/Vaidik; receipts use the same medicine extraction path |
+| P2-9 results/map/call/directions                          | customer results panel, `components/store-map.tsx`                                             | Rohan                                                        |
+| P2-10 public store detail                                 | store cards and `store_detail` RPC                                                             | Rohan/Anjali                                                 |
+| P2-11 optional share/offline/refill/savings/accessibility | customer `lib/features.ts`, feature-gated page sections                                        | Rohan; saved results/refill date are opt-in device storage   |
+| P2-13 browser tests/deploy                                | customer tests, Playwright config, README deployment                                           | Rohan                                                        |
+| P3-1 config/CORS/rate limits/Docker/health                | API `config.py`, `main.py`, Dockerfile                                                         | Vaidik                                                       |
+| P3-2 DB read adapter                                      | API `repository.py`, role provisioning script                                                  | Vaidik; Anjali defines grants                                |
+| P3-3 matching                                             | API `matching.py`, tests                                                                       | Vaidik; ~100-line labelled ≥85% evaluation is a gate         |
+| P3-4, P3-5 OCR/strip/no persistence                       | API `gemini.py`, `models.py`, scan routes                                                      | Vaidik; Gemini credentials required                          |
+| P3-6 basket/token                                         | API `tokens.py`, basket/check route                                                            | Vaidik; HMAC scope/expiry tests                              |
+| P3-7 optimizer                                            | API `optimizer.py`, property tests                                                             | Vaidik; DB offers only                                       |
+| P3-8 info/cache/review                                    | API info route, `repository.py`, intel migration                                               | Vaidik; popular batch scheduling is a deployment refinement  |
+| P3-9 generic trust                                        | generic-explainer API route, customer panel                                                    | Vaidik/Rohan                                                 |
+| P3-10 reservations/Rx                                     | reservations API, token verifier, pickup migration                                             | Vaidik API; Vinayak stock                                    |
+| P3-11 guardrails/quota/manual fallback                    | `gemini.py`, `matching.py`, API tests                                                          | Vaidik; no fake fallback predictions                         |
+| P3-12 observability                                       | API request middleware/request ID/status/latency logs                                          | Vaidik                                                       |
+| P4-1 auth/onboarding/profile                              | shop `app/shop/page.tsx`, `lib/client.ts`, `onboard_store` RPC                                 | Vinayak; coordinate entry supplies map pin                   |
+| P4-2, P4-3 ledger/atomic FEFO                             | ledger migration and database tests                                                            | Vinayak                                                      |
+| P4-4 purchase/inventory/alerts                            | shop inventory section, add_stock/list_expiring RPCs                                           | Vinayak                                                      |
+| P4-5 sell/barcode/discount/payment/print                  | shop quick-sell section, barcode-aware search RPC, print CSS                                   | Vinayak; timing target requires shop testing                 |
+| P4-6 CSV dry-run/export                                   | shop `lib/csv.ts`, CSV section and tests                                                       | Vinayak                                                      |
+| P4-7 prices/deals                                         | shop prices/deals section, set_price/create_deal                                               | Vinayak                                                      |
+| P4-8 Rx details/licence/pharmacist                        | create_invoice, shop sale warning/receipt                                                      | Vinayak; pharmacist-approved billing is a gate               |
+| P4-9 hold/pickup/cancel/expiry                            | pickup migration, API worker, shop reservations panel                                          | Vinayak/Vaidik/Rohan                                         |
+| P4-10 daily/expiry reports                                | flagged shop reports and inventory expiry panel                                                | Vinayak                                                      |
+| P4-11 Hindi/help/pilot                                    | shop labels, README, PRD acceptance gates                                                      | Vinayak; real-shop feedback is a gate                        |
 
 ## Entities and database ownership
 
@@ -4683,7 +4683,7 @@ means a real-world release acceptance task, not missing starter code.
 | ----------------------------- | ----------------------------------------------------------------------------------- |
 | Anjali `catalog/*catalog.sql` | medicines, stores, store_private, reference_prices                                  |
 | Vinayak `ledger/*ledger.sql`  | batches, stock_movements, invoices, invoice_items, deals, reservations, store_stock |
-| Vaidick `intel/*intel.sql`    | medicine_info                                                                       |
+| Vaidik `intel/*intel.sql`     | medicine_info                                                                       |
 
 `catalog/*permissions.sql` sets table RLS, admin and shop-owner access, public
 RPC execution and scoped backend permissions. `scripts/provision_api_roles.py`
@@ -4694,17 +4694,17 @@ creates login credentials separately from committed migration files.
 All routes live in `services/api/app/main.py`; request/response schemas live in
 `models.py`; generated OpenAPI in `packages/contracts/openapi.yaml`.
 
-| Route                                    | Implementation dependency                              | Owner   |
-| ---------------------------------------- | ------------------------------------------------------ | ------- |
-| POST /v1/scan/prescription               | gemini.extract → matching.match → tokens.issue         | Vaidick |
-| POST /v1/scan/strip                      | gemini.extract → matching.match                        | Vaidick |
-| POST /v1/match                           | matching + read-only catalog                           | Vaidick |
-| POST /v1/basket/check                    | deterministic salt/Rx grouping                         | Vaidick |
-| POST /v1/basket/optimize                 | repository.candidates → optimizer                      | Vaidick |
-| GET /v1/medicines/{id}/info              | unknown/Rx guard → cache → Gemini → scoped cache write | Vaidick |
-| GET /v1/medicines/{id}/generic-explainer | known-medicine check + constrained content             | Vaidick |
-| POST /v1/reservations                    | feature flag + known medicine + Rx token + reserve RPC | Vaidick |
-| GET /health                              | service mode/status                                    | Vaidick |
+| Route                                    | Implementation dependency                              | Owner  |
+| ---------------------------------------- | ------------------------------------------------------ | ------ |
+| POST /v1/scan/prescription               | gemini.extract → matching.match → tokens.issue         | Vaidik |
+| POST /v1/scan/strip                      | gemini.extract → matching.match                        | Vaidik |
+| POST /v1/match                           | matching + read-only catalog                           | Vaidik |
+| POST /v1/basket/check                    | deterministic salt/Rx grouping                         | Vaidik |
+| POST /v1/basket/optimize                 | repository.candidates → optimizer                      | Vaidik |
+| GET /v1/medicines/{id}/info              | unknown/Rx guard → cache → Gemini → scoped cache write | Vaidik |
+| GET /v1/medicines/{id}/generic-explainer | known-medicine check + constrained content             | Vaidik |
+| POST /v1/reservations                    | feature flag + known medicine + Rx token + reserve RPC | Vaidik |
+| GET /health                              | service mode/status                                    | Vaidik |
 
 ## RPC and event map
 
@@ -12732,7 +12732,7 @@ export default ts.config(
 ## `packages/contracts/openapi.yaml`
 
 ````yaml
-# Owner: Anjali (P1 / contract keeper); Vaidick (P3 / generated API schema)
+# Owner: Anjali (P1 / contract keeper); Vaidik (P3 / generated API schema)
 {
   "openapi": "3.1.0",
   "info": {
@@ -13849,7 +13849,7 @@ export default ts.config(
 ## `packages/contracts/src/api.generated.ts`
 
 ````ts
-// Owner: Anjali (P1 / contract keeper); Vaidick (P3 / generated API types)
+// Owner: Anjali (P1 / contract keeper); Vaidik (P3 / generated API types)
 /**
  * This file was auto-generated by openapi-typescript.
  * Do not make direct changes to the file.
@@ -15747,7 +15747,7 @@ select = ["E4", "E7", "E9", "F"]
 ## `scripts/export_contracts.py`
 
 ````py
-# Owner: Anjali (P1 / OpenAPI contract keeper); Vaidick (P3 / API schema source)
+# Owner: Anjali (P1 / OpenAPI contract keeper); Vaidik (P3 / API schema source)
 import json
 import sys
 import importlib
@@ -15761,12 +15761,12 @@ app = importlib.import_module("app.main").app
 
 target = ROOT / "packages/contracts/openapi.yaml"
 # JSON is a valid YAML document; use YAML comment for ownership.
-target.write_text("# Owner: Anjali (P1 / contract keeper); Vaidick (P3 / generated API schema)\n"
+target.write_text("# Owner: Anjali (P1 / contract keeper); Vaidik (P3 / generated API schema)\n"
                   + json.dumps(app.openapi(), indent=2) + "\n")
 print(target)
 generated = ROOT / "packages/contracts/src/api.generated.ts"
 subprocess.run(["npx", "openapi-typescript", str(target), "-o", str(generated)], cwd=ROOT, check=True)
-generated.write_text("// Owner: Anjali (P1 / contract keeper); Vaidick (P3 / generated API types)\n"
+generated.write_text("// Owner: Anjali (P1 / contract keeper); Vaidik (P3 / generated API types)\n"
                      + generated.read_text())
 if os.environ.get("CONTRACT_DATABASE_URL"):
     result = subprocess.run(
@@ -15901,7 +15901,7 @@ print(out)
 ## `services/api/Dockerfile`
 
 ````
-# Owner: Vaidick (P3 / API deployment; build from repository root)
+# Owner: Vaidik (P3 / API deployment; build from repository root)
 FROM python:3.12-slim
 WORKDIR /srv
 COPY services/api /srv/services/api
@@ -15916,14 +15916,14 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-acc
 ## `services/api/app/__init__.py`
 
 ````py
-# Owner: Vaidick (P3 / intelligence service)
+# Owner: Vaidik (P3 / intelligence service)
 
 ````
 
 ## `services/api/app/config.py`
 
 ````py
-# Owner: Vaidick (P3 / environment configuration)
+# Owner: Vaidik (P3 / environment configuration)
 from functools import lru_cache
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -15957,7 +15957,8 @@ def settings():
 ## `services/api/app/gemini.py`
 
 ````py
-# Owner: Vaidick (P3 / ephemeral OCR and constrained information generation)
+# Owner: Vaidik (P3 / ephemeral OCR and constrained information generation)
+import asyncio
 import base64
 import json
 import re
@@ -15969,11 +15970,19 @@ from .config import settings
 from .models import Parsed
 
 MAX_IMAGE = 5 * 1024 * 1024
+MAX_ATTEMPTS = 3
+RETRY_STATUS = {429, 500, 502, 503, 504}
 OCR_SCHEMA = {
     "type": "OBJECT", "properties": {"items": {"type": "ARRAY", "maxItems": 50, "items": {
         "type": "OBJECT", "properties": {k: {"type": "STRING", "nullable": True}
                                       for k in ("name", "strength", "form", "dose", "frequency", "duration")},
         "required": ["name", "strength", "form"]}}}, "required": ["items"],
+}
+INFO_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {field: {"type": "ARRAY", "items": {"type": "STRING"}}
+                   for field in ("uses", "side_effects", "precautions")},
+    "required": ["uses", "side_effects", "precautions"],
 }
 
 
@@ -16004,6 +16013,22 @@ async def image_from_request(request: Request):
     raise HTTPException(422, "Missing image field")
 
 
+async def post_with_retry(client, url, headers, payload):
+    """Retry transient Gemini failures with bounded exponential backoff."""
+    response = None
+    for attempt in range(MAX_ATTEMPTS):
+        response = await client.post(url, headers=headers, json=payload)
+        if response.status_code not in RETRY_STATUS or attempt + 1 == MAX_ATTEMPTS:
+            return response
+        retry_after = response.headers.get("retry-after")
+        try:
+            delay = min(float(retry_after), 4.0) if retry_after else float(2 ** attempt)
+        except ValueError:
+            delay = float(2 ** attempt)
+        await asyncio.sleep(delay)
+    return response
+
+
 async def generate(parts, schema=None):
     cfg = settings()
     if not cfg.gemini_api_key:
@@ -16013,13 +16038,14 @@ async def generate(parts, schema=None):
         config["responseSchema"] = schema
     try:
         async with httpx.AsyncClient(timeout=30) as client:
-            response = await client.post(
+            response = await post_with_retry(
+                client,
                 f"https://generativelanguage.googleapis.com/v1beta/models/{cfg.gemini_model}:generateContent",
-                headers={"x-goog-api-key": cfg.gemini_api_key},
-                json={"contents": [{"parts": parts}], "generationConfig": config})
+                {"x-goog-api-key": cfg.gemini_api_key},
+                {"contents": [{"parts": parts}], "generationConfig": config})
         if response.status_code == 429:
             raise HTTPException(503, "AI quota reached. Retry later or use manual entry.",
-                                headers={"Retry-After": "60"})
+                                headers={"Retry-After": response.headers.get("retry-after", "60")})
         response.raise_for_status()
         return json.loads(response.json()["candidates"][0]["content"]["parts"][0]["text"])
     except (httpx.HTTPError, KeyError, IndexError, ValueError):
@@ -16046,7 +16072,8 @@ async def information(medicine):
         "Return JSON with arrays of strings: uses, side_effects, precautions. "
         "No dosing, diagnosis, substitution, brands, prices, availability, or numeric instructions. "
         "If a fact is uncertain omit it. Include advice to ask a pharmacist. Metadata: "
-        + json.dumps({k: medicine[k] for k in ("generic_name", "composition", "strength", "form")}))}])
+        + json.dumps({k: medicine[k] for k in ("generic_name", "composition", "strength", "form")}))}],
+        INFO_SCHEMA)
     if not isinstance(result, dict):
         raise HTTPException(502, "Invalid information response")
     for field in ("uses", "side_effects", "precautions"):
@@ -16061,7 +16088,7 @@ async def information(medicine):
 ## `services/api/app/main.py`
 
 ````py
-# Owner: Vaidick (P3 / FastAPI routes, observability, rate limiting)
+# Owner: Vaidik (P3 / FastAPI routes, observability, rate limiting)
 import logging
 import asyncio
 import time
@@ -16084,7 +16111,27 @@ from .optimizer import optimize
 DISCLAIMER = "AI-generated educational information, not medical advice. Ask a doctor or pharmacist. No dosage advice."
 log = logging.getLogger("sasta.api")
 limits = defaultdict(deque)
+INFO_TTL_SECONDS = 3600
+INFO_CACHE_MAX = 512
 info_cache = {}
+
+
+def cache_get(key):
+    entry = info_cache.get(key)
+    if not entry:
+        return None
+    value, stored = entry
+    if time.monotonic() - stored > INFO_TTL_SECONDS:
+        info_cache.pop(key, None)
+        return None
+    return value
+
+
+def cache_set(key, value):
+    if key not in info_cache and len(info_cache) >= INFO_CACHE_MAX:
+        oldest = min(info_cache, key=lambda item: info_cache[item][1])
+        info_cache.pop(oldest, None)
+    info_cache[key] = (value, time.monotonic())
 
 
 @asynccontextmanager
@@ -16126,13 +16173,19 @@ async def observe(request: Request, call_next):
     while bucket and bucket[0] < started-60:
         bucket.popleft()
     if len(bucket) >= 60:
-        return JSONResponse({"detail": "Rate limit exceeded"}, 429, headers={"Retry-After": "60"})
+        return JSONResponse({"detail": "Rate limit exceeded"}, 429,
+                            headers={"Retry-After": "60", "X-Request-ID": request_id})
     bucket.append(started)
     if len(limits) > 10000:
         for key in list(limits):
             if not limits[key] or limits[key][-1] < started-60:
                 del limits[key]
-    response = await call_next(request)
+    try:
+        response = await call_next(request)
+    except Exception:
+        log.exception('{"request_id":"%s","method":"%s","status":500,"latency_ms":%.2f}',
+                      request_id, request.method, (time.monotonic()-started)*1000)
+        raise
     response.headers["X-Request-ID"] = request_id
     response.headers["Cache-Control"] = "no-store"
     log.info('{"request_id":"%s","method":"%s","status":%s,"latency_ms":%.2f}',
@@ -16183,12 +16236,15 @@ async def scan_strip(request: Request):
 
 @app.post("/v1/basket/check", response_model=CheckResult)
 def basket_check(body: BasketCheck):
+    catalog = {str(m["medicine_id"]): m for m in repository.catalog()}
     groups = defaultdict(list)
     rx = []
     for mid in dict.fromkeys(body.medicine_ids):
-        m = repository.medicine(mid)
-        groups[m["salt_key"]].append(mid)
-        if m["rx_required"]:
+        medicine = catalog.get(str(mid))
+        if not medicine:
+            raise HTTPException(404, "Unknown medicine")
+        groups[medicine["salt_key"]].append(mid)
+        if medicine["rx_required"]:
             rx.append(mid)
     return {"duplicate_salt": [{"salt_key": k, "medicine_ids": v} for k, v in groups.items() if len(v)>1],
             "rx_required": rx}
@@ -16209,15 +16265,16 @@ async def medicine_info(id: UUID):
     medicine = await run_in_threadpool(repository.medicine, id)
     if medicine["rx_required"]:
         raise HTTPException(403, "AI medicine information is available only for OTC medicines")
-    cached = info_cache.get(str(id)) or await run_in_threadpool(repository.cached_info, id)
+    cached = cache_get(str(id)) or await run_in_threadpool(repository.cached_info, id)
     if cached:
+        cache_set(str(id), cached)
         return Info(**{k: cached[k] for k in ("uses", "side_effects", "precautions", "source")},
                     generated_at=str(cached["generated_at"]), disclaimer=DISCLAIMER,
                     reviewed=cached.get("reviewed", False))
     generated = await gemini.information(medicine)
     generated.update(source=f"AI-generated: {settings().gemini_model}", generated_at=repository.now())
     await run_in_threadpool(repository.save_info, id, generated, settings().gemini_model)
-    info_cache[str(id)] = generated
+    cache_set(str(id), generated)
     return Info(**generated, disclaimer=DISCLAIMER)
 
 
@@ -16244,38 +16301,80 @@ def reservations(body: ReservationInput):
 ## `services/api/app/matching.py`
 
 ````py
-# Owner: Vaidick (P3 / deterministic matching and duplicate-salt checks)
+# Owner: Vaidik (P3 / deterministic matching and duplicate-salt checks)
 import re
 import unicodedata
 from rapidfuzz.fuzz import WRatio
 from .models import Match, Candidate
 
+# Common pharmacy shorthand. Expansion is symmetric: catalog text is normalised
+# with the same table, so "Tab" and "tablet" compare as one form.
+ABBREVIATIONS = {
+    "tab": "tablet", "tabs": "tablet", "cap": "capsule", "caps": "capsule",
+    "syp": "syrup", "syr": "syrup", "susp": "suspension", "inj": "injection",
+    "oint": "ointment", "dt": "tablet", "md": "tablet",
+}
+FORMS = {
+    "tablet": ("tablet", "tab", "dt", "md"),
+    "capsule": ("capsule", "cap"),
+    "syrup": ("syrup", "syp", "syr"),
+    "suspension": ("suspension", "susp"),
+    "injection": ("injection", "inj"),
+    "ointment": ("ointment", "oint"),
+    "cream": ("cream",),
+    "drops": ("drops", "drop"),
+}
+STRENGTH = re.compile(r"\d+(?:\.\d+)?\s*(?:mg|mcg|ug|g|ml|iu|%)", re.I)
+
 
 def normalize(text):
-    return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", text).lower()).strip()
+    text = unicodedata.normalize("NFKC", str(text or "")).lower()
+    text = re.sub(r"[^a-z0-9%.]+", " ", text)
+    words = [ABBREVIATIONS.get(word.strip("."), word.strip(".")) for word in text.split()]
+    return " ".join(words).strip()
+
+
+def strengths(text):
+    """Canonical strength tokens, unit-normalised so text and catalog agree."""
+    found = set()
+    for token in STRENGTH.findall(str(text or "")):
+        token = token.replace(" ", "").lower().replace("mcg", "ug").replace("µg", "ug")
+        found.add(token)
+    return found
+
+
+def requested_forms(text):
+    text = normalize(text)
+    return {form for form, aliases in FORMS.items()
+            if any(re.search(rf"\b{re.escape(alias)}\b", text) for alias in aliases)}
 
 
 def match(text, catalog):
     text = normalize(text)
-    strengths = set(re.findall(r"\d+(?:\.\d+)?\s*(?:mg|mcg|ml|g)\b", text))
-    strengths = {s.replace(" ", "") for s in strengths}
-    forms = {"tablet": ("tablet", "tab"), "capsule": ("capsule", "cap"),
-             "syrup": ("syrup",), "cream": ("cream",), "injection": ("injection", "inj")}
-    requested = {form for form, aliases in forms.items()
-                 if any(re.search(rf"\b{a}\b", text) for a in aliases)}
+    want_strengths = strengths(text)
+    want_forms = requested_forms(text)
     ranked = []
-    for m in catalog:
-        score = WRatio(text, normalize(m["brand"])) / 100
-        mismatch = (strengths and normalize(m["strength"]).replace(" ", "") not in strengths
-                    or requested and m["form"] not in requested)
-        if mismatch:
+    for medicine in catalog:
+        # Compare against every name the medicine is known by, not just the brand.
+        names = [medicine.get("brand"), medicine.get("generic_name")]
+        names += [part.get("salt") for part in medicine.get("composition") or []]
+        names = [normalize(name) for name in names if name]
+        score = max((WRatio(text, name) for name in names), default=0) / 100
+
+        have_strengths = strengths(medicine.get("strength"))
+        if want_strengths and have_strengths and not (want_strengths & have_strengths):
+            score = min(score, 0.49)  # a strength conflict can never be confident
+        if want_forms and medicine.get("form") not in want_forms:
             score = min(score, 0.49)
+
         if score >= 0.35:
-            ranked.append(Candidate(medicine_id=m["medicine_id"], brand=m["brand"], score=round(score, 3)))
-    ranked.sort(key=lambda c: (-c.score, c.brand))
+            ranked.append(Candidate(medicine_id=medicine["medicine_id"], brand=medicine["brand"],
+                                    score=round(score, 3)))
+    ranked.sort(key=lambda candidate: (-candidate.score, candidate.brand))
     ranked = ranked[:5]
     confidence = ranked[0].score if ranked else 0
     margin = confidence - ranked[1].score if len(ranked) > 1 else confidence
+    # Never auto-select an ambiguous or explicitly uncertain ("?") reading.
     confident = confidence >= 0.90 and margin >= 0.08 and "?" not in text
     return Match(medicine_id=ranked[0].medicine_id if confident else None,
                  candidates=ranked, confidence=confidence)
@@ -16285,7 +16384,7 @@ def match(text, catalog):
 ## `services/api/app/models.py`
 
 ````py
-# Owner: Vaidick (P3 / validated API contract models)
+# Owner: Vaidik (P3 / validated API contract models)
 from typing import Literal
 from uuid import UUID
 from pydantic import BaseModel, Field, ConfigDict
@@ -16430,7 +16529,7 @@ class Reservation(StrictModel):
 ## `services/api/app/optimizer.py`
 
 ````py
-# Owner: Vaidick (P3 / deterministic four-plan optimizer)
+# Owner: Vaidik (P3 / deterministic four-plan optimizer)
 from collections import defaultdict
 from decimal import Decimal
 from itertools import combinations
@@ -16496,7 +16595,7 @@ def optimize(request, rows, catalog):
 ## `services/api/app/repository.py`
 
 ````py
-# Owner: Vaidick (P3 / read-only catalog adapter and scoped writes)
+# Owner: Vaidik (P3 / read-only catalog adapter and scoped writes)
 import json
 import math
 from datetime import datetime, timezone
@@ -16556,11 +16655,12 @@ def candidates(ids, lat, lng, radius):
     if not settings().use_demo_data:
         return query("select * from public.basket_candidates(%s::uuid[],%s,%s,%s)", (ids, lat, lng, radius))
     data = fixture()
+    wanted = {str(i) for i in ids}
     result = []
     for offer in data["offers"]:
         m, s = data["medicines"][offer["medicine"]], data["stores"][offer["store"]]
         km = distance(lat, lng, s["lat"], s["lng"])
-        if m["medicine_id"] in {str(i) for i in ids} and km <= radius:
+        if m["medicine_id"] in wanted and km <= radius:
             result.append(dict(medicine_id=m["medicine_id"], store_id=s["store_id"], price=offer["price"],
                                mrp=m["mrp"], availability="low" if offer["qty"] <= 5 else "in_stock",
                                distance_km=km))
@@ -16605,7 +16705,7 @@ def stringify(value):
 ## `services/api/app/tokens.py`
 
 ````py
-# Owner: Vaidick (P3 / short-lived scoped Rx tokens)
+# Owner: Vaidik (P3 / short-lived scoped Rx tokens)
 import secrets
 import time
 import jwt
@@ -16642,7 +16742,7 @@ def verify(token, medicine_id):
 ## `services/api/pyproject.toml`
 
 ````toml
-# Owner: Vaidick (P3 / FastAPI dependencies and tooling)
+# Owner: Vaidik (P3 / FastAPI dependencies and tooling)
 [build-system]
 requires = ["setuptools>=75"]
 build-backend = "setuptools.build_meta"
@@ -16673,21 +16773,27 @@ select = ["E4", "E7", "E9", "F"]
 ## `services/api/tests/test_api.py`
 
 ````py
-# Owner: Vaidick (P3 / matching, optimizer and privacy guardrails)
+# Owner: Vaidik (P3 / matching, optimizer and privacy guardrails)
+import asyncio
+import json
+from types import SimpleNamespace
 from uuid import UUID
+import httpx
 import pytest
 import time
 import jwt
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 from hypothesis import given, strategies as st
+from app import gemini, matching, repository, tokens
+from app import main as api_main
 from app.main import app, limits
-from app import repository, matching, tokens
 from app.models import Optimize
 from app.optimizer import optimize
 
 client = TestClient(app)
 MID = "10000000-0000-4000-8000-000000000001"
+RX_ID = "10000000-0000-4000-8000-000000000003"
 
 
 def test_health_and_unknown_refusal():
@@ -16737,6 +16843,115 @@ def test_plan_totals_and_no_invented_offers(qty):
         assert not plan.missing
         for store in plan.stores:
             assert any(str(store.store_id) == str(row["store_id"]) for row in rows)
+
+
+@given(st.integers(min_value=1, max_value=100))
+def test_plans_are_disjoint_and_balanced_respects_appendix_b(qty):
+    request = Optimize(items=[{"medicine_id": MID, "qty": qty}], lat=26.8467, lng=80.9462)
+    plans = optimize(request, repository.candidates([MID], request.lat, request.lng, 10),
+                     repository.catalog())
+    for plan in plans:
+        store_ids = [store.store_id for store in plan.stores]
+        item_ids = [item.medicine_id for store in plan.stores for item in store.items]
+        assert len(store_ids) == len(set(store_ids))
+        assert len(item_ids) == len(set(item_ids))
+
+    def score(plan):
+        return plan.total + 8*plan.total_distance_km + 15*(len(plan.stores)-1)
+
+    balanced = next(p for p in plans if p.plan_id == "balanced")
+    nearest = next(p for p in plans if p.plan_id == "nearest")
+    assert len(balanced.stores) <= 2
+    assert score(balanced) <= score(nearest)
+
+
+def test_matching_normalizes_pharmacy_shorthand_and_strength_units():
+    assert matching.normalize("Tab. 500 MG") == "tablet 500 mg"
+    assert matching.strengths("500 mg") == matching.strengths("500MG") == {"500mg"}
+    assert matching.strengths("250 mcg") == {"250ug"}
+    assert matching.requested_forms("1 TAB") == {"tablet"}
+
+
+def test_basket_check_groups_salts_and_flags_rx():
+    response = client.post("/v1/basket/check",
+                           json={"medicine_ids": [MID, "10000000-0000-4000-8000-000000000002", RX_ID]})
+    assert response.status_code == 200
+    body = response.json()
+    assert body["duplicate_salt"] == [{"salt_key": "paracetamol:500mg",
+                                       "medicine_ids": [MID, "10000000-0000-4000-8000-000000000002"]}]
+    assert body["rx_required"] == [RX_ID]
+    assert client.post("/v1/basket/check",
+                       json={"medicine_ids": ["00000000-0000-4000-8000-000000000000"]}).status_code == 404
+
+
+def test_info_cache_expires_and_is_bounded(monkeypatch):
+    api_main.info_cache.clear()
+    api_main.cache_set("a", {"uses": ["demo"]})
+    assert api_main.cache_get("a") == {"uses": ["demo"]}
+    monkeypatch.setattr(api_main, "INFO_TTL_SECONDS", -1)
+    assert api_main.cache_get("a") is None
+
+    api_main.info_cache.clear()
+    monkeypatch.setattr(api_main, "INFO_CACHE_MAX", 2)
+    for key in ("a", "b", "c"):
+        api_main.cache_set(key, key)
+        time.sleep(0.001)  # make eviction order deterministic
+    assert set(api_main.info_cache) == {"b", "c"}
+
+
+class FakeGeminiClient:
+    def __init__(self, responses):
+        self.responses = list(responses)
+        self.calls = 0
+
+    async def __aenter__(self):
+        return self
+
+    async def __aexit__(self, *exc):
+        return False
+
+    async def post(self, *args, **kwargs):
+        self.calls += 1
+        return self.responses.pop(0)
+
+
+def gemini_response(status, text=None, retry_after=None):
+    payload = {"candidates": [{"content": {"parts": [{"text": text}]}}]} if text is not None else {}
+    headers = {"retry-after": retry_after} if retry_after is not None else {}
+    return httpx.Response(status, json=payload, headers=headers,
+                          request=httpx.Request("POST", "https://example.test"))
+
+
+def test_gemini_retries_transient_failures(monkeypatch):
+    client_stub = FakeGeminiClient([gemini_response(429, retry_after="0"),
+                                    gemini_response(200, json.dumps({"items": []}))])
+    monkeypatch.setattr(gemini.httpx, "AsyncClient", lambda **kwargs: client_stub)
+    monkeypatch.setattr(gemini, "settings",
+                        lambda: SimpleNamespace(gemini_api_key="key", gemini_model="model"))
+    assert asyncio.run(gemini.generate([{"text": "hello"}])) == {"items": []}
+    assert client_stub.calls == 2
+
+
+def test_gemini_gives_up_after_bounded_retries(monkeypatch):
+    client_stub = FakeGeminiClient([gemini_response(503, retry_after="0")] * gemini.MAX_ATTEMPTS)
+    monkeypatch.setattr(gemini.httpx, "AsyncClient", lambda **kwargs: client_stub)
+    monkeypatch.setattr(gemini, "settings",
+                        lambda: SimpleNamespace(gemini_api_key="key", gemini_model="model"))
+    with pytest.raises(HTTPException) as error:
+        asyncio.run(gemini.generate([{"text": "hello"}]))
+    assert error.value.status_code == 503
+    assert client_stub.calls == gemini.MAX_ATTEMPTS
+
+
+def test_rate_limit_response_carries_request_id():
+    limits.clear()
+    limits["testclient"].extend([time.monotonic()] * 60)
+    try:
+        response = client.get("/health")
+        assert response.status_code == 429
+        assert response.headers["X-Request-ID"]
+    finally:
+        limits.clear()
 
 ````
 

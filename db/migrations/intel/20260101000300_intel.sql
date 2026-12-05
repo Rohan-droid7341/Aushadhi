@@ -1,4 +1,4 @@
--- Owner: Vaidick (P3 / cached medicine information)
+-- Owner: Vaidik (P3 / cached medicine information)
 create table public.medicine_info (
   medicine_id uuid primary key references public.medicines,
   uses jsonb not null default '[]', side_effects jsonb not null default '[]',

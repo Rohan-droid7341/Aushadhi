@@ -1,4 +1,4 @@
-# Owner: Vaidick (P3 / read-only catalog adapter and scoped writes)
+# Owner: Vaidik (P3 / read-only catalog adapter and scoped writes)
 import json
 import math
 from datetime import datetime, timezone
@@ -58,11 +58,12 @@ def candidates(ids, lat, lng, radius):
     if not settings().use_demo_data:
         return query("select * from public.basket_candidates(%s::uuid[],%s,%s,%s)", (ids, lat, lng, radius))
     data = fixture()
+    wanted = {str(i) for i in ids}
     result = []
     for offer in data["offers"]:
         m, s = data["medicines"][offer["medicine"]], data["stores"][offer["store"]]
         km = distance(lat, lng, s["lat"], s["lng"])
-        if m["medicine_id"] in {str(i) for i in ids} and km <= radius:
+        if m["medicine_id"] in wanted and km <= radius:
             result.append(dict(medicine_id=m["medicine_id"], store_id=s["store_id"], price=offer["price"],
                                mrp=m["mrp"], availability="low" if offer["qty"] <= 5 else "in_stock",
                                distance_km=km))

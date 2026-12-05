@@ -1,4 +1,4 @@
-# Owner: Vaidick (P3 / API deployment; build from repository root)
+# Owner: Vaidik (P3 / API deployment; build from repository root)
 FROM python:3.12-slim
 WORKDIR /srv
 COPY services/api /srv/services/api

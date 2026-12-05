@@ -1,4 +1,4 @@
-# Owner: Vaidick (P3 / validated API contract models)
+# Owner: Vaidik (P3 / validated API contract models)
 from typing import Literal
 from uuid import UUID
 from pydantic import BaseModel, Field, ConfigDict

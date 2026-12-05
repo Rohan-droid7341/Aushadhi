@@ -1,4 +1,4 @@
-<!-- Owner: Shared — Anjali (P1 / primary repository maintainer); Rohan, Vaidick, Vinayak -->
+<!-- Owner: Shared — Anjali (P1 / primary repository maintainer); Rohan, Vaidik, Vinayak -->
 
 # Sasta Dawa
 
@@ -86,7 +86,7 @@ The public anon key is intentionally browser-visible.
 | -------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | **Anjali (P1)**            | Data & Platform, contract keeper   | `db/migrations/catalog/**`, `db/seed/**`, `supabase/**`, `packages/contracts/**`; platform/RLS tests |
 | **Rohan (P2)**             | Customer App & design system       | `apps/customer/**`, `packages/ui-tokens/**`, `playwright.config.ts`                                  |
-| **Vaidick (P3)**           | Intelligence Services              | `services/api/**`, `db/migrations/intel/**`; API/OCR/matching/optimizer/token tests                  |
+| **Vaidik (P3)**            | Intelligence Services              | `services/api/**`, `db/migrations/intel/**`; API/OCR/matching/optimizer/token tests                  |
 | **Vinayak (P4)**           | Shop Portal & Ledger               | `apps/shop/**`, `db/migrations/ledger/**`; ledger/concurrency/CSV tests                              |
 | **Shared; Anjali primary** | Repository infrastructure          | Root configs, dependency lock, `Makefile`, `scripts/**`, `.github/**`, `docs/**`, this README        |
 | **Anjali + Vinayak**       | Cross-module database verification | `db/tests/test_database.py`                                                                          |

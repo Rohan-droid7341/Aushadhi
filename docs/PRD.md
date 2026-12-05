@@ -1,4 +1,4 @@
-<!-- Owner: Shared — Anjali (P1 / PRD keeper); Rohan (P2), Vaidick (P3), Vinayak (P4) -->
+<!-- Owner: Shared — Anjali (P1 / PRD keeper); Rohan (P2), Vaidik (P3), Vinayak (P4) -->
 
 # Sasta Dawa — Product Requirements Document v1.0
 
@@ -6,7 +6,7 @@
 
 This repository's implementation brief preserves the supplied PRD's requirements,
 contracts, assignments and acceptance targets. Team aliases resolve as:
-P1 **Anjali**, P2 **Rohan**, P3 **Vaidick**, P4 **Vinayak**.
+P1 **Anjali**, P2 **Rohan**, P3 **Vaidik**, P4 **Vinayak**.
 
 ## 1. Summary
 
@@ -53,27 +53,27 @@ that these release targets have been met.
 
 ## 4. Scope and ownership
 
-| Feature                                            | Priority | Ownership                                                       |
-| -------------------------------------------------- | -------- | --------------------------------------------------------------- |
-| Catalog, stores, search, comparisons               | Must     | Anjali data; Rohan UI                                           |
-| Blinkit-style home, categories, deals carousel     | Must     | Rohan                                                           |
-| Detail, store prices, generic alternatives         | Must     | Anjali data; Rohan UI                                           |
-| Closest/cheapest map, Call, Directions             | Must     | Rohan                                                           |
-| Prescription/receipt OCR and review                | Must     | Vaidick service; Rohan UI                                       |
-| Basket and Cheapest / Nearest / Balanced optimizer | Must     | Vaidick logic; Rohan UI                                         |
-| Rx gating                                          | Must     | Vaidick token; Anjali flag; Rohan UI; Vinayak shop verification |
-| OTC uses/side effects                              | Must     | Vaidick generation; Rohan UI                                    |
-| Duplicate salts and generic trust explainer        | Must     | Vaidick; Rohan                                                  |
-| Ledger, purchase, quick-sell, invoice print        | Must     | Vinayak                                                         |
-| CSV, price/deal edits, expiry alerts               | Must     | Vinayak                                                         |
-| Realtime stock                                     | Must     | Vinayak writes; Anjali platform; Rohan subscribes               |
-| Pharmacist trust                                   | Should   | Anjali schema; Vinayak profile; Rohan display                   |
-| Strip scan                                         | Should   | Vaidick; Rohan                                                  |
-| WhatsApp, offline saved results, refill/savings    | Should   | Rohan                                                           |
-| Large text, contrast, Hindi                        | Should   | Rohan                                                           |
-| Pickup reservations                                | Should   | Vinayak holds; Vaidick Rx; Rohan UI                             |
-| Daily sales/expiry reports                         | Could    | Vinayak                                                         |
-| Offline shop, purchase-bill OCR, delivery          | Future   | Future work                                                     |
+| Feature                                            | Priority | Ownership                                                      |
+| -------------------------------------------------- | -------- | -------------------------------------------------------------- |
+| Catalog, stores, search, comparisons               | Must     | Anjali data; Rohan UI                                          |
+| Blinkit-style home, categories, deals carousel     | Must     | Rohan                                                          |
+| Detail, store prices, generic alternatives         | Must     | Anjali data; Rohan UI                                          |
+| Closest/cheapest map, Call, Directions             | Must     | Rohan                                                          |
+| Prescription/receipt OCR and review                | Must     | Vaidik service; Rohan UI                                       |
+| Basket and Cheapest / Nearest / Balanced optimizer | Must     | Vaidik logic; Rohan UI                                         |
+| Rx gating                                          | Must     | Vaidik token; Anjali flag; Rohan UI; Vinayak shop verification |
+| OTC uses/side effects                              | Must     | Vaidik generation; Rohan UI                                    |
+| Duplicate salts and generic trust explainer        | Must     | Vaidik; Rohan                                                  |
+| Ledger, purchase, quick-sell, invoice print        | Must     | Vinayak                                                        |
+| CSV, price/deal edits, expiry alerts               | Must     | Vinayak                                                        |
+| Realtime stock                                     | Must     | Vinayak writes; Anjali platform; Rohan subscribes              |
+| Pharmacist trust                                   | Should   | Anjali schema; Vinayak profile; Rohan display                  |
+| Strip scan                                         | Should   | Vaidik; Rohan                                                  |
+| WhatsApp, offline saved results, refill/savings    | Should   | Rohan                                                          |
+| Large text, contrast, Hindi                        | Should   | Rohan                                                          |
+| Pickup reservations                                | Should   | Vinayak holds; Vaidik Rx; Rohan UI                             |
+| Daily sales/expiry reports                         | Could    | Vinayak                                                        |
+| Offline shop, purchase-bill OCR, delivery          | Future   | Future work                                                    |
 
 ## 5. Independent working principles
 
@@ -87,7 +87,7 @@ Integrate at planned windows. Gate Should/Could features behind flags.
 ```text
 Customer Next.js (Rohan) ── public RPC / broadcast ─┐
 Shop Next.js (Vinayak) ── JWT / write RPC ─────────┼─ Supabase (Anjali)
-FastAPI (Vaidick) ── read role / scoped writer ───┘
+FastAPI (Vaidik) ── read role / scoped writer ───┘
         └─ Gemini: ephemeral OCR and constrained OTC text
 ```
 
@@ -101,7 +101,7 @@ prices, deals and distances. The LLM never supplies optimizer offers.
 
 `packages/contracts`, `db/migrations/catalog`, `db/seed`: Anjali.
 `apps/customer`, `packages/ui-tokens`: Rohan.
-`services/api`, `db/migrations/intel`: Vaidick.
+`services/api`, `db/migrations/intel`: Vaidik.
 `apps/shop`, `db/migrations/ledger`: Vinayak.
 Root tooling and documentation: shared; Anjali maintains.
 
@@ -120,7 +120,7 @@ Root tooling and documentation: shared; Anjali maintains.
 | Vinayak | deals            | id, store_id, medicine_id?, category?, type, discount_pct, valid_from, valid_to                                                                                                                 |
 | Vinayak | reservations     | id, store_id, medicine_id, qty, contact, status, expires_at, created_at                                                                                                                         |
 | Vinayak | store_stock      | (store_id,medicine_id) PK, qty, best_price, mrp, nearest_expiry, updated_at                                                                                                                     |
-| Vaidick | medicine_info    | medicine_id, uses[], side_effects[], precautions[], source, model, generated_at, reviewed                                                                                                       |
+| Vaidik  | medicine_info    | medicine_id, uses[], side_effects[], precautions[], source, model, generated_at, reviewed                                                                                                       |
 
 Movement types: purchase, sale, sale_return, purchase_return, adjustment,
 expiry_writeoff, reservation_hold, reservation_release. Quantities are signed.
@@ -141,7 +141,7 @@ Store sources: `shop_signup`, `osm`, `demo`.
 | deals_near            | lat, lng, radius_km                 | active deals                                                                |
 | categories            | none                                | category counts                                                             |
 
-### 7.4 FastAPI — Vaidick
+### 7.4 FastAPI — Vaidik
 
 | Method/path                              | Input                                                | Output                                                                    |
 | ---------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------- |
@@ -192,8 +192,8 @@ changes require agreement.
 | Consumer | Dependency                    | Development path                                    |
 | -------- | ----------------------------- | --------------------------------------------------- |
 | Rohan    | Anjali public RPCs            | development fixture adapter, NEXT_PUBLIC_USE_MOCKS  |
-| Rohan    | Vaidick OCR/optimizer/info    | local API; real OCR key or explicit manual fallback |
-| Vaidick  | Anjali catalog, Vinayak stock | demo fixture or local seeded Supabase               |
+| Rohan    | Vaidik OCR/optimizer/info     | local API; real OCR key or explicit manual fallback |
+| Vaidik   | Anjali catalog, Vinayak stock | demo fixture or local seeded Supabase               |
 | Vinayak  | Anjali catalog                | local seed and real search RPC                      |
 | Anjali   | store_stock shape             | frozen table contract and ledger-derived dev seed   |
 
@@ -243,7 +243,7 @@ as demo. Do not edit other owners' folders.
 Kickoff: build customer app and design tokens only. Mobile-first English/Hindi;
 use frozen contracts and mocks until live endpoints. Never call an LLM in browser.
 
-### P3 — Vaidick: Intelligence Services
+### P3 — Vaidik: Intelligence Services
 
 | ID    | Assignment / done when                                                               |
 | ----- | ------------------------------------------------------------------------------------ |
@@ -312,7 +312,7 @@ scraping.
 ## 13. Testing and demo
 
 Anjali: RPC/index/performance/RLS. Rohan: components and Playwright
-search/scan/results/offline. Vaidick: matching/OCR goldens, optimizer properties,
+search/scan/results/offline. Vaidik: matching/OCR goldens, optimizer properties,
 unknown/dosage guardrails. Vinayak: concurrent last-unit, stock invariant, CSV.
 
 Three-minute demo: search prices/deals → scan/fix flagged item/review/plans →
