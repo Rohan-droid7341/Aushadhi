@@ -179,3 +179,30 @@ test("Hindi preference persists and pharmacy list survives unavailable map tiles
     page.getByRole("complementary", { name: "चुनी हुई दवा दुकान की जानकारी" }),
   ).toBeVisible();
 });
+
+test("OCR unavailability is shown alongside manual entry", async ({ page }) => {
+  await page.route("**/v1/scan/prescription/stock?*", (route) =>
+    route.fulfill({
+      status: 503,
+      headers: { "access-control-allow-origin": "*" },
+      json: {
+        detail: "OCR is unavailable. Enter the medicine names manually.",
+      },
+    }),
+  );
+  await page.goto("/");
+  const scan = page.locator("#scan");
+  await scan.getByLabel("I consent to image processing.").check();
+  await scan.getByLabel("Prescription image", { exact: true }).setInputFiles({
+    name: "prescription.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(
+      "mock image; this test simulates an unavailable OCR provider",
+    ),
+  });
+  await expect(scan.getByRole("alert")).toContainText("OCR is unavailable");
+  await expect(scan.getByLabel("Or enter one medicine per line")).toBeEnabled();
+  await expect(
+    scan.getByRole("button", { name: "Confirm reviewed list" }),
+  ).toHaveCount(0);
+});

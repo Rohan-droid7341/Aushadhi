@@ -42,6 +42,7 @@ const areas = [
   ["26.86,80.98", "Gomti Nagar · 226010"],
   ["26.88,80.94", "Aliganj · 226024"],
 ];
+type ActionRegion = "medicine" | "scan" | "basket";
 type Basket = { medicine: Medicine; qty: number }[];
 type Alternative = {
   medicine_id: string;
@@ -68,7 +69,13 @@ export default function Home() {
   const [consent, setConsent] = useState(false);
   const [manual, setManual] = useState("");
   const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [pendingAction, setPendingAction] = useState<ActionRegion | null>(null);
+  const [actionError, setActionError] = useState<{
+    region: ActionRegion;
+    message: string;
+  } | null>(null);
+  const actionLock = useRef(false);
+  const busy = pendingAction !== null;
   const [info, setInfo] = useState<
     | { kind: "generic"; data: ApiComponents["schemas"]["Explainer"] }
     | { kind: "otc"; data: ApiComponents["schemas"]["Info"] }
@@ -105,16 +112,34 @@ export default function Home() {
   const searchKey = JSON.stringify([query.trim(), category, location, retry]);
   const loadingSearch = searching && loadedSearch !== searchKey;
 
-  async function action(work: () => Promise<void>) {
-    setError("");
-    setBusy(true);
+  async function action(region: ActionRegion, work: () => Promise<void>) {
+    if (actionLock.current) return;
+    actionLock.current = true;
+    setActionError(null);
+    setPendingAction(region);
     try {
       await work();
-    } catch (e) {
-      setError(e instanceof Error ? e.message : t.unknownError);
+    } catch (error) {
+      setActionError({
+        region,
+        message: error instanceof Error ? error.message : t.unknownError,
+      });
     } finally {
-      setBusy(false);
+      actionLock.current = false;
+      setPendingAction(null);
     }
+  }
+  function actionFeedback(region: ActionRegion) {
+    return (
+      <>
+        {pendingAction === region && <p role="status">{t.working}</p>}
+        {actionError?.region === region && (
+          <p role="alert" className="error">
+            {actionError.message}
+          </p>
+        )}
+      </>
+    );
   }
   useEffect(() => {
     let current = true;
@@ -522,7 +547,6 @@ export default function Home() {
           {error}
         </p>
       )}
-      {busy && <p role="status">{t.working}</p>}
       {status && <p role="status">{status}</p>}
       <nav className="rail" aria-label={t.categories}>
         {["", ...categoryList].map((value) => (
@@ -689,6 +713,7 @@ export default function Home() {
           >
             {t.closeDetails}
           </Button>
+          {actionFeedback("medicine")}
           <p>{t.availabilityDisclaimer}</p>
           <p>
             {selected.generic_name} · {selected.strength} · {selected.form} ·{" "}
@@ -745,7 +770,7 @@ export default function Home() {
           {!alternatives.length && <p>{t.noAlternatives}</p>}
           <Button
             onClick={() =>
-              action(async () => {
+              action("medicine", async () => {
                 const request = detailVersion.current;
                 const data = await api<ApiComponents["schemas"]["Explainer"]>(
                   `/v1/medicines/${selected.medicine_id}/generic-explainer`,
@@ -760,7 +785,7 @@ export default function Home() {
           {!selected.rx_required && (
             <Button
               onClick={() =>
-                action(async () => {
+                action("medicine", async () => {
                   const request = detailVersion.current;
                   const data = await api<ApiComponents["schemas"]["Info"]>(
                     `/v1/medicines/${selected.medicine_id}/info`,
@@ -801,6 +826,7 @@ export default function Home() {
       )}
       <section id="scan" className="panel">
         <h2>{t.scan}</h2>
+        {actionFeedback("scan")}
         <p>{t.imageDisclosure}</p>
         <label className="row">
           <input
@@ -823,7 +849,7 @@ export default function Home() {
               if (!file) return;
               setScan(null);
               setToken(null);
-              void action(() => uploadPrescription(file));
+              void action("scan", () => uploadPrescription(file));
             }}
           />
         </label>
@@ -840,7 +866,7 @@ export default function Home() {
                   event.currentTarget.value = "";
                   if (!file) return;
                   setStripResult(null);
-                  void action(async () => {
+                  void action("scan", async () => {
                     const body = new FormData();
                     body.append("image", file);
                     const result = await api<ApiComponents["schemas"]["Strip"]>(
@@ -880,7 +906,7 @@ export default function Home() {
         <Button
           disabled={!manual.trim() || busy}
           onClick={() =>
-            action(() =>
+            action("scan", () =>
               reviewTexts(
                 manual
                   .split("\n")
@@ -934,7 +960,7 @@ export default function Home() {
                 />
                 <Button
                   onClick={() =>
-                    action(async () => {
+                    action("scan", async () => {
                       const [match] = await api<Match[]>("/v1/match", {
                         texts: [item.raw_text],
                       });
@@ -1021,7 +1047,7 @@ export default function Home() {
                 scan.items.some((i) => !i.match.medicine_id)
               }
               onClick={() =>
-                action(async () => {
+                action("scan", async () => {
                   const reviewedMedicines = await Promise.all(
                     scan.items.map(async (item) => {
                       const candidate = item.match.candidates.find(
@@ -1051,6 +1077,7 @@ export default function Home() {
       </section>
       <section id="basket" className="panel">
         <h2>{t.basket}</h2>
+        {actionFeedback("basket")}
         {basket.map((item) => (
           <div className="row" key={item.medicine.medicine_id}>
             <span>{item.medicine.brand}</span>
@@ -1089,7 +1116,7 @@ export default function Home() {
         <Button
           disabled={!basket.length || busy}
           onClick={() =>
-            action(async () => {
+            action("basket", async () => {
               if (basket.length > 50) throw new Error(t.basketLimit);
               const version = ++tripVersion.current;
               const result = await api<{ plans: Plan[] }>(
@@ -1116,7 +1143,7 @@ export default function Home() {
           <Button
             disabled={!currentPlan || !!scan || busy}
             onClick={() =>
-              action(async () => {
+              action("basket", async () => {
                 if (basket.length !== 1 || !currentPlan?.stores.length)
                   throw new Error(t.reserveSingle);
                 const item = basket[0];
