@@ -24,7 +24,7 @@ means a real-world release acceptance task, not missing starter code.
 | P2-4, P2-5 home/search/category/filter                    | customer `app/page.tsx`, search/categories/deals RPCs                                          | Rohan; functional starter merchandising                      |
 | P2-6 detail/generics/OTC                                  | customer selected-medicine panel, public RPCs, API info routes                                 | Rohan UI, Anjali data, Vaidik content                        |
 | P2-7 basket/duplicates/Rx                                 | customer basket panel, API basket/check and tokens                                             | Rohan/Vaidik                                                 |
-| P2-8 scan/review/receipt/strip                            | customer scan panel; API `gemini.py`, `matching.py`, scan routes                               | Rohan/Vaidik; receipts use the same medicine extraction path |
+| P2-8 scan/review/receipt/strip                            | customer scan panel; API `ai.py`, `matching.py`, scan routes                                   | Rohan/Vaidik; receipts use the same medicine extraction path |
 | P2-9 results/map/call/directions                          | customer results panel, `components/store-map.tsx`                                             | Rohan                                                        |
 | P2-10 public store detail                                 | store cards and `store_detail` RPC                                                             | Rohan/Anjali                                                 |
 | P2-11 optional share/offline/refill/savings/accessibility | customer `lib/features.ts`, feature-gated page sections                                        | Rohan; saved results/refill date are opt-in device storage   |
@@ -32,13 +32,13 @@ means a real-world release acceptance task, not missing starter code.
 | P3-1 config/CORS/rate limits/Docker/health                | API `config.py`, `main.py`, Dockerfile                                                         | Vaidik                                                       |
 | P3-2 DB read adapter                                      | API `repository.py`, role provisioning script                                                  | Vaidik; Anjali defines grants                                |
 | P3-3 matching                                             | API `matching.py`, tests                                                                       | Vaidik; ~100-line labelled ≥85% evaluation is a gate         |
-| P3-4, P3-5 OCR/strip/no persistence                       | API `gemini.py`, `models.py`, scan routes                                                      | Vaidik; Gemini credentials required                          |
+| P3-4, P3-5 OCR/strip/no persistence                       | API `ai.py`, `models.py`, scan routes                                                          | Vaidik; OpenAI credentials required                          |
 | P3-6 basket/token                                         | API `tokens.py`, basket/check route                                                            | Vaidik; HMAC scope/expiry tests                              |
 | P3-7 optimizer                                            | API `optimizer.py`, property tests                                                             | Vaidik; DB offers only                                       |
 | P3-8 info/cache/review                                    | API info route, `repository.py`, intel migration                                               | Vaidik; popular batch scheduling is a deployment refinement  |
 | P3-9 generic trust                                        | generic-explainer API route, customer panel                                                    | Vaidik/Rohan                                                 |
 | P3-10 reservations/Rx                                     | reservations API, token verifier, pickup migration                                             | Vaidik API; Vinayak stock                                    |
-| P3-11 guardrails/quota/manual fallback                    | `gemini.py`, `matching.py`, API tests                                                          | Vaidik; no fake fallback predictions                         |
+| P3-11 guardrails/quota/manual fallback                    | `ai.py`, `matching.py`, API tests                                                              | Vaidik; no fake fallback predictions                         |
 | P3-12 observability                                       | API request middleware/request ID/status/latency logs                                          | Vaidik                                                       |
 | P4-1 auth/onboarding/profile                              | shop `app/shop/page.tsx`, `lib/client.ts`, `onboard_store` RPC                                 | Vinayak; coordinate entry supplies map pin                   |
 | P4-2, P4-3 ledger/atomic FEFO                             | ledger migration and database tests                                                            | Vinayak                                                      |
@@ -70,12 +70,12 @@ All routes live in `services/api/app/main.py`; request/response schemas live in
 
 | Route                                    | Implementation dependency                              | Owner  |
 | ---------------------------------------- | ------------------------------------------------------ | ------ |
-| POST /v1/scan/prescription               | gemini.extract → matching.match → tokens.issue         | Vaidik |
-| POST /v1/scan/strip                      | gemini.extract → matching.match                        | Vaidik |
+| POST /v1/scan/prescription               | ai.extract → matching.match → tokens.issue             | Vaidik |
+| POST /v1/scan/strip                      | ai.extract → matching.match                            | Vaidik |
 | POST /v1/match                           | matching + read-only catalog                           | Vaidik |
 | POST /v1/basket/check                    | deterministic salt/Rx grouping                         | Vaidik |
 | POST /v1/basket/optimize                 | repository.candidates → optimizer                      | Vaidik |
-| GET /v1/medicines/{id}/info              | unknown/Rx guard → cache → Gemini → scoped cache write | Vaidik |
+| GET /v1/medicines/{id}/info              | unknown/Rx guard → cache → OpenAI → scoped cache write | Vaidik |
 | GET /v1/medicines/{id}/generic-explainer | known-medicine check + constrained content             | Vaidik |
 | POST /v1/reservations                    | feature flag + known medicine + Rx token + reserve RPC | Vaidik |
 | GET /health                              | service mode/status                                    | Vaidik |
@@ -93,7 +93,7 @@ No stock count is emitted.
 ## Integrations and flags
 
 Supabase/Auth: both `lib/client.ts` adapters; schema/grants under catalog.
-Gemini: server-only `gemini.py`; key/model in root environment.
+OpenAI: server-only `ai.py`; key/model in root environment.
 PostGIS: catalog extension/indexes/RPC distance predicates.
 Leaflet/OSM: customer `components/store-map.tsx`, attributed tiles.
 WhatsApp: flagged `wa.me` text sharing; no prescription image attachment.

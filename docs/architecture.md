@@ -50,7 +50,7 @@ Live propagation needs an end-to-end Supabase measurement before release.
 Multipart uploads are streamed into a size-bounded in-memory buffer. The parser
 does not use file spooling. Request bodies/images/patient identifiers are not
 logged. OCR prompts request medicine fields only; raw_text is reconstructed
-from those fields. Gemini receives the image, so its applicable data-use terms
+from those fields. OpenAI receives the image, so its applicable data-use terms
 must be considered when choosing a deployment/tier.
 
 Only confidently matched catalog IDs enter an HMAC-signed 15-minute token.

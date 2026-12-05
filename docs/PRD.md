@@ -15,8 +15,8 @@ shop billing portal. Demo city: Lucknow. Customers search or scan, review a list
 compare stores and see plans on a map. Every shop purchase and sale updates stock.
 
 Stack: separately deployed Next.js customer and shop applications; FastAPI;
-Supabase Postgres, PostGIS, Auth, RLS and Realtime; Gemini free tier; Leaflet and
-OpenStreetMap. Use free tiers.
+Supabase Postgres, PostGIS, Auth, RLS and Realtime; OpenAI API; Leaflet and
+OpenStreetMap. Use free tiers where available.
 
 **Core rule: the LLM reads and explains; code and the database decide prices,
 stock, availability and rankings. Never invent a store, price or availability.**
@@ -88,10 +88,10 @@ Integrate at planned windows. Gate Should/Could features behind flags.
 Customer Next.js (Rohan) ── public RPC / broadcast ─┐
 Shop Next.js (Vinayak) ── JWT / write RPC ─────────┼─ Supabase (Anjali)
 FastAPI (Vaidik) ── read role / scoped writer ───┘
-        └─ Gemini: ephemeral OCR and constrained OTC text
+        └─ OpenAI: ephemeral OCR and constrained OTC text
 ```
 
-Gemini reads image text and generates educational language. Deterministic code
+OpenAI reads image text and generates educational language. Deterministic code
 matches salt/strength/form and ranks candidates. The database owns inventory,
 prices, deals and distances. The LLM never supplies optimizer offers.
 
@@ -250,7 +250,7 @@ use frozen contracts and mocks until live endpoints. Never call an LLM in browse
 | P3-1  | FastAPI config/CORS/rate limits/logs/OpenAPI/Docker/health                           |
 | P3-2  | Read-only DB adapter and P1 RPCs                                                     |
 | P3-3  | Fuzzy normalization + salt/strength/form confidence, ~100 labelled lines, ≥85% top-1 |
-| P3-4  | Gemini structured OCR, no persistence/identifiers, manual fallback                   |
+| P3-4  | OpenAI structured OCR, no persistence/identifiers, manual fallback                   |
 | P3-5  | Strip candidates                                                                     |
 | P3-6  | Duplicate salts/Rx and expiring unforgeable tokens                                   |
 | P3-7  | Four deterministic plans, Appendix B, properties/performance                         |
@@ -322,13 +322,13 @@ shop sale/live customer update → Rx block/generic explainer/freshness.
 
 Local Docker Postgres/Supabase with seed; staging; production. Web apps deploy
 independently on Vercel, API Docker on Render/Railway, DB on Supabase.
-Environment templates enumerate Gemini, Supabase public/server keys, scoped
+Environment templates enumerate OpenAI, Supabase public/server keys, scoped
 database URLs, token secret, browser API URL and dev-only mock flag.
 
 ## 15. Open decisions
 
 Assume browsing permitted, reservation/purchase gated; ~10 working days;
-pilot-quality integrity; 3–5 shops to identify; confirm Gemini quotas and catalog
+pilot-quality integrity; 3–5 shops to identify; confirm OpenAI quotas/pricing and catalog
 reuse licence. Real pilot billing requirements need professional confirmation.
 
 ## 16. Risks

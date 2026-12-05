@@ -31,7 +31,7 @@ make dev
 - API: http://localhost:8000/docs — matching, basket checks and optimization run on demo fixtures.
 - Health: http://localhost:8000/health.
 
-OCR and AI text require `GEMINI_API_KEY`; without it, the API returns an explicit
+OCR and AI text require `OPENAI_API_KEY`; without it, the API returns an explicit
 503 and the UI supports manual medicine entry. There is no fabricated OCR output.
 Next.js reads each app's `.env.local`; FastAPI reads the root `.env`.
 Restart processes after changing environment variables.
@@ -66,7 +66,7 @@ http://localhost:54323.
    - `DATABASE_READONLY_URL`: connection URL using `sasta_api_reader`
    - `DATABASE_SERVICE_URL`: connection URL using `sasta_api_writer`
    - `RX_TOKEN_SECRET`: a random secret of at least 32 characters
-   - `GEMINI_API_KEY`: your Gemini key for OCR/OTC text
+   - `OPENAI_API_KEY`: your OpenAI key for OCR/OTC text (`OPENAI_MODEL` defaults to `gpt-4.1-mini`)
 6. Restart the API/apps. Search the medicine in the customer app, sell it from
    the shop, and watch its prices/availability refresh.
 
@@ -101,7 +101,7 @@ build outputs and caches are ignored, not team-owned source.
 ```text
 apps/customer/           Customer search, detail, review, basket, map and optional features
 apps/shop/               Shop Auth, onboarding, inventory, billing, CSV, deals, pickup
-services/api/app/        Routes, models, configuration, DB adapter, Gemini, matching, optimizer, tokens
+services/api/app/        Routes, models, configuration, DB adapter, OpenAI vision, matching, optimizer, tokens
 services/api/tests/      Guardrails and optimizer property tests
 packages/contracts/     OpenAPI, generated API/DB types, shared models, dev fixtures
 packages/ui-tokens/     Tailwind colors, spacing and typography
@@ -175,7 +175,7 @@ and a clean local-Supabase migration with database integration tests.
 - Unmatched OCR items must be corrected or explicitly removed; the review
   confirmation is required before adding the list to the basket.
 - Images are bounded and parsed in memory rather than using disk-spooling uploads.
-  Gemini processes their content externally; images are not saved by this service.
+  OpenAI processes their content externally; images are not saved by this service.
 - Realtime sends IDs/timestamps only. Customer clients refetch limited public
   projections. A 30-second fallback refresh also catches expiry/disconnections.
 
