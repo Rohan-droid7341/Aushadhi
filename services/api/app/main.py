@@ -10,7 +10,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
-from . import gemini, matching, repository, tokens
+from . import ai, matching, repository, tokens
 from .config import settings
 from .models import (
     Texts, BasketCheck, Optimize, Plans, Match, Scan, ScanItem, Strip,
@@ -123,7 +123,7 @@ UPLOAD_SCHEMA = {"requestBody": {"required": True, "content": {"multipart/form-d
 
 @app.post("/v1/scan/prescription", response_model=Scan, openapi_extra=UPLOAD_SCHEMA)
 async def scan_prescription(request: Request):
-    parsed = await gemini.extract(request)
+    parsed = await ai.extract(request)
     data = await run_in_threadpool(repository.catalog)
     items = []
     for item in parsed:
@@ -138,7 +138,7 @@ async def scan_prescription(request: Request):
 
 @app.post("/v1/scan/strip", response_model=Strip, openapi_extra=UPLOAD_SCHEMA)
 async def scan_strip(request: Request):
-    parsed = await gemini.extract(request)
+    parsed = await ai.extract(request)
     data = await run_in_threadpool(repository.catalog)
     results = [matching.match(" ".join(t for t in (p.name, p.strength, p.form) if t), data) for p in parsed]
     return Strip(candidates=sorted([c for r in results for c in r.candidates], key=lambda c: -c.score)[:5])
@@ -181,9 +181,9 @@ async def medicine_info(id: UUID):
         return Info(**{k: cached[k] for k in ("uses", "side_effects", "precautions", "source")},
                     generated_at=str(cached["generated_at"]), disclaimer=DISCLAIMER,
                     reviewed=cached.get("reviewed", False))
-    generated = await gemini.information(medicine)
-    generated.update(source=f"AI-generated: {settings().gemini_model}", generated_at=repository.now())
-    await run_in_threadpool(repository.save_info, id, generated, settings().gemini_model)
+    generated = await ai.information(medicine)
+    generated.update(source=f"AI-generated: {settings().openai_model}", generated_at=repository.now())
+    await run_in_threadpool(repository.save_info, id, generated, settings().openai_model)
     cache_set(str(id), generated)
     return Info(**generated, disclaimer=DISCLAIMER)
 

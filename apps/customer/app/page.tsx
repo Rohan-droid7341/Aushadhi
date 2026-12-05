@@ -466,7 +466,7 @@ export default function Home() {
       <section className="panel">
         <h2>{t.scan}</h2>
         <p>
-          The image is processed in memory by this service and sent to Gemini
+          The image is processed in memory by this service and sent to OpenAI
           for reading. It is not saved by Sasta Dawa. Review every result.
         </p>
         <label className="row">

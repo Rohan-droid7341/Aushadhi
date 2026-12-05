@@ -10,7 +10,7 @@ import jwt
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 from hypothesis import given, strategies as st
-from app import gemini, matching, repository, tokens
+from app import ai, matching, repository, tokens
 from app import main as api_main
 from app.main import app, limits
 from app.models import Optimize
@@ -124,10 +124,11 @@ def test_info_cache_expires_and_is_bounded(monkeypatch):
     assert set(api_main.info_cache) == {"b", "c"}
 
 
-class FakeGeminiClient:
+class FakeOpenAIClient:
     def __init__(self, responses):
         self.responses = list(responses)
         self.calls = 0
+        self.requests = []
 
     async def __aenter__(self):
         return self
@@ -135,37 +136,68 @@ class FakeGeminiClient:
     async def __aexit__(self, *exc):
         return False
 
-    async def post(self, *args, **kwargs):
+    async def post(self, url, *args, **kwargs):
         self.calls += 1
+        self.requests.append((url, kwargs))
         return self.responses.pop(0)
 
 
-def gemini_response(status, text=None, retry_after=None):
-    payload = {"candidates": [{"content": {"parts": [{"text": text}]}}]} if text is not None else {}
+def openai_response(status, text=None, retry_after=None):
+    payload = ({"output": [{"type": "message", "content": [
+        {"type": "output_text", "text": text}]}]} if text is not None else {})
     headers = {"retry-after": retry_after} if retry_after is not None else {}
     return httpx.Response(status, json=payload, headers=headers,
                           request=httpx.Request("POST", "https://example.test"))
 
 
-def test_gemini_retries_transient_failures(monkeypatch):
-    client_stub = FakeGeminiClient([gemini_response(429, retry_after="0"),
-                                    gemini_response(200, json.dumps({"items": []}))])
-    monkeypatch.setattr(gemini.httpx, "AsyncClient", lambda **kwargs: client_stub)
-    monkeypatch.setattr(gemini, "settings",
-                        lambda: SimpleNamespace(gemini_api_key="key", gemini_model="model"))
-    assert asyncio.run(gemini.generate([{"text": "hello"}])) == {"items": []}
+def test_openai_retries_transient_failures(monkeypatch):
+    client_stub = FakeOpenAIClient([openai_response(429, retry_after="0"),
+                                    openai_response(200, json.dumps({"items": []}))])
+    monkeypatch.setattr(ai.httpx, "AsyncClient", lambda **kwargs: client_stub)
+    monkeypatch.setattr(ai, "settings",
+                        lambda: SimpleNamespace(openai_api_key="key", openai_model="model"))
+    content = [{"type": "input_text", "text": "hello"}]
+    assert asyncio.run(ai.generate(content, ai.OCR_SCHEMA, "prescription_scan")) == {"items": []}
     assert client_stub.calls == 2
+    url, kwargs = client_stub.requests[-1]
+    assert url == "https://api.openai.com/v1/responses"
+    assert kwargs["headers"]["Authorization"] == "Bearer key"
+    assert kwargs["json"]["model"] == "model"
+    assert kwargs["json"]["input"] == [{"role": "user", "content": content}]
+    assert kwargs["json"]["text"]["format"]["type"] == "json_schema"
+    assert kwargs["json"]["text"]["format"]["strict"] is True
 
 
-def test_gemini_gives_up_after_bounded_retries(monkeypatch):
-    client_stub = FakeGeminiClient([gemini_response(503, retry_after="0")] * gemini.MAX_ATTEMPTS)
-    monkeypatch.setattr(gemini.httpx, "AsyncClient", lambda **kwargs: client_stub)
-    monkeypatch.setattr(gemini, "settings",
-                        lambda: SimpleNamespace(gemini_api_key="key", gemini_model="model"))
+def test_openai_gives_up_after_bounded_retries(monkeypatch):
+    client_stub = FakeOpenAIClient([openai_response(503, retry_after="0")] * ai.MAX_ATTEMPTS)
+    monkeypatch.setattr(ai.httpx, "AsyncClient", lambda **kwargs: client_stub)
+    monkeypatch.setattr(ai, "settings",
+                        lambda: SimpleNamespace(openai_api_key="key", openai_model="model"))
     with pytest.raises(HTTPException) as error:
-        asyncio.run(gemini.generate([{"text": "hello"}]))
+        asyncio.run(ai.generate([{"type": "input_text", "text": "hello"}]))
     assert error.value.status_code == 503
-    assert client_stub.calls == gemini.MAX_ATTEMPTS
+    assert client_stub.calls == ai.MAX_ATTEMPTS
+
+
+def test_scan_prescription_sends_image_as_openai_input_image(monkeypatch):
+    captured = {}
+
+    async def fake_generate(content, schema=None, schema_name=None):
+        captured.update(content=content, schema=schema, schema_name=schema_name)
+        return {"items": [{"name": "Demo Paracetamol", "strength": "500 mg", "form": "tablet",
+                           "dose": None, "frequency": None, "duration": None}]}
+
+    monkeypatch.setattr(ai, "generate", fake_generate)
+    limits.clear()
+    response = client.post("/v1/scan/prescription",
+                           files={"image": ("rx.png", b"\x89PNG\r\n\x1a\nrest", "image/png")})
+    assert response.status_code == 200
+    item = response.json()["items"][0]
+    assert item["parsed"]["name"] == "Demo Paracetamol"
+    assert captured["schema"] is ai.OCR_SCHEMA
+    assert captured["schema_name"] == "prescription_scan"
+    assert captured["content"][1]["type"] == "input_image"
+    assert captured["content"][1]["image_url"].startswith("data:image/png;base64,")
 
 
 def test_rate_limit_response_carries_request_id():

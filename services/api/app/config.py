@@ -9,8 +9,8 @@ class Settings(BaseSettings):
     use_demo_data: bool = True
     database_readonly_url: str = ""
     database_service_url: str = ""
-    gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.5-flash"
+    openai_api_key: str = ""
+    openai_model: str = "gpt-4.1-mini"
     rx_token_secret: str = ""
     cors_origins: str = "http://localhost:3000,http://localhost:3001"
     enable_reservations: bool = False
