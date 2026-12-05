@@ -1,0 +1,1115 @@
+{
+  "catalog_size": 252750,
+  "lines": 100,
+  "positives": 70,
+  "top1_accuracy": 0.8714,
+  "top3_recall": 1.0,
+  "review_rate_all": 0.39,
+  "review_rate_positives": 0.1286,
+  "target": 0.85,
+  "meets_target": true,
+  "by_case_type": {
+    "exact": {
+      "lines": 18,
+      "top1": 18,
+      "top3": 18,
+      "top3_n": 18,
+      "review": 0,
+      "top1_rate": 1.0,
+      "review_rate": 0.0
+    },
+    "abbreviation": {
+      "lines": 18,
+      "top1": 18,
+      "top3": 18,
+      "top3_n": 18,
+      "review": 0,
+      "top1_rate": 1.0,
+      "review_rate": 0.0
+    },
+    "misspelling": {
+      "lines": 17,
+      "top1": 11,
+      "top3": 17,
+      "top3_n": 17,
+      "review": 6,
+      "top1_rate": 0.6471,
+      "review_rate": 0.3529
+    },
+    "noise": {
+      "lines": 17,
+      "top1": 14,
+      "top3": 17,
+      "top3_n": 17,
+      "review": 3,
+      "top1_rate": 0.8235,
+      "review_rate": 0.1765
+    },
+    "ambiguous": {
+      "lines": 15,
+      "top1": 15,
+      "top3": 0,
+      "top3_n": 0,
+      "review": 15,
+      "top1_rate": 1.0,
+      "review_rate": 1.0
+    },
+    "uncertain_marker": {
+      "lines": 2,
+      "top1": 2,
+      "top3": 0,
+      "top3_n": 0,
+      "review": 2,
+      "top1_rate": 1.0,
+      "review_rate": 1.0
+    },
+    "unknown": {
+      "lines": 1,
+      "top1": 1,
+      "top3": 0,
+      "top3_n": 0,
+      "review": 1,
+      "top1_rate": 1.0,
+      "review_rate": 1.0
+    },
+    "empty": {
+      "lines": 1,
+      "top1": 1,
+      "top3": 0,
+      "top3_n": 0,
+      "review": 1,
+      "top1_rate": 1.0,
+      "review_rate": 1.0
+    },
+    "no_medicine": {
+      "lines": 1,
+      "top1": 1,
+      "top3": 0,
+      "top3_n": 0,
+      "review": 1,
+      "top1_rate": 1.0,
+      "review_rate": 1.0
+    },
+    "strength_conflict": {
+      "lines": 5,
+      "top1": 5,
+      "top3": 0,
+      "top3_n": 0,
+      "review": 5,
+      "top1_rate": 1.0,
+      "review_rate": 1.0
+    },
+    "form_conflict": {
+      "lines": 5,
+      "top1": 5,
+      "top3": 0,
+      "top3_n": 0,
+      "review": 5,
+      "top1_rate": 1.0,
+      "review_rate": 1.0
+    }
+  },
+  "_owner": "Vaidik (P3 / Task C matcher evaluation)",
+  "details": [
+    {
+      "raw_text": "ancept-s tablet dr",
+      "case_type": "exact",
+      "expected": "255e55d3-501b-53bb-9061-6a45e4b9c6f4",
+      "top1": "255e55d3-501b-53bb-9061-6a45e4b9c6f4",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "celetoin er 300 tab",
+      "case_type": "abbreviation",
+      "expected": "7f39ba15-7f9a-5526-95c4-d9a17a445206",
+      "top1": "7f39ba15-7f9a-5526-95c4-d9a17a445206",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "ildmaen 24mg tablet",
+      "case_type": "misspelling",
+      "expected": "1badeba5-6aee-5268-8ec9-358132f495d3",
+      "top1": "1badeba5-6aee-5268-8ec9-358132f495d3",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 0.947
+    },
+    {
+      "raw_text": "ketofen 50mg tablet ip",
+      "case_type": "noise",
+      "expected": "ef313411-30c0-5fa6-a2d5-2bde5cc03180",
+      "top1": "ef313411-30c0-5fa6-a2d5-2bde5cc03180",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 0.95
+    },
+    {
+      "raw_text": "setoxlin 37.5mg tablet",
+      "case_type": "exact",
+      "expected": "914c93f9-4676-5b5e-92d3-1efd50358388",
+      "top1": "914c93f9-4676-5b5e-92d3-1efd50358388",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "aztel 40mg tab",
+      "case_type": "abbreviation",
+      "expected": "4a4b56b4-bb52-5c12-bef9-bea63113dcad",
+      "top1": "4a4b56b4-bb52-5c12-bef9-bea63113dcad",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "alfuvlin 125mg tablet",
+      "case_type": "misspelling",
+      "expected": "ca85681d-8d6c-5f35-98df-c9f77a30bfde",
+      "top1": "ca85681d-8d6c-5f35-98df-c9f77a30bfde",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 0.952
+    },
+    {
+      "raw_text": "panzynorm-hs tablet ip",
+      "case_type": "noise",
+      "expected": "54365e11-f24e-50b7-b7c0-31866de56739",
+      "top1": "54365e11-f24e-50b7-b7c0-31866de56739",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 0.95
+    },
+    {
+      "raw_text": "ropark xl 2 tablet",
+      "case_type": "exact",
+      "expected": "b86ae3ab-ad39-5979-8145-fb0807c4310a",
+      "top1": "b86ae3ab-ad39-5979-8145-fb0807c4310a",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "misol 200mg tab",
+      "case_type": "abbreviation",
+      "expected": "5907dcb7-10fb-56ec-8aa5-7deda0f5dc88",
+      "top1": "5907dcb7-10fb-56ec-8aa5-7deda0f5dc88",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "eleesrt 12.5 tablet",
+      "case_type": "misspelling",
+      "expected": "0fb6f485-0ceb-59cb-8bb4-83dc2ea35cf7",
+      "top1": "0fb6f485-0ceb-59cb-8bb4-83dc2ea35cf7",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 0.947
+    },
+    {
+      "raw_text": "nortimer 10mg tablet ip",
+      "case_type": "noise",
+      "expected": "756b00ab-7686-51eb-914f-aee3d8f88b83",
+      "top1": "756b00ab-7686-51eb-914f-aee3d8f88b83",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 0.95
+    },
+    {
+      "raw_text": "more na tablet",
+      "case_type": "exact",
+      "expected": "615779d9-3e63-57d6-a674-8ab8453f268a",
+      "top1": "615779d9-3e63-57d6-a674-8ab8453f268a",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "hydoxip 500 cap",
+      "case_type": "abbreviation",
+      "expected": "f6b7813a-6d0e-519e-ad3e-e1b4de827f54",
+      "top1": "f6b7813a-6d0e-519e-ad3e-e1b4de827f54",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "oxeima 25 tablet",
+      "case_type": "misspelling",
+      "expected": "bb85e36b-8f23-5338-8153-178bf2b150aa",
+      "top1": "bb85e36b-8f23-5338-8153-178bf2b150aa",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 0.938
+    },
+    {
+      "raw_text": "econocycline 500mg capsule ip",
+      "case_type": "noise",
+      "expected": "3240e6dc-ef5f-523a-9394-36ecd6cfdebf",
+      "top1": "3240e6dc-ef5f-523a-9394-36ecd6cfdebf",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 0.95
+    },
+    {
+      "raw_text": "budecort 200 rotacap",
+      "case_type": "exact",
+      "expected": "f57cfb81-de39-591f-b13c-4ac6eeb3e045",
+      "top1": "f57cfb81-de39-591f-b13c-4ac6eeb3e045",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "ativan 2mg tab",
+      "case_type": "abbreviation",
+      "expected": "d096a3ec-0bb3-522a-94c0-0c18c1c96995",
+      "top1": "d096a3ec-0bb3-522a-94c0-0c18c1c96995",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "proilde 5mg tablet",
+      "case_type": "misspelling",
+      "expected": "a6f6f506-4732-5a40-ac60-8ff18e53a1b5",
+      "top1": "",
+      "top1_correct": false,
+      "top3_correct": true,
+      "review": true,
+      "confidence": 0.944
+    },
+    {
+      "raw_text": "alevo 250 tablet ip",
+      "case_type": "noise",
+      "expected": "3e45ac26-1f57-527f-8fe6-41e3b4b359cd",
+      "top1": "3e45ac26-1f57-527f-8fe6-41e3b4b359cd",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 0.95
+    },
+    {
+      "raw_text": "amfeta 150 tablet er",
+      "case_type": "exact",
+      "expected": "e1b6a125-93db-57d4-a1f9-9f8a43898df0",
+      "top1": "e1b6a125-93db-57d4-a1f9-9f8a43898df0",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "cardivas 3.125 tab",
+      "case_type": "abbreviation",
+      "expected": "21e8032c-83c8-56b1-b37b-d62f08fbee38",
+      "top1": "21e8032c-83c8-56b1-b37b-d62f08fbee38",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "ace-coxib 90 tabelt",
+      "case_type": "misspelling",
+      "expected": "4670ce4e-2e43-5357-9708-96bd66dcbf2f",
+      "top1": "4670ce4e-2e43-5357-9708-96bd66dcbf2f",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 0.947
+    },
+    {
+      "raw_text": "fibrocet 50 tablet ip",
+      "case_type": "noise",
+      "expected": "416651bc-a3b2-5e63-8324-1b0fb5e3d9c6",
+      "top1": "416651bc-a3b2-5e63-8324-1b0fb5e3d9c6",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 0.95
+    },
+    {
+      "raw_text": "antiflu 75mg capsule",
+      "case_type": "exact",
+      "expected": "a2b68be1-bd14-57f6-9bc4-c6139be2c37b",
+      "top1": "a2b68be1-bd14-57f6-9bc4-c6139be2c37b",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "valera tab",
+      "case_type": "abbreviation",
+      "expected": "59be9718-7e69-543e-8663-8f588fb3e86e",
+      "top1": "59be9718-7e69-543e-8663-8f588fb3e86e",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "hizdie-fm tablet",
+      "case_type": "misspelling",
+      "expected": "5c61b1ae-a071-5f1d-899a-b3b27149449f",
+      "top1": "5c61b1ae-a071-5f1d-899a-b3b27149449f",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 0.938
+    },
+    {
+      "raw_text": "urimax 0.4 ecopack capsule mr ip",
+      "case_type": "noise",
+      "expected": "296de445-4beb-56fd-ba06-b59caa8fa41b",
+      "top1": "296de445-4beb-56fd-ba06-b59caa8fa41b",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 0.951
+    },
+    {
+      "raw_text": "cf3 o 500mg tablet",
+      "case_type": "exact",
+      "expected": "e04ff1b8-d18a-5d13-be08-9d69e7eb4f50",
+      "top1": "e04ff1b8-d18a-5d13-be08-9d69e7eb4f50",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "aprofen syp",
+      "case_type": "abbreviation",
+      "expected": "038be693-4b2c-5ab8-b3d3-bcf07ebf0312",
+      "top1": "038be693-4b2c-5ab8-b3d3-bcf07ebf0312",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "davanidia terazosin 1mg tablet",
+      "case_type": "misspelling",
+      "expected": "2ee661a1-7809-5852-b2bc-fad5991d11d1",
+      "top1": "2ee661a1-7809-5852-b2bc-fad5991d11d1",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 0.967
+    },
+    {
+      "raw_text": "biozocin 2.5 xl tablet ip",
+      "case_type": "noise",
+      "expected": "d8e2db13-7ce9-5f7c-9772-6f5f0f115b8a",
+      "top1": "",
+      "top1_correct": false,
+      "top3_correct": true,
+      "review": true,
+      "confidence": 0.95
+    },
+    {
+      "raw_text": "culmi 40mg tablet",
+      "case_type": "exact",
+      "expected": "07e9804e-4464-5167-b997-84a6c3eb5d4d",
+      "top1": "07e9804e-4464-5167-b997-84a6c3eb5d4d",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "cin tz 500mg tab",
+      "case_type": "abbreviation",
+      "expected": "1fb60ec7-ad2d-5a84-9f0b-22b0a54440f5",
+      "top1": "1fb60ec7-ad2d-5a84-9f0b-22b0a54440f5",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "durmaor 10mg tablet",
+      "case_type": "misspelling",
+      "expected": "90e3f4a7-190e-5bc6-a16f-ff60c3766eda",
+      "top1": "",
+      "top1_correct": false,
+      "top3_correct": true,
+      "review": true,
+      "confidence": 0.947
+    },
+    {
+      "raw_text": "kencort 30mg tablet ip",
+      "case_type": "noise",
+      "expected": "6d6346dc-4f87-5923-afa7-2194ba8d4bac",
+      "top1": "",
+      "top1_correct": false,
+      "top3_correct": true,
+      "review": true,
+      "confidence": 0.95
+    },
+    {
+      "raw_text": "salphaz tablet",
+      "case_type": "exact",
+      "expected": "0cc26d1a-4b54-569e-bf20-eb6fc837cc4e",
+      "top1": "0cc26d1a-4b54-569e-bf20-eb6fc837cc4e",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "acnetoin 10mg tab",
+      "case_type": "abbreviation",
+      "expected": "c8c7497a-338c-5810-9fbd-7943ee61e11e",
+      "top1": "c8c7497a-338c-5810-9fbd-7943ee61e11e",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "cinizn 5mg tablet",
+      "case_type": "misspelling",
+      "expected": "42df7620-f5f2-538d-b65e-660e2b96c120",
+      "top1": "42df7620-f5f2-538d-b65e-660e2b96c120",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 0.941
+    },
+    {
+      "raw_text": "aliclair 250mg tablet ip",
+      "case_type": "noise",
+      "expected": "198efe80-9453-59bd-9f8b-514d98e43da9",
+      "top1": "198efe80-9453-59bd-9f8b-514d98e43da9",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 0.95
+    },
+    {
+      "raw_text": "mapsthione 50 tablet",
+      "case_type": "exact",
+      "expected": "bb9e5d79-82a1-559b-97ad-b56725969238",
+      "top1": "bb9e5d79-82a1-559b-97ad-b56725969238",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "lapin 213mg tab",
+      "case_type": "abbreviation",
+      "expected": "c91e41c6-46c8-563b-bced-034e85e3fd8e",
+      "top1": "c91e41c6-46c8-563b-bced-034e85e3fd8e",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "caradce 1.25 tablet",
+      "case_type": "misspelling",
+      "expected": "c4f76d3a-0648-5801-b3c0-e01188f006f2",
+      "top1": "",
+      "top1_correct": false,
+      "top3_correct": true,
+      "review": true,
+      "confidence": 0.947
+    },
+    {
+      "raw_text": "cabgolin 0.25 tablet ip",
+      "case_type": "noise",
+      "expected": "8091e3d2-85e0-5a16-b2d0-fbb6a7046b5a",
+      "top1": "",
+      "top1_correct": false,
+      "top3_correct": true,
+      "review": true,
+      "confidence": 0.95
+    },
+    {
+      "raw_text": "fine 2 tablet",
+      "case_type": "exact",
+      "expected": "6e415321-3907-5908-a673-6af09ce82e5d",
+      "top1": "6e415321-3907-5908-a673-6af09ce82e5d",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "alcetam 400mg tab",
+      "case_type": "abbreviation",
+      "expected": "b83307b1-308f-5d5b-ad14-9f794940cf11",
+      "top1": "b83307b1-308f-5d5b-ad14-9f794940cf11",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "sf 20mg tabelt",
+      "case_type": "misspelling",
+      "expected": "ec652144-f9e3-58eb-808c-1a1b342a03f0",
+      "top1": "ec652144-f9e3-58eb-808c-1a1b342a03f0",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 0.929
+    },
+    {
+      "raw_text": "zuroxy syrup ip",
+      "case_type": "noise",
+      "expected": "50984810-f11a-59d6-88fc-08ac64413da0",
+      "top1": "50984810-f11a-59d6-88fc-08ac64413da0",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 0.95
+    },
+    {
+      "raw_text": "nindral 10mg tablet",
+      "case_type": "exact",
+      "expected": "ddf9a7d8-6cb4-558e-ac13-ea7398eca5e6",
+      "top1": "ddf9a7d8-6cb4-558e-ac13-ea7398eca5e6",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "cravihenz tab",
+      "case_type": "abbreviation",
+      "expected": "9e647960-9f85-536c-a17d-e6ff8950e9bc",
+      "top1": "9e647960-9f85-536c-a17d-e6ff8950e9bc",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "amoxyicllin 250mg capsule",
+      "case_type": "misspelling",
+      "expected": "b6648949-d29f-5a25-bff9-21921645d4a1",
+      "top1": "b6648949-d29f-5a25-bff9-21921645d4a1",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 0.96
+    },
+    {
+      "raw_text": "deviry sr tablet ip",
+      "case_type": "noise",
+      "expected": "e9585e98-ec67-51fd-8891-a5dd92a5ae88",
+      "top1": "e9585e98-ec67-51fd-8891-a5dd92a5ae88",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 0.95
+    },
+    {
+      "raw_text": "dytor 5 tablet",
+      "case_type": "exact",
+      "expected": "88f5d52f-e360-5994-b4fb-e32a8ce10c1c",
+      "top1": "88f5d52f-e360-5994-b4fb-e32a8ce10c1c",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "farlutal 5mg tab",
+      "case_type": "abbreviation",
+      "expected": "a2a1962b-5eae-5492-a453-c8b1c9ca2026",
+      "top1": "a2a1962b-5eae-5492-a453-c8b1c9ca2026",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "elirpan 40 tablet",
+      "case_type": "misspelling",
+      "expected": "025d5369-b870-5ddd-a6fc-ba13ba12721c",
+      "top1": "",
+      "top1_correct": false,
+      "top3_correct": true,
+      "review": true,
+      "confidence": 0.941
+    },
+    {
+      "raw_text": "afinitor 10mg tablet ip",
+      "case_type": "noise",
+      "expected": "7ce5d1ba-d832-5fc7-bd32-a5d030776ab5",
+      "top1": "7ce5d1ba-d832-5fc7-bd32-a5d030776ab5",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 0.95
+    },
+    {
+      "raw_text": "dubatran 75mg capsule",
+      "case_type": "exact",
+      "expected": "572fb374-ec65-513d-ab05-9501310260d5",
+      "top1": "572fb374-ec65-513d-ab05-9501310260d5",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "oxemia 50 tab",
+      "case_type": "abbreviation",
+      "expected": "43b93e50-b099-5aa6-b535-0022cd855c21",
+      "top1": "43b93e50-b099-5aa6-b535-0022cd855c21",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "moxipc 750mg tablet",
+      "case_type": "misspelling",
+      "expected": "291d7a47-784b-54b6-a276-ed5ce6c6d21f",
+      "top1": "291d7a47-784b-54b6-a276-ed5ce6c6d21f",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 0.947
+    },
+    {
+      "raw_text": "imitab 25mg tablet ip",
+      "case_type": "noise",
+      "expected": "ebfae5eb-62b6-5b63-bd08-dcdb4ab4f0ec",
+      "top1": "ebfae5eb-62b6-5b63-bd08-dcdb4ab4f0ec",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 0.95
+    },
+    {
+      "raw_text": "avertol 12mg tablet dt",
+      "case_type": "exact",
+      "expected": "d194feeb-aa32-5843-9374-cc33ad6a099a",
+      "top1": "d194feeb-aa32-5843-9374-cc33ad6a099a",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "exelon 4.5mg cap",
+      "case_type": "abbreviation",
+      "expected": "7055fa84-414d-5dfa-b36b-2a604bd373fa",
+      "top1": "7055fa84-414d-5dfa-b36b-2a604bd373fa",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "jollmiex 50 capsule",
+      "case_type": "misspelling",
+      "expected": "a71b2cf0-f40d-57fa-a925-20d87a7ecf1e",
+      "top1": "",
+      "top1_correct": false,
+      "top3_correct": true,
+      "review": true,
+      "confidence": 0.947
+    },
+    {
+      "raw_text": "panzynorm-n tablet ip",
+      "case_type": "noise",
+      "expected": "5662ef2d-71bb-51c8-91fd-6293d23ded12",
+      "top1": "5662ef2d-71bb-51c8-91fd-6293d23ded12",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 0.95
+    },
+    {
+      "raw_text": "histrex-sr tablet",
+      "case_type": "exact",
+      "expected": "65e7fd7a-ece5-5d0c-b201-ca99d2575e9c",
+      "top1": "65e7fd7a-ece5-5d0c-b201-ca99d2575e9c",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "disoral 0.07% syp",
+      "case_type": "abbreviation",
+      "expected": "73f6fad1-9fce-54f0-8d3e-1ceb6e7acea4",
+      "top1": "73f6fad1-9fce-54f0-8d3e-1ceb6e7acea4",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "levfiil 20mg tablet",
+      "case_type": "misspelling",
+      "expected": "58756e52-4723-527a-901e-ec75129bf34e",
+      "top1": "",
+      "top1_correct": false,
+      "top3_correct": true,
+      "review": true,
+      "confidence": 0.95
+    },
+    {
+      "raw_text": "bioclox 500mg capsule ip",
+      "case_type": "noise",
+      "expected": "382c2057-ce11-5d02-858c-d8e43652dc2f",
+      "top1": "382c2057-ce11-5d02-858c-d8e43652dc2f",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 0.95
+    },
+    {
+      "raw_text": "efavir 200mg capsule",
+      "case_type": "exact",
+      "expected": "643d7511-a494-58f9-ae8e-5926948d4691",
+      "top1": "643d7511-a494-58f9-ae8e-5926948d4691",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "madotine 10mg tab",
+      "case_type": "abbreviation",
+      "expected": "ddef5f97-c456-5a2b-bb5b-c8f0023535f9",
+      "top1": "ddef5f97-c456-5a2b-bb5b-c8f0023535f9",
+      "top1_correct": true,
+      "top3_correct": true,
+      "review": false,
+      "confidence": 1.0
+    },
+    {
+      "raw_text": "ethamsylate 500 mg+250 mg tablet",
+      "case_type": "ambiguous",
+      "expected": "",
+      "top1": "",
+      "top1_correct": true,
+      "top3_correct": null,
+      "review": true,
+      "confidence": 0.935
+    },
+    {
+      "raw_text": "mesalazine 400 mg tablet",
+      "case_type": "ambiguous",
+      "expected": "",
+      "top1": "",
+      "top1_correct": true,
+      "top3_correct": null,
+      "review": true,
+      "confidence": 0.9
+    },
+    {
+      "raw_text": "chlordiazepoxide 5 mg tablet",
+      "case_type": "ambiguous",
+      "expected": "",
+      "top1": "",
+      "top1_correct": true,
+      "top3_correct": null,
+      "review": true,
+      "confidence": 0.9
+    },
+    {
+      "raw_text": "nitazoxanide 100 mg/5 ml syrup",
+      "case_type": "ambiguous",
+      "expected": "",
+      "top1": "",
+      "top1_correct": true,
+      "top3_correct": null,
+      "review": true,
+      "confidence": 0.9
+    },
+    {
+      "raw_text": "alprazolam 0.25 mg+10 mg tablet",
+      "case_type": "ambiguous",
+      "expected": "",
+      "top1": "",
+      "top1_correct": true,
+      "top3_correct": null,
+      "review": true,
+      "confidence": 0.9
+    },
+    {
+      "raw_text": "domperidone 15 mg+10 mg tablet",
+      "case_type": "ambiguous",
+      "expected": "",
+      "top1": "",
+      "top1_correct": true,
+      "top3_correct": null,
+      "review": true,
+      "confidence": 0.9
+    },
+    {
+      "raw_text": "chlorpheniramine maleate 1 mg+2.5 mg syrup",
+      "case_type": "ambiguous",
+      "expected": "",
+      "top1": "",
+      "top1_correct": true,
+      "top3_correct": null,
+      "review": true,
+      "confidence": 0.9
+    },
+    {
+      "raw_text": "misoprostol 25 mcg tablet",
+      "case_type": "ambiguous",
+      "expected": "",
+      "top1": "",
+      "top1_correct": true,
+      "top3_correct": null,
+      "review": true,
+      "confidence": 0.9
+    },
+    {
+      "raw_text": "ampicillin 1000 mg injection",
+      "case_type": "ambiguous",
+      "expected": "",
+      "top1": "",
+      "top1_correct": true,
+      "top3_correct": null,
+      "review": true,
+      "confidence": 0.9
+    },
+    {
+      "raw_text": "cefprozil 250 mg tablet",
+      "case_type": "ambiguous",
+      "expected": "",
+      "top1": "",
+      "top1_correct": true,
+      "top3_correct": null,
+      "review": true,
+      "confidence": 0.909
+    },
+    {
+      "raw_text": "acitretin 10 mg capsule",
+      "case_type": "ambiguous",
+      "expected": "",
+      "top1": "",
+      "top1_correct": true,
+      "top3_correct": null,
+      "review": true,
+      "confidence": 0.93
+    },
+    {
+      "raw_text": "silver nano particles 0.002% w/w gel",
+      "case_type": "ambiguous",
+      "expected": "",
+      "top1": "",
+      "top1_correct": true,
+      "top3_correct": null,
+      "review": true,
+      "confidence": 0.9
+    },
+    {
+      "raw_text": "tizanidine 2 mg tablet",
+      "case_type": "ambiguous",
+      "expected": "",
+      "top1": "",
+      "top1_correct": true,
+      "top3_correct": null,
+      "review": true,
+      "confidence": 0.9
+    },
+    {
+      "raw_text": "fluconazole 200 mg injection",
+      "case_type": "ambiguous",
+      "expected": "",
+      "top1": "",
+      "top1_correct": true,
+      "top3_correct": null,
+      "review": true,
+      "confidence": 0.9
+    },
+    {
+      "raw_text": "haloperidol 5 mg+2 mg tablet",
+      "case_type": "ambiguous",
+      "expected": "",
+      "top1": "",
+      "top1_correct": true,
+      "top3_correct": null,
+      "review": true,
+      "confidence": 0.9
+    },
+    {
+      "raw_text": "?mox 500",
+      "case_type": "uncertain_marker",
+      "expected": "",
+      "top1": "",
+      "top1_correct": true,
+      "top3_correct": null,
+      "review": true,
+      "confidence": 0.9
+    },
+    {
+      "raw_text": "? paracetamol 500 mg tablet",
+      "case_type": "uncertain_marker",
+      "expected": "",
+      "top1": "",
+      "top1_correct": true,
+      "top3_correct": null,
+      "review": true,
+      "confidence": 0.95
+    },
+    {
+      "raw_text": "zzz unknown medicine 999 mg",
+      "case_type": "unknown",
+      "expected": "",
+      "top1": "",
+      "top1_correct": true,
+      "top3_correct": null,
+      "review": true,
+      "confidence": 0.63
+    },
+    {
+      "raw_text": "",
+      "case_type": "empty",
+      "expected": "",
+      "top1": "",
+      "top1_correct": true,
+      "top3_correct": null,
+      "review": true,
+      "confidence": 0.0
+    },
+    {
+      "raw_text": "take two tablets daily",
+      "case_type": "no_medicine",
+      "expected": "",
+      "top1": "",
+      "top1_correct": true,
+      "top3_correct": null,
+      "review": true,
+      "confidence": 0.855
+    },
+    {
+      "raw_text": "rioci  tablet 500 mg",
+      "case_type": "strength_conflict",
+      "expected": "",
+      "top1": "",
+      "top1_correct": true,
+      "top3_correct": null,
+      "review": true,
+      "confidence": 0.873
+    },
+    {
+      "raw_text": "enapril  tablet 500 mg",
+      "case_type": "strength_conflict",
+      "expected": "",
+      "top1": "",
+      "top1_correct": true,
+      "top3_correct": null,
+      "review": true,
+      "confidence": 0.855
+    },
+    {
+      "raw_text": "flexib  tablet 500 mg",
+      "case_type": "strength_conflict",
+      "expected": "",
+      "top1": "",
+      "top1_correct": true,
+      "top3_correct": null,
+      "review": true,
+      "confidence": 0.855
+    },
+    {
+      "raw_text": "anzatric  tablet 500 mg",
+      "case_type": "strength_conflict",
+      "expected": "",
+      "top1": "",
+      "top1_correct": true,
+      "top3_correct": null,
+      "review": true,
+      "confidence": 0.855
+    },
+    {
+      "raw_text": "germox  syrup 500 mg",
+      "case_type": "strength_conflict",
+      "expected": "",
+      "top1": "",
+      "top1_correct": true,
+      "top3_correct": null,
+      "review": true,
+      "confidence": 0.855
+    },
+    {
+      "raw_text": "acudrox 250mg dry injection",
+      "case_type": "form_conflict",
+      "expected": "",
+      "top1": "",
+      "top1_correct": true,
+      "top3_correct": null,
+      "review": true,
+      "confidence": 0.855
+    },
+    {
+      "raw_text": "acter 800mg syrup",
+      "case_type": "form_conflict",
+      "expected": "",
+      "top1": "",
+      "top1_correct": true,
+      "top3_correct": null,
+      "review": true,
+      "confidence": 0.855
+    },
+    {
+      "raw_text": "rasilez 150mg  fc syrup",
+      "case_type": "form_conflict",
+      "expected": "",
+      "top1": "",
+      "top1_correct": true,
+      "top3_correct": null,
+      "review": true,
+      "confidence": 0.855
+    },
+    {
+      "raw_text": "zp 80mg syrup",
+      "case_type": "form_conflict",
+      "expected": "",
+      "top1": "",
+      "top1_correct": true,
+      "top3_correct": null,
+      "review": true,
+      "confidence": 0.855
+    },
+    {
+      "raw_text": "flohale 250mcg rotacap syrup",
+      "case_type": "form_conflict",
+      "expected": "",
+      "top1": "",
+      "top1_correct": true,
+      "top3_correct": null,
+      "review": true,
+      "confidence": 0.855
+    }
+  ]
+}

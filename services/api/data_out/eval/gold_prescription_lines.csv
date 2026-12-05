@@ -1,0 +1,101 @@
+raw_text,expected_medicine_id,needs_review,case_type,source_medicine_id,notes
+ancept-s tablet dr,255e55d3-501b-53bb-9061-6a45e4b9c6f4,false,exact,255e55d3-501b-53bb-9061-6a45e4b9c6f4,mycophenolate sodium:360mg
+celetoin er 300 tab,7f39ba15-7f9a-5526-95c4-d9a17a445206,false,abbreviation,7f39ba15-7f9a-5526-95c4-d9a17a445206,phenytoin:300mg
+ildmaen 24mg tablet,1badeba5-6aee-5268-8ec9-358132f495d3,false,misspelling,1badeba5-6aee-5268-8ec9-358132f495d3,oxyfedrin:24mg
+ketofen 50mg tablet ip,ef313411-30c0-5fa6-a2d5-2bde5cc03180,false,noise,ef313411-30c0-5fa6-a2d5-2bde5cc03180,ketoprofen:50mg
+setoxlin 37.5mg tablet,914c93f9-4676-5b5e-92d3-1efd50358388,false,exact,914c93f9-4676-5b5e-92d3-1efd50358388,sertraline:37.5mg
+aztel 40mg tab,4a4b56b4-bb52-5c12-bef9-bea63113dcad,false,abbreviation,4a4b56b4-bb52-5c12-bef9-bea63113dcad,telmisartan:40mg
+alfuvlin 125mg tablet,ca85681d-8d6c-5f35-98df-c9f77a30bfde,false,misspelling,ca85681d-8d6c-5f35-98df-c9f77a30bfde,griseofulvin:125mg
+panzynorm-hs tablet ip,54365e11-f24e-50b7-b7c0-31866de56739,false,noise,54365e11-f24e-50b7-b7c0-31866de56739,pancreatin:360mg
+ropark xl 2 tablet,b86ae3ab-ad39-5979-8145-fb0807c4310a,false,exact,b86ae3ab-ad39-5979-8145-fb0807c4310a,ropinirole:2mg
+misol 200mg tab,5907dcb7-10fb-56ec-8aa5-7deda0f5dc88,false,abbreviation,5907dcb7-10fb-56ec-8aa5-7deda0f5dc88,sertraline:200mg
+eleesrt 12.5 tablet,0fb6f485-0ceb-59cb-8bb4-83dc2ea35cf7,false,misspelling,0fb6f485-0ceb-59cb-8bb4-83dc2ea35cf7,sertraline:12.5mg
+nortimer 10mg tablet ip,756b00ab-7686-51eb-914f-aee3d8f88b83,false,noise,756b00ab-7686-51eb-914f-aee3d8f88b83,nortriptyline:10mg
+more na tablet,615779d9-3e63-57d6-a674-8ab8453f268a,false,exact,615779d9-3e63-57d6-a674-8ab8453f268a,sodium chloride:1000mg
+hydoxip 500 cap,f6b7813a-6d0e-519e-ad3e-e1b4de827f54,false,abbreviation,f6b7813a-6d0e-519e-ad3e-e1b4de827f54,urea:500mg
+oxeima 25 tablet,bb85e36b-8f23-5338-8153-178bf2b150aa,false,misspelling,bb85e36b-8f23-5338-8153-178bf2b150aa,desidustat:25mg
+econocycline 500mg capsule ip,3240e6dc-ef5f-523a-9394-36ecd6cfdebf,false,noise,3240e6dc-ef5f-523a-9394-36ecd6cfdebf,tetracycline:500mg
+budecort 200 rotacap,f57cfb81-de39-591f-b13c-4ac6eeb3e045,false,exact,f57cfb81-de39-591f-b13c-4ac6eeb3e045,budesonide:200mcg
+ativan 2mg tab,d096a3ec-0bb3-522a-94c0-0c18c1c96995,false,abbreviation,d096a3ec-0bb3-522a-94c0-0c18c1c96995,lorazepam:2mg
+proilde 5mg tablet,a6f6f506-4732-5a40-ac60-8ff18e53a1b5,false,misspelling,a6f6f506-4732-5a40-ac60-8ff18e53a1b5,nimesulide:5mg
+alevo 250 tablet ip,3e45ac26-1f57-527f-8fe6-41e3b4b359cd,false,noise,3e45ac26-1f57-527f-8fe6-41e3b4b359cd,levofloxacin:250mg
+amfeta 150 tablet er,e1b6a125-93db-57d4-a1f9-9f8a43898df0,false,exact,e1b6a125-93db-57d4-a1f9-9f8a43898df0,bupropion:150mg
+cardivas 3.125 tab,21e8032c-83c8-56b1-b37b-d62f08fbee38,false,abbreviation,21e8032c-83c8-56b1-b37b-d62f08fbee38,carvedilol:3.125mg
+ace-coxib 90 tabelt,4670ce4e-2e43-5357-9708-96bd66dcbf2f,false,misspelling,4670ce4e-2e43-5357-9708-96bd66dcbf2f,etoricoxib:90mg
+fibrocet 50 tablet ip,416651bc-a3b2-5e63-8324-1b0fb5e3d9c6,false,noise,416651bc-a3b2-5e63-8324-1b0fb5e3d9c6,milnacipran:50mg
+antiflu 75mg capsule,a2b68be1-bd14-57f6-9bc4-c6139be2c37b,false,exact,a2b68be1-bd14-57f6-9bc4-c6139be2c37b,oseltamivir phosphate:75mg
+valera tab,59be9718-7e69-543e-8663-8f588fb3e86e,false,abbreviation,59be9718-7e69-543e-8663-8f588fb3e86e,evogliptin:5mg
+hizdie-fm tablet,5c61b1ae-a071-5f1d-899a-b3b27149449f,false,misspelling,5c61b1ae-a071-5f1d-899a-b3b27149449f,proanthocyanidin:75mg
+urimax 0.4 ecopack capsule mr ip,296de445-4beb-56fd-ba06-b59caa8fa41b,false,noise,296de445-4beb-56fd-ba06-b59caa8fa41b,tamsulosin:400mcg
+cf3 o 500mg tablet,e04ff1b8-d18a-5d13-be08-9d69e7eb4f50,false,exact,e04ff1b8-d18a-5d13-be08-9d69e7eb4f50,cefixime:500mg
+aprofen syp,038be693-4b2c-5ab8-b3d3-bcf07ebf0312,false,abbreviation,038be693-4b2c-5ab8-b3d3-bcf07ebf0312,paracetamol:100mg
+davanidia terazosin 1mg tablet,2ee661a1-7809-5852-b2bc-fad5991d11d1,false,misspelling,2ee661a1-7809-5852-b2bc-fad5991d11d1,terazosin:1mg
+biozocin 2.5 xl tablet ip,d8e2db13-7ce9-5f7c-9772-6f5f0f115b8a,false,noise,d8e2db13-7ce9-5f7c-9772-6f5f0f115b8a,prazosin:2.5mg
+culmi 40mg tablet,07e9804e-4464-5167-b997-84a6c3eb5d4d,false,exact,07e9804e-4464-5167-b997-84a6c3eb5d4d,olmesartan medoxomil:40mg
+cin tz 500mg tab,1fb60ec7-ad2d-5a84-9f0b-22b0a54440f5,false,abbreviation,1fb60ec7-ad2d-5a84-9f0b-22b0a54440f5,norfloxacin:500mg
+durmaor 10mg tablet,90e3f4a7-190e-5bc6-a16f-ff60c3766eda,false,misspelling,90e3f4a7-190e-5bc6-a16f-ff60c3766eda,morphine:10mg
+kencort 30mg tablet ip,6d6346dc-4f87-5923-afa7-2194ba8d4bac,false,noise,6d6346dc-4f87-5923-afa7-2194ba8d4bac,triamcinolone:30mg
+salphaz tablet,0cc26d1a-4b54-569e-bf20-eb6fc837cc4e,false,exact,0cc26d1a-4b54-569e-bf20-eb6fc837cc4e,sulfadiazine:500mg
+acnetoin 10mg tab,c8c7497a-338c-5810-9fbd-7943ee61e11e,false,abbreviation,c8c7497a-338c-5810-9fbd-7943ee61e11e,erythromycin:10mg
+cinizn 5mg tablet,42df7620-f5f2-538d-b65e-660e2b96c120,false,misspelling,42df7620-f5f2-538d-b65e-660e2b96c120,flunarizine:5mg
+aliclair 250mg tablet ip,198efe80-9453-59bd-9f8b-514d98e43da9,false,noise,198efe80-9453-59bd-9f8b-514d98e43da9,clarithromycin:250mg
+mapsthione 50 tablet,bb9e5d79-82a1-559b-97ad-b56725969238,false,exact,bb9e5d79-82a1-559b-97ad-b56725969238,glutathione:50mg
+lapin 213mg tab,c91e41c6-46c8-563b-bced-034e85e3fd8e,false,abbreviation,c91e41c6-46c8-563b-bced-034e85e3fd8e,pancreatin:213mg
+caradce 1.25 tablet,c4f76d3a-0648-5801-b3c0-e01188f006f2,false,misspelling,c4f76d3a-0648-5801-b3c0-e01188f006f2,ramipril:1.25mg
+cabgolin 0.25 tablet ip,8091e3d2-85e0-5a16-b2d0-fbb6a7046b5a,false,noise,8091e3d2-85e0-5a16-b2d0-fbb6a7046b5a,cabergoline:0.25mg
+fine 2 tablet,6e415321-3907-5908-a673-6af09ce82e5d,false,exact,6e415321-3907-5908-a673-6af09ce82e5d,finasteride:2mg
+alcetam 400mg tab,b83307b1-308f-5d5b-ad14-9f794940cf11,false,abbreviation,b83307b1-308f-5d5b-ad14-9f794940cf11,piracetam:400mg
+sf 20mg tabelt,ec652144-f9e3-58eb-808c-1a1b342a03f0,false,misspelling,ec652144-f9e3-58eb-808c-1a1b342a03f0,sucralfate:20mg
+zuroxy syrup ip,50984810-f11a-59d6-88fc-08ac64413da0,false,noise,50984810-f11a-59d6-88fc-08ac64413da0,roxithromycin:50mg/5ml
+nindral 10mg tablet,ddf9a7d8-6cb4-558e-ac13-ea7398eca5e6,false,exact,ddf9a7d8-6cb4-558e-ac13-ea7398eca5e6,flurazepam:10mg
+cravihenz tab,9e647960-9f85-536c-a17d-e6ff8950e9bc,false,abbreviation,9e647960-9f85-536c-a17d-e6ff8950e9bc,megestrol:160mg
+amoxyicllin 250mg capsule,b6648949-d29f-5a25-bff9-21921645d4a1,false,misspelling,b6648949-d29f-5a25-bff9-21921645d4a1,amoxycillin:250mg
+deviry sr tablet ip,e9585e98-ec67-51fd-8891-a5dd92a5ae88,false,noise,e9585e98-ec67-51fd-8891-a5dd92a5ae88,medroxyprogesterone acetate:30mg
+dytor 5 tablet,88f5d52f-e360-5994-b4fb-e32a8ce10c1c,false,exact,88f5d52f-e360-5994-b4fb-e32a8ce10c1c,torasemide:5mg
+farlutal 5mg tab,a2a1962b-5eae-5492-a453-c8b1c9ca2026,false,abbreviation,a2a1962b-5eae-5492-a453-c8b1c9ca2026,medroxyprogesterone acetate:5mg
+elirpan 40 tablet,025d5369-b870-5ddd-a6fc-ba13ba12721c,false,misspelling,025d5369-b870-5ddd-a6fc-ba13ba12721c,eletriptan:40mg
+afinitor 10mg tablet ip,7ce5d1ba-d832-5fc7-bd32-a5d030776ab5,false,noise,7ce5d1ba-d832-5fc7-bd32-a5d030776ab5,everolimus:10mg
+dubatran 75mg capsule,572fb374-ec65-513d-ab05-9501310260d5,false,exact,572fb374-ec65-513d-ab05-9501310260d5,tranexamic acid:75mg
+oxemia 50 tab,43b93e50-b099-5aa6-b535-0022cd855c21,false,abbreviation,43b93e50-b099-5aa6-b535-0022cd855c21,desidustat:50mg
+moxipc 750mg tablet,291d7a47-784b-54b6-a276-ed5ce6c6d21f,false,misspelling,291d7a47-784b-54b6-a276-ed5ce6c6d21f,amoxycillin:750mg
+imitab 25mg tablet ip,ebfae5eb-62b6-5b63-bd08-dcdb4ab4f0ec,false,noise,ebfae5eb-62b6-5b63-bd08-dcdb4ab4f0ec,risperidone:25mg
+avertol 12mg tablet dt,d194feeb-aa32-5843-9374-cc33ad6a099a,false,exact,d194feeb-aa32-5843-9374-cc33ad6a099a,ivermectin:12mg
+exelon 4.5mg cap,7055fa84-414d-5dfa-b36b-2a604bd373fa,false,abbreviation,7055fa84-414d-5dfa-b36b-2a604bd373fa,rivastigmine:4.5mg
+jollmiex 50 capsule,a71b2cf0-f40d-57fa-a925-20d87a7ecf1e,false,misspelling,a71b2cf0-f40d-57fa-a925-20d87a7ecf1e,mexiletine:50mg
+panzynorm-n tablet ip,5662ef2d-71bb-51c8-91fd-6293d23ded12,false,noise,5662ef2d-71bb-51c8-91fd-6293d23ded12,pancreatin:180mg
+histrex-sr tablet,65e7fd7a-ece5-5d0c-b201-ca99d2575e9c,false,exact,65e7fd7a-ece5-5d0c-b201-ca99d2575e9c,chlorpheniramine maleate:8mg
+disoral 0.07% syp,73f6fad1-9fce-54f0-8d3e-1ceb6e7acea4,false,abbreviation,73f6fad1-9fce-54f0-8d3e-1ceb6e7acea4,diclofenac:0.07%
+levfiil 20mg tablet,58756e52-4723-527a-901e-ec75129bf34e,false,misspelling,58756e52-4723-527a-901e-ec75129bf34e,vardenafil:20mg
+bioclox 500mg capsule ip,382c2057-ce11-5d02-858c-d8e43652dc2f,false,noise,382c2057-ce11-5d02-858c-d8e43652dc2f,cloxacillin:500mg
+efavir 200mg capsule,643d7511-a494-58f9-ae8e-5926948d4691,false,exact,643d7511-a494-58f9-ae8e-5926948d4691,efavirenz:200mg
+madotine 10mg tab,ddef5f97-c456-5a2b-bb5b-c8f0023535f9,false,abbreviation,ddef5f97-c456-5a2b-bb5b-c8f0023535f9,paroxetine:10mg
+ethamsylate 500 mg+250 mg tablet,,true,ambiguous,,18 brands share ethamsylate:250mg|tranexamic acid:500mg
+mesalazine 400 mg tablet,,true,ambiguous,,15 brands share mesalazine:400mg
+chlordiazepoxide 5 mg tablet,,true,ambiguous,,5 brands share chlordiazepoxide:5mg
+nitazoxanide 100 mg/5 ml syrup,,true,ambiguous,,2 brands share nitazoxanide:100mg/5ml
+alprazolam 0.25 mg+10 mg tablet,,true,ambiguous,,27 brands share alprazolam:0.25mg|propranolol:10mg
+domperidone 15 mg+10 mg tablet,,true,ambiguous,,10 brands share domperidone:15mg|omeprazole:10mg
+chlorpheniramine maleate 1 mg+2.5 mg syrup,,true,ambiguous,,4 brands share chlorpheniramine maleate:1mg|phenylephrine:2.5mg
+misoprostol 25 mcg tablet,,true,ambiguous,,3 brands share misoprostol:25mcg
+ampicillin 1000 mg injection,,true,ambiguous,,6 brands share ampicillin:1000mg
+cefprozil 250 mg tablet,,true,ambiguous,,3 brands share cefprozil:250mg
+acitretin 10 mg capsule,,true,ambiguous,,8 brands share acitretin:10mg
+silver nano particles 0.002% w/w gel,,true,ambiguous,,8 brands share silver nano particles:0.002%w/w
+tizanidine 2 mg tablet,,true,ambiguous,,12 brands share tizanidine:2mg
+fluconazole 200 mg injection,,true,ambiguous,,5 brands share fluconazole:200mg
+haloperidol 5 mg+2 mg tablet,,true,ambiguous,,8 brands share haloperidol:5mg|trihexyphenidyl:2mg
+?mox 500,,true,uncertain_marker,,
+? paracetamol 500 mg tablet,,true,uncertain_marker,,
+zzz unknown medicine 999 mg,,true,unknown,,
+,,true,empty,,
+take two tablets daily,,true,no_medicine,,
+rioci  tablet 500 mg,,true,strength_conflict,d103849e-e68c-59e8-86c3-868de223b9d0,azithromycin:500mg
+enapril  tablet 500 mg,,true,strength_conflict,9178b5ae-0035-5c81-b3a6-1cb69fe22354,azithromycin:500mg
+flexib  tablet 500 mg,,true,strength_conflict,28f7c93f-dcc7-5ef8-8245-a198ced81122,azithromycin:500mg
+anzatric  tablet 500 mg,,true,strength_conflict,8216d4da-700e-56ca-8829-5b23bf129eaa,azithromycin:500mg
+germox  syrup 500 mg,,true,strength_conflict,be9a0387-e473-5074-abfc-79995017b662,azithromycin:500mg
+acudrox 250mg dry injection,,true,form_conflict,6ffabc27-b619-562f-8095-c39244441ffa,source form syrup
+acter 800mg syrup,,true,form_conflict,7159aca4-bf42-5ce2-896b-6e95dbeecfb9,source form tablet
+rasilez 150mg  fc syrup,,true,form_conflict,3964a8c6-ccc2-536a-95f1-3016920783be,source form tablet
+zp 80mg syrup,,true,form_conflict,83fccb6f-c1cf-5b2d-b600-13cc55b3c659,source form tablet
+flohale 250mcg rotacap syrup,,true,form_conflict,06e32289-0989-5d6e-8f59-508ec595a500,source form capsule

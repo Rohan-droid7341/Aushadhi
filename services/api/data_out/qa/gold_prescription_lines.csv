@@ -1,0 +1,21 @@
+raw_text,expected_medicine_id,needs_review,case_type,source_medicine_id,notes
+silver nano particles 0.002% w/w gel,,true,ambiguous,,8 brands share silver nano particles:0.002%w/w
+oxeima 25 tablet,bb85e36b-8f23-5338-8153-178bf2b150aa,false,misspelling,bb85e36b-8f23-5338-8153-178bf2b150aa,desidustat:25mg
+ketofen 50mg tablet ip,ef313411-30c0-5fa6-a2d5-2bde5cc03180,false,noise,ef313411-30c0-5fa6-a2d5-2bde5cc03180,ketoprofen:50mg
+germox  syrup 500 mg,,true,strength_conflict,be9a0387-e473-5074-abfc-79995017b662,azithromycin:500mg
+kencort 30mg tablet ip,6d6346dc-4f87-5923-afa7-2194ba8d4bac,false,noise,6d6346dc-4f87-5923-afa7-2194ba8d4bac,triamcinolone:30mg
+biozocin 2.5 xl tablet ip,d8e2db13-7ce9-5f7c-9772-6f5f0f115b8a,false,noise,d8e2db13-7ce9-5f7c-9772-6f5f0f115b8a,prazosin:2.5mg
+cf3 o 500mg tablet,e04ff1b8-d18a-5d13-be08-9d69e7eb4f50,false,exact,e04ff1b8-d18a-5d13-be08-9d69e7eb4f50,cefixime:500mg
+ativan 2mg tab,d096a3ec-0bb3-522a-94c0-0c18c1c96995,false,abbreviation,d096a3ec-0bb3-522a-94c0-0c18c1c96995,lorazepam:2mg
+hydoxip 500 cap,f6b7813a-6d0e-519e-ad3e-e1b4de827f54,false,abbreviation,f6b7813a-6d0e-519e-ad3e-e1b4de827f54,urea:500mg
+? paracetamol 500 mg tablet,,true,uncertain_marker,,
+madotine 10mg tab,ddef5f97-c456-5a2b-bb5b-c8f0023535f9,false,abbreviation,ddef5f97-c456-5a2b-bb5b-c8f0023535f9,paroxetine:10mg
+nortimer 10mg tablet ip,756b00ab-7686-51eb-914f-aee3d8f88b83,false,noise,756b00ab-7686-51eb-914f-aee3d8f88b83,nortriptyline:10mg
+domperidone 15 mg+10 mg tablet,,true,ambiguous,,10 brands share domperidone:15mg|omeprazole:10mg
+elirpan 40 tablet,025d5369-b870-5ddd-a6fc-ba13ba12721c,false,misspelling,025d5369-b870-5ddd-a6fc-ba13ba12721c,eletriptan:40mg
+setoxlin 37.5mg tablet,914c93f9-4676-5b5e-92d3-1efd50358388,false,exact,914c93f9-4676-5b5e-92d3-1efd50358388,sertraline:37.5mg
+urimax 0.4 ecopack capsule mr ip,296de445-4beb-56fd-ba06-b59caa8fa41b,false,noise,296de445-4beb-56fd-ba06-b59caa8fa41b,tamsulosin:400mcg
+aprofen syp,038be693-4b2c-5ab8-b3d3-bcf07ebf0312,false,abbreviation,038be693-4b2c-5ab8-b3d3-bcf07ebf0312,paracetamol:100mg
+histrex-sr tablet,65e7fd7a-ece5-5d0c-b201-ca99d2575e9c,false,exact,65e7fd7a-ece5-5d0c-b201-ca99d2575e9c,chlorpheniramine maleate:8mg
+misoprostol 25 mcg tablet,,true,ambiguous,,3 brands share misoprostol:25mcg
+mesalazine 400 mg tablet,,true,ambiguous,,15 brands share mesalazine:400mg

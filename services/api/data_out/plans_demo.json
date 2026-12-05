@@ -1,0 +1,302 @@
+{
+  "_owner": "Vaidik (P3 / synthetic demo offers)",
+  "timing": {
+    "items": 8,
+    "stores": 50,
+    "offer_rows": 301,
+    "available_rows": 254,
+    "optimizer_seconds": {
+      "min": 0.0492,
+      "median": 0.0512,
+      "max": 0.0527
+    },
+    "target_seconds": 1.5,
+    "within_target": true,
+    "plan_ids": [
+      "cheapest",
+      "nearest",
+      "balanced",
+      "partial"
+    ],
+    "partial_missing": []
+  },
+  "weights": {
+    "lam": 8.0,
+    "trip_penalty": 15.0
+  },
+  "plans": [
+    {
+      "plan_id": "cheapest",
+      "stores": [
+        {
+          "store_id": "163090cf-495f-5f2a-97b2-ef5d80423fb8",
+          "subtotal": 10.24,
+          "distance_km": 9.5951,
+          "items": [
+            {
+              "medicine_id": "c65c1876-ff33-542b-9223-f654403af0ef",
+              "qty": 1,
+              "price": 10.24
+            }
+          ]
+        },
+        {
+          "store_id": "1d9899bc-e032-5512-8622-3ec6c0a147c7",
+          "subtotal": 41.99,
+          "distance_km": 6.1121,
+          "items": [
+            {
+              "medicine_id": "5165f78a-013b-595b-9461-2b273743a17f",
+              "qty": 1,
+              "price": 41.99
+            }
+          ]
+        },
+        {
+          "store_id": "57f952e2-59f3-53ff-aa19-963832afc666",
+          "subtotal": 123.07,
+          "distance_km": 5.0402,
+          "items": [
+            {
+              "medicine_id": "d87c1634-c638-54e9-a97d-15d05ca743f0",
+              "qty": 1,
+              "price": 123.07
+            }
+          ]
+        },
+        {
+          "store_id": "5a79f5ce-3834-5f3f-8d1c-69ed714c57b2",
+          "subtotal": 31.36,
+          "distance_km": 5.6178,
+          "items": [
+            {
+              "medicine_id": "49706e45-6a02-55d0-902e-3d893d8a2c4f",
+              "qty": 1,
+              "price": 31.36
+            }
+          ]
+        },
+        {
+          "store_id": "be2346fd-f069-5345-a53f-473fbf0b6583",
+          "subtotal": 164.68,
+          "distance_km": 3.2379,
+          "items": [
+            {
+              "medicine_id": "087787cc-0ab2-58d2-8179-e96b03adf2af",
+              "qty": 1,
+              "price": 23.25
+            },
+            {
+              "medicine_id": "eee5c6b6-8aa0-58d2-b035-89d14ff35c96",
+              "qty": 1,
+              "price": 141.43
+            }
+          ]
+        },
+        {
+          "store_id": "d9061442-c2e7-53ea-9e19-6364f78228ae",
+          "subtotal": 47.06,
+          "distance_km": 8.1053,
+          "items": [
+            {
+              "medicine_id": "48b97d76-0934-5e52-897d-ccf6728ee785",
+              "qty": 1,
+              "price": 47.06
+            }
+          ]
+        },
+        {
+          "store_id": "df07a72a-986a-57b9-a9db-e3aa466679f2",
+          "subtotal": 103.3,
+          "distance_km": 6.254,
+          "items": [
+            {
+              "medicine_id": "84506d98-d04c-5578-b789-40dae644f093",
+              "qty": 1,
+              "price": 103.3
+            }
+          ]
+        }
+      ],
+      "total": 521.7,
+      "total_distance_km": 43.962,
+      "savings_vs_mrp": 346.7,
+      "missing": []
+    },
+    {
+      "plan_id": "nearest",
+      "stores": [
+        {
+          "store_id": "be2346fd-f069-5345-a53f-473fbf0b6583",
+          "subtotal": 630.62,
+          "distance_km": 3.2379,
+          "items": [
+            {
+              "medicine_id": "84506d98-d04c-5578-b789-40dae644f093",
+              "qty": 1,
+              "price": 95.27
+            },
+            {
+              "medicine_id": "d87c1634-c638-54e9-a97d-15d05ca743f0",
+              "qty": 1,
+              "price": 204.98
+            },
+            {
+              "medicine_id": "c65c1876-ff33-542b-9223-f654403af0ef",
+              "qty": 1,
+              "price": 6.83
+            },
+            {
+              "medicine_id": "48b97d76-0934-5e52-897d-ccf6728ee785",
+              "qty": 1,
+              "price": 63.22
+            },
+            {
+              "medicine_id": "087787cc-0ab2-58d2-8179-e96b03adf2af",
+              "qty": 1,
+              "price": 23.25
+            },
+            {
+              "medicine_id": "5165f78a-013b-595b-9461-2b273743a17f",
+              "qty": 1,
+              "price": 62.23
+            },
+            {
+              "medicine_id": "49706e45-6a02-55d0-902e-3d893d8a2c4f",
+              "qty": 1,
+              "price": 33.41
+            },
+            {
+              "medicine_id": "eee5c6b6-8aa0-58d2-b035-89d14ff35c96",
+              "qty": 1,
+              "price": 141.43
+            }
+          ]
+        }
+      ],
+      "total": 630.62,
+      "total_distance_km": 3.238,
+      "savings_vs_mrp": 237.78,
+      "missing": []
+    },
+    {
+      "plan_id": "balanced",
+      "stores": [
+        {
+          "store_id": "92834549-1d24-5fc4-882f-1c6671d47aa1",
+          "subtotal": 173.04,
+          "distance_km": 6.0443,
+          "items": [
+            {
+              "medicine_id": "d87c1634-c638-54e9-a97d-15d05ca743f0",
+              "qty": 1,
+              "price": 125.29
+            },
+            {
+              "medicine_id": "5165f78a-013b-595b-9461-2b273743a17f",
+              "qty": 1,
+              "price": 47.75
+            }
+          ]
+        },
+        {
+          "store_id": "be2346fd-f069-5345-a53f-473fbf0b6583",
+          "subtotal": 363.41,
+          "distance_km": 3.2379,
+          "items": [
+            {
+              "medicine_id": "84506d98-d04c-5578-b789-40dae644f093",
+              "qty": 1,
+              "price": 95.27
+            },
+            {
+              "medicine_id": "c65c1876-ff33-542b-9223-f654403af0ef",
+              "qty": 1,
+              "price": 6.83
+            },
+            {
+              "medicine_id": "48b97d76-0934-5e52-897d-ccf6728ee785",
+              "qty": 1,
+              "price": 63.22
+            },
+            {
+              "medicine_id": "087787cc-0ab2-58d2-8179-e96b03adf2af",
+              "qty": 1,
+              "price": 23.25
+            },
+            {
+              "medicine_id": "49706e45-6a02-55d0-902e-3d893d8a2c4f",
+              "qty": 1,
+              "price": 33.41
+            },
+            {
+              "medicine_id": "eee5c6b6-8aa0-58d2-b035-89d14ff35c96",
+              "qty": 1,
+              "price": 141.43
+            }
+          ]
+        }
+      ],
+      "total": 536.45,
+      "total_distance_km": 9.282,
+      "savings_vs_mrp": 331.95,
+      "missing": []
+    },
+    {
+      "plan_id": "partial",
+      "stores": [
+        {
+          "store_id": "be2346fd-f069-5345-a53f-473fbf0b6583",
+          "subtotal": 630.62,
+          "distance_km": 3.2379,
+          "items": [
+            {
+              "medicine_id": "84506d98-d04c-5578-b789-40dae644f093",
+              "qty": 1,
+              "price": 95.27
+            },
+            {
+              "medicine_id": "d87c1634-c638-54e9-a97d-15d05ca743f0",
+              "qty": 1,
+              "price": 204.98
+            },
+            {
+              "medicine_id": "c65c1876-ff33-542b-9223-f654403af0ef",
+              "qty": 1,
+              "price": 6.83
+            },
+            {
+              "medicine_id": "48b97d76-0934-5e52-897d-ccf6728ee785",
+              "qty": 1,
+              "price": 63.22
+            },
+            {
+              "medicine_id": "087787cc-0ab2-58d2-8179-e96b03adf2af",
+              "qty": 1,
+              "price": 23.25
+            },
+            {
+              "medicine_id": "5165f78a-013b-595b-9461-2b273743a17f",
+              "qty": 1,
+              "price": 62.23
+            },
+            {
+              "medicine_id": "49706e45-6a02-55d0-902e-3d893d8a2c4f",
+              "qty": 1,
+              "price": 33.41
+            },
+            {
+              "medicine_id": "eee5c6b6-8aa0-58d2-b035-89d14ff35c96",
+              "qty": 1,
+              "price": 141.43
+            }
+          ]
+        }
+      ],
+      "total": 630.62,
+      "total_distance_km": 3.238,
+      "savings_vs_mrp": 237.78,
+      "missing": []
+    }
+  ]
+}

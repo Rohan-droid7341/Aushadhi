@@ -1,0 +1,3 @@
+# Raw downloads are never committed (see ../data_prep/LICENSES.md).
+*
+!.gitignore

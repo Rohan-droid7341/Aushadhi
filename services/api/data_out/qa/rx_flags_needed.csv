@@ -1,0 +1,21 @@
+salt_key,rx_required,schedule,reason
+recombinant:4iu,,,no dataset provides Rx status; P1 must set rx_required/schedule
+benzoin:10%w/v|podophyllum resin:20%w/v,,,no dataset provides Rx status; P1 must set rx_required/schedule
+alprazolam:0.5mg|melatonin:,,,no dataset provides Rx status; P1 must set rx_required/schedule
+dabigatran etexilate:110mg,,,no dataset provides Rx status; P1 must set rx_required/schedule
+clarithromycin:600mg,,,no dataset provides Rx status; P1 must set rx_required/schedule
+chlorpromazine:100mg,,,no dataset provides Rx status; P1 must set rx_required/schedule
+cabozantinib:40mg,,,no dataset provides Rx status; P1 must set rx_required/schedule
+beclometasone:0.025%w/w|gentamicin:0.1%w/w,,,no dataset provides Rx status; P1 must set rx_required/schedule
+sulbactam:1g,,,no dataset provides Rx status; P1 must set rx_required/schedule
+mometasone:0.1%w/w|nadifloxacin:1%w/w,,,no dataset provides Rx status; P1 must set rx_required/schedule
+atorvastatin:10mg|telmisartan:40mg,,,no dataset provides Rx status; P1 must set rx_required/schedule
+paracetamol:1.25mg/5ml|phenylpropanolamine:2.5mg/5ml,,,no dataset provides Rx status; P1 must set rx_required/schedule
+hepatitis b vaccine rdna:,,,no dataset provides Rx status; P1 must set rx_required/schedule
+ambroxol:15mg/5ml|guaifenesin:50mg/5ml,,,no dataset provides Rx status; P1 must set rx_required/schedule
+aluminium hydroxide:600mg|oxetacaine:10mg,,,no dataset provides Rx status; P1 must set rx_required/schedule
+azilsartan medoxomil:10mg,,,no dataset provides Rx status; P1 must set rx_required/schedule
+chlorpheniramine maleate:2mg|phenylephrine:2mg,,,no dataset provides Rx status; P1 must set rx_required/schedule
+ciclopirox:1%w/w,,,no dataset provides Rx status; P1 must set rx_required/schedule
+magaldrate:540mg|simethicone:20mg,,,no dataset provides Rx status; P1 must set rx_required/schedule
+penicillin:100000iu,,,no dataset provides Rx status; P1 must set rx_required/schedule

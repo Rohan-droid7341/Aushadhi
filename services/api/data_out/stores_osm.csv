@@ -1,0 +1,290 @@
+store_id,name,amenity,address,city,pincode,phone,hours,lat,lng,source,verified,osm_type,osm_id
+be2346fd-f069-5345-a53f-473fbf0b6583,shakun medical store,pharmacy,,lucknow,,,,26.8739181,80.9577993,osm,false,node,1944291972
+dc2b5849-e82a-581a-8443-3a613f47b630,"devishiv hospital, lucknow",hospital,"b-328-b, sector b, mahanagar., near mount carmal school",lucknow,226006,,,26.8746885,80.9603472,osm,false,node,1944291982
+81d398d9-96a1-5999-a2ee-79d93d4b47b3,avadh hospital and heart centre,hospital,"avadh hospital chauraha, 9-d, singar nagar, kanpur road",lucknow,226005,,,26.8024464,80.8957547,osm,false,node,3097212437
+df07a72a-986a-57b9-a9db-e3aa466679f2,hind medicals,pharmacy,,lucknow,,,,26.8542571,81.0086687,osm,false,node,4166022492
+1d9899bc-e032-5512-8622-3ec6c0a147c7,unnamed pharmacy,pharmacy,,lucknow,,,,26.8779227,80.9969109,osm,false,node,4169483138
+a431c71b-abce-5bbf-a0f4-c7169bf44134,saraswathi hospital and research centre,hospital,"233, tiwariganj,faizabad road,via chinhat",lucknow,226016,,,26.8929536,81.0676311,osm,false,node,4418798768
+bffdc776-896a-557d-af06-6a0c139cee6d,unnamed hospital,hospital,,lucknow,,,,26.9188249,80.9777199,osm,false,node,4427673990
+4b6f0e4e-75da-52a6-9f67-ee8209ad18c8,unnamed hospital,hospital,kanchana bihari marg,lucknow,,,,26.9044958,80.9745792,osm,false,node,4506115297
+cfd1210e-9592-52f4-9ead-ffd836c6e1e7,jagrani hospital,hospital,"c-50/51, trimurnigram,ring road,kalyanpur",lucknow,226022,,,26.8977996,80.9687508,osm,false,node,4506418889
+18f1e9a8-46da-586b-b475-6ef300bfb140,unnamed pharmacy,pharmacy,,lucknow,,,,26.8912023,81.064664,osm,false,node,4577939793
+76ab32f4-6566-5b5b-8290-707b3f02cd50,unnamed pharmacy,pharmacy,,lucknow,,,,26.890983,81.0646623,osm,false,node,4577953291
+0f6100f4-c5b7-5fc9-8f1a-939b9dc3cf25,unnamed hospital,hospital,sadar cantt,lucknow,226002,,,26.8176012,80.94033,osm,false,node,4606014490
+022e8e91-3562-55e9-846d-7a932b0ac581,ajanta hospital & ivf centre,hospital,,lucknow,,,,26.8146397,80.9044751,osm,false,node,6232216094
+d73c6293-9683-57ba-9541-a8f2423ec522,mansarovar eye hospital,hospital,"#57/53, vidhan sabha marg,opposite akashvani",lucknow,226001,,,26.8418872,80.9399218,osm,false,node,6621697164
+554771ba-5a77-5884-8e5b-8edfedc303ca,vaishali maternity and infertility centre,hospital,"k-956-961, aashiana colony",lucknow,226012,,,26.7902712,80.913268,osm,false,node,7018011404
+1706aa2d-6c2f-52d2-a5fb-4fc2d095d224,ganga childrens hospital,hospital,"nh 1, sector d(adjacent to community hall),lda colony ,kanpur road",lucknow,226012,,,26.7905447,80.898027,osm,false,node,7018026502
+2525e5bc-cd69-5033-915f-ac910eff0454,saroj hospital and research centre,hospital,"no. 1-b, bara birwa,kanpur road",lucknow,226001,,,26.8270831,80.8660483,osm,false,node,7018056667
+b6538f36-0319-5246-a7d6-9e73bbf5f37c,raj chandra hospital and research centre,hospital,"4 and 8, damodar nagar, v i p road, alanbagh",lucknow,226005,,,26.799298,80.9056827,osm,false,node,7018108331
+b79cc588-590a-56c3-841c-6e74d68e2e7e,sadbhavna medical and trauma centre,hospital,"khinni chauraha,alamnagar road",lucknow,226001,,,26.8507359,80.8767825,osm,false,node,7018190225
+97240ef9-f50f-5830-afab-7af5c25ddba5,metro hospital and trauma centre,hospital,"1/25, vijay khand, gomti nagar, lucknow,near lohia park, gomti nagar(over bridge)",lucknow,226010,,,26.8595311,80.9898859,osm,false,node,7018283874
+57f952e2-59f3-53ff-aa19-963832afc666,rida hospital,hospital,"301/1, sector- 9, vikas nagar",lucknow,226006,,,26.8896937,80.9622954,osm,false,node,7018342450
+5a79f5ce-3834-5f3f-8d1c-69ed714c57b2,shri hari kamal netra neelaym and laser centre,hospital,"c-20, sector-m, near -gulacheen mandir, (infront of metro club) kursi road",lucknow,226026,,,26.8966428,80.9547544,osm,false,node,7018342631
+74248c9a-26f9-5fbe-8554-c25b6c0dfc76,rishi hospital,hospital,"4/33, vijyant khand, kathauta chauraha rd, gomti nagar",lucknow,226010,,,26.8663756,81.0220738,osm,false,node,7018343388
+88bc0281-a641-5c14-b7a1-8933fedf03d5,ranjana nursing and maternity home,hospital,"m .i. g -9, aishbagh, l.d.a colony",lucknow,226004,,,26.8487999,80.9039091,osm,false,node,7018550817
+ff20b99b-f2c9-528f-a910-c96f351d1f22,dr.shyama prasad mukherjee (civil) hospital,hospital,"park rd,hazratgunj",lucknow,226001,,,26.8446682,80.9489809,osm,false,node,7018564216
+4b7eb8c0-80a1-5ab6-8df5-a00e3f6616c1,nishat hospital,hospital,"3, j. c. bose marg, lal bagh",lucknow,226001,,,26.8504049,80.936254,osm,false,node,7018564257
+f1fa4078-5319-5b08-8b6f-5da4056bec16,get-well hospital,hospital,"c-16,sector-m,aliganj.kursi road",lucknow,226024,,,26.8964072,80.9547467,osm,false,node,7018620971
+4f3d02c0-adba-5609-a35b-67a68205d9b1,jan kalyan eye hospiyal,hospital,"a-1040, indra nagar",lucknow,226016,,,26.8783845,80.9789613,osm,false,node,7018689732
+7b70c186-b964-56ee-961e-a97cbba903b7,surya hospital,hospital,"sec-1, lda colony, (near khazana market), kanpur-lucknow road",lucknow,226012,,,26.7951291,80.9165476,osm,false,node,7018809789
+9bdf1a47-8d22-5e17-a574-a354f2d6ef64,"urmil hospital, lucknow",hospital,"priyadarshani colony,sitapur road",lucknow,226020,,,26.9024338,80.9382574,osm,false,node,7018918784
+52b566e4-48a6-549b-9613-92ae5aa60541,chandra mother and eye care pvt ltd,hospital,"4/43, vivek khand opp: central school, gomti nagar",lucknow,226010,,,26.8661579,81.0056037,osm,false,node,7018994347
+cdce3ac0-43df-518d-a25c-7193d31ac568,saral krishna hospital,hospital,"b-11, sector-e, aliganj, opposite kendriya bhawan, purania, aliganj",lucknow,226024,,,26.891931,80.9450716,osm,false,node,7019003468
+7743cf7c-17a7-568a-abf4-b786afd4d4ac,ajanta hospital and ivf centre pvt. limited,hospital,"765, alambagh,near krishna cinema, kanpur road",lucknow,226005,,,26.8157204,80.9051429,osm,false,node,7019031518
+b7356b22-1618-5e3a-acbb-ff1917da5964,"dewa hospital, jankipuram",hospital,"2/897a,sector-h,jankipuram",lucknow,226021,,,26.9145412,80.9607169,osm,false,node,7019214847
+a0565ec9-e4ea-5460-9b15-fcc6ca9fff38,biraj maternity and child care,hospital,"md-22, sector d-1, lda coloy, kanpur road",lucknow,226012,,,26.7813383,80.8987632,osm,false,node,7019217134
+aff6dac5-b699-5cbf-a73c-16157f050dfc,tc eye care,hospital,"b-5/37, vinay khand, near railway station,gomti nagar",lucknow,226010,,,26.8586631,81.0074189,osm,false,node,7019282384
+4b38ebcd-cd12-5c34-900b-722ae9c22a87,prabhkar medical centre,hospital,"b-1/21, sector - q, aliganj",lucknow,226001,,,26.9034671,80.939966,osm,false,node,7019667621
+c6f3565c-c553-5e3d-9296-f87362ae811a,chiranjeev hospital and heart centre,hospital,"2/57, vijay, khand, gomti nagar",lucknow,226010,,,26.8577682,80.9943619,osm,false,node,7020160120
+b07063fc-b5be-5554-876b-21559dace986,shalimar hospital,hospital,"a-989, indira nagar",lucknow,226016,,,26.8761679,80.9776597,osm,false,node,7020390453
+c436dd30-199c-5920-928d-6eb0c82c33f9,the south city hospital and trauma centre,hospital,"a-172,southe city,raibareilly road",lucknow,226025,,,26.7711457,80.9430787,osm,false,node,7020706302
+ea83f004-c873-54ac-a8f5-bc33968990b6,govind hospital and research centre,hospital,"2/519, ruchi khand-2, sharda nagar",lucknow,226005,,,26.7859225,80.9303905,osm,false,node,7020762883
+253d423f-5556-5906-b47d-f1842f4d4518,rml mehrotra pathology,hospital,"b-171, nirala nagar",lucknow,226020,,,26.8783457,80.9326704,osm,false,node,7020925962
+f5ca4b37-b6a7-5c9c-ba88-e37e59fdc596,jeevan hospital and trauma centre,hospital,1/95-96 priyadarshini colony,lucknow,226024,,,26.8971164,80.9368868,osm,false,node,7020926004
+18ea1733-7081-51df-92b9-50feed8d5732,sun eye hospital and laser centre pvt ltd,hospital,"57- b, singar nagar, alambagh",lucknow,226005,,,26.8068548,80.8961092,osm,false,node,7020926057
+578b88be-60fe-52fd-97cb-3ecb5542a7ad,precision eye care,hospital,"a1/11, sector b, aliganj",lucknow,226024,,,26.8858601,80.9381582,osm,false,node,7021010374
+9a496e5b-5194-55af-b3ac-64002d64fbde,surgical and maternity centre ahuja hospital,hospital,4/488 vivek khand gomti nagar,lucknow,226010,,,26.8540339,81.0002527,osm,false,node,7021132740
+0919ff2a-08e7-50b4-ba29-e1fbc4d05ee3,"eye-q super speciality eye hospitals, rajajipuram",hospital,"2025 - e block, near dena bank, rajajipuram",lucknow,226017,,,26.8401773,80.8764888,osm,false,node,7021142006
+5555598e-7947-541a-89ec-7c9c07d3a930,mayo medical centre pvt.ltd,hospital,"vikas khand-ii, gomti nagar, lucknow",lucknow,226010,,,26.8512145,80.9965847,osm,false,node,7021142016
+f4a83615-977e-5625-b5a4-ec956d1f8beb,"shiva hospital, lucknow",hospital,"bhatt market, in front of 3/551, vikas nagar",lucknow,226001,,,26.8993812,80.9618992,osm,false,node,7024843731
+0a03fe05-8d0c-5a83-a66c-8276b23d5c1a,"harsha hospital, lucknow",hospital,"1/182 sector c, priyadarshini colony sitapur road",lucknow,226010,,,26.8967834,80.9337847,osm,false,node,7025113016
+9f45c569-eca9-55f1-8b39-1f89e8d83d43,lucknow gastroenterology and gynaecology centre,hospital,"b-127, nirala nagar",lucknow,226001,,,26.8748754,80.9402738,osm,false,node,7025114554
+332fd554-0b5d-545c-a728-d1fd39f49e83,raj scanning ltd and lucknow cancer institute,hospital,"2 lucknow cancer institute, 1 manas nagar, jaimau",lucknow,226001,,,26.8468326,80.9612767,osm,false,node,7025215055
+63dd3395-81e9-556d-a5a4-d1dbcb1e8687,rajendra nagar hospital,hospital,"74, rajendra nagar",lucknow,226002,,,26.8407611,80.9179697,osm,false,node,7025223724
+faffa385-73fa-5c03-8b63-aa9a17019b3d,aliganj orthopadic and orthoscopy centre,hospital,"b-70, sector- h, aliganj",lucknow,226024,,,26.8943447,80.9422197,osm,false,node,7025223729
+18a97e43-93ff-5467-9ec0-0831eb52f8b5,brijraj hospital,hospital,"tehseenganj crossing, hardoi road",lucknow,226003,,,26.871304,80.900654,osm,false,node,7025407268
+df2aa219-ec7b-5d01-8169-9725d397dd34,kilkari shishu and bal chikitsa,hospital,"311/19, hamid buliding, kamla nehru marg,chowk",lucknow,226001,,,26.8654616,80.9107393,osm,false,node,7025501312
+89089bc6-6b28-5e2e-b1fb-1ff1cf64dbef,m v hospital and research centre,hospital,"314/30, mirza chowk",lucknow,226003,,,26.86873,80.9069976,osm,false,node,7025610761
+07945b87-0e42-5efa-a0b3-517c6ab43f56,dr subodh agrawal memorial (sam) eye hospital,hospital,"no. 21/31, 3c tilak marg (off rana pratap marg),hazratganj",lucknow,226001,,,26.8578047,80.9424175,osm,false,node,7025739665
+11c12dd9-eb1e-5b43-ba93-1d65f12bd00c,sheela health care,hospital,"anand bhawan, om nagar alambagh",lucknow,226005,,,26.8124032,80.9085151,osm,false,node,7025773808
+b5db77b5-e1d9-51df-b320-31363fa36180,vishal hospital and heart centre,hospital,"b-1/32, sector - g,jankipuram",lucknow,226020,,,26.9104561,80.9518227,osm,false,node,7026121800
+163090cf-495f-5f2a-97b2-ef5d80423fb8,pulse hospital and trauma centre,hospital,"3m/11, varindavan-2,raibarely road,behind sardar patel dental hospital",lucknow,226025,,,26.7604851,80.9502523,osm,false,node,7026285254
+43887f9a-0881-5a04-914a-46cd3843afd3,"chandra hospital, lucknow",hospital,"mohibullapur,near overbridge ,madiyaon police station , sitapur road",lucknow,226021,,,26.8789677,81.0361232,osm,false,node,7026584761
+c9b70615-02b0-5ffc-ac2c-64992e5cd07d,daliganj hospital,hospital,"mausamganj, panna lal road daliganj",lucknow,226020,,,26.8715497,80.9284915,osm,false,node,7027336988
+04eb3e35-b9d4-5719-b81f-02cf6483e2b3,new metro hospital,hospital,"opp patanala, police chowki, near k g m u, nakkhas road",lucknow,226003,,,26.8629696,80.9101506,osm,false,node,7027362232
+a6879e3e-2ee6-52f0-94b6-1f092cb2737e,s. c. trivedi memorial mother and child trust hospital,hospital,"a1/7, sector-h, aliganj, near kenderiya bhawan",lucknow,226024,,,26.8915808,80.946484,osm,false,node,7027605946
+30ac393c-aeb7-5c06-aca6-0ab4a8233a39,sushrut hospital maternity and trauma centre,hospital,"sector - d, priyadarshani colony, sitapur road, near kiran gas agency",lucknow,226020,,,26.8962346,80.9360992,osm,false,node,7027632369
+6d7ff13c-9085-53de-ac75-c9e94eac6e41,shyam hospital and research center,hospital,"scooter india chauraha, gauri bazar",lucknow,226001,,,26.7389175,80.8561633,osm,false,node,7027632374
+c3c6e046-fac0-5676-8d22-437fa6f0d53c,rukhsana medical and trauma centre,hospital,"20, deen dayal road ,asharfabad nakkhas",lucknow,226003,,,26.8559474,80.9033789,osm,false,node,7027676285
+d5073324-e708-5024-a843-558d19b62ef6,shriram hospital,hospital,"a-1030, a-block,indra nagar ,shalimar crossing",lucknow,226016,,,26.877733,80.9787894,osm,false,node,7027726611
+6fa0714a-4dcf-5bb7-8796-4a5ac367e9e2,javitri hospital,hospital,"raibareli road, telibagh",lucknow,226002,,,26.7789033,80.9422975,osm,false,node,7027732235
+6eeac63e-eae1-52c8-bd0b-507cac71328b,arushi medical center,hospital,"b-1/31, sector - k, aliganj",lucknow,226024,,,26.8969322,80.9419575,osm,false,node,7027743618
+8337b32f-b0fb-5be4-ad3a-82285500a5e5,jwala hospital,hospital,"d-2226, indira nagar munshi pulia, ring road",lucknow,226010,,,26.8830384,80.9962669,osm,false,node,7027743623
+ecbc614b-24d2-5fdf-b74f-a87df4d370e0,neera hospital - lucknow,hospital,"b - 2, mahanagar extension, aliganj crossing",lucknow,226006,,,26.8851346,80.9515183,osm,false,node,7027903606
+288fe790-d316-5282-be4c-a7c92be95d84,miranda clinic,hospital,"no.72, aishbagh rd, nehru nagar",lucknow,226004,,,26.834993,80.909872,osm,false,node,7027932224
+8d42d0c6-e524-5950-b4bf-d280bbad0d9a,kamla devi memorial hospital and fertility centre,hospital,"80-b, gautam budh marg, opposite shree geeta bhawan",lucknow,226001,,,26.8411505,80.9260262,osm,false,node,7028096718
+cc9e8e3a-9f8b-5193-be97-c8ee1132b3ba,indira gandhi eye hospital and research centre,hospital,"1, b.n. road, kaiserbagh",lucknow,226001,,,26.8508471,80.9325202,osm,false,node,7028172591
+cf6c4831-f315-5c0e-9aa8-af4190141b2f,hanumant endosurgery center,hospital,"(super speciality center) 3/306, vishal khand , gomtinagar",lucknow,226002,,,26.8485713,80.9881197,osm,false,node,7028569926
+e9eb82f4-7d60-5449-8d54-6317b2ee73d0,f.i. hosptial,hospital,"# 37, cantt. road, near burlington crossing, hussain ganj",lucknow,226001,,,26.8420895,80.9369887,osm,false,node,7028758422
+c80e6413-7aa6-57f2-9b98-7bf5a080ec43,medical care centre and hospital,hospital,"laxmi complex , kanpur road, alambagh",lucknow,226005,,,26.8102996,80.9003149,osm,false,node,7028836792
+1a9f0782-c08c-510f-833b-8bc7d588fc03,centre for neurosciences and trauma,hospital,"20/154, sector-25 crossing, indira nagar",lucknow,226016,,,26.885982,80.9811422,osm,false,node,7028878593
+c8e2fb08-c2c8-52a2-9429-f3336ce126f3,b. n. k. hospital,hospital,"b1/196, nirala nagar,near dali ganj railway crossing",lucknow,226020,,,26.8794653,80.9326687,osm,false,node,7029017920
+4915af7b-e0f1-5366-8429-8525a3d45f13,suri medical foundation hospital,hospital,"shree rhaghav bhawan , reliance web world , a-26, indira nagar",lucknow,226016,,,26.8724637,80.9785107,osm,false,node,7029117900
+78ff02ab-f13b-5f45-b7b5-be231c9b09bf,kilkari child and mother care centre,hospital,"hig1/20-b,sector-b, priyadarshini colony,sitapur road",lucknow,226024,,,26.8938644,80.9364402,osm,false,node,7029765214
+0eee699f-75b1-53af-b5f1-95bf93b54552,"gayatri hospital, lucknow",hospital,"20, ravindra palli, faizabad, road",lucknow,226016,,,26.8697132,80.9782691,osm,false,node,7030358678
+de3ab9b6-a4d9-559c-bcfb-7e3dc72b0f1f,globe medicare,hospital,"a-3, nirala nagar",lucknow,226020,,,26.8747475,80.9415139,osm,false,node,7030517275
+7b8d22fd-7508-5a54-9909-a4a8d4679572,zainiss hospital,hospital,"health center vivek khand-11, gomti nager",lucknow,226023,,,26.858501,80.9968033,osm,false,node,7030815934
+ecdca039-466d-5c0c-899f-d51fc110bbe8,susanjeevani hospital maternity and eye care centre,hospital,"b-1/7, mahanagar extension(opposite sahara india centre), kapoorthala",lucknow,226006,,,26.8807738,80.9477935,osm,false,node,7030901228
+c903f1ff-0359-570a-85f0-76f2f2417ff4,gupta hospital - lucknow,hospital,"vijai nagar , kanpur road",lucknow,226023,,,26.7922704,80.8899697,osm,false,node,7030903305
+96c0d2e6-b81f-5984-b848-47a9046a7296,green cross medical center,hospital,"b-167, a, near daliganj crossing, nirala nagar",lucknow,226001,,,26.8796945,80.9316971,osm,false,node,7030903315
+21c9a333-f18d-5e32-9dad-563d6a594642,udyaan healthcare,hospital,"730-udyan-1, eldeco, opp. awho, near bangla bazar",lucknow,226002,,,26.7908918,80.9268576,osm,false,node,7030935024
+ca12f349-3631-59df-919b-df45c5d0a035,krishna life line hospital,hospital,"telibagh, main market",lucknow,226002,,,26.7821153,80.9421828,osm,false,node,7031157737
+697e72b7-a88c-5a21-af0a-32d8e4e080da,"handa hospital, lucknow",hospital,"4-a, fawnbrake avenue, near yogana bhawan,sarojini naidu marg",lucknow,226001,,,26.8398841,80.9426891,osm,false,node,7031207670
+f35ad86f-def0-5508-a611-31fd374452ce,kamakhaya hospital,hospital,"439/26 ,sarai mali khan crossing,hardoi road chowk",lucknow,226003,,,26.8704348,80.9033039,osm,false,node,7031558328
+d874450c-ec92-5134-895e-77360edae309,divya deep maternity and heart centre,hospital,"d-2010, indira nagar",lucknow,226016,,,26.8819032,80.9962414,osm,false,node,7031558915
+80fa3970-2cb9-554e-8db9-b064c9f9204e,manjula hospital and trauma centre,hospital,"# 1, maruti puram, faizabad road, opposite lekhraj khanzana, indira nagar",lucknow,226001,,,26.8713828,80.9760343,osm,false,node,7031572221
+9333a469-61d4-577b-9970-8bb3ebe893dd,"mother and child care centre, lucknow",hospital,"near kalyangiri temple,hardoi road thakurguni",lucknow,226003,,,26.873197,80.8894768,osm,false,node,7031578200
+536dccab-5810-53a4-906a-c6a88f559cbd,k.k hospital,hospital,"87/88, nabiullaha road, river bank colony",lucknow,226018,,,26.8644818,80.9233041,osm,false,node,7031720589
+145d165c-4afe-5f45-95dc-580ac299681b,lucknow hospital,hospital,kanpur road behind krishna nagar police station,lucknow,226023,,,26.7954518,80.8906576,osm,false,node,7031760176
+db6626e2-e91d-50c8-94cc-79baee33409e,"rajdhani hospital, lucknow",hospital,"9a, amrapali, near railway line, raibareilly road",lucknow,226014,,,26.7736708,80.9431384,osm,false,node,7031819435
+a6016f5f-d9f4-526e-8205-6b323cbc1ffc,o p chaudhary hospital and research centre,hospital,"chaudhary vihar , raebareli road",lucknow,226025,,,26.7647348,80.9472428,osm,false,node,7032045252
+47bfe1a2-fb6f-5dda-81c8-5f24d66d0090,rajdhani hospital and maternity centre,hospital,"near pakka pul (e), khadra, sitapur road",lucknow,226004,,,26.874404,80.9169191,osm,false,node,7034722300
+c8fcd416-8bb3-5f54-ae57-15aa572da8e9,lal hospital and research centre,hospital,"krishna nagar, kanpur road",lucknow,226023,,,26.7965639,80.8925807,osm,false,node,7034986685
+29ffcc46-eccb-5ced-bda6-4e7f90e67524,deepak life sciences hospital and trauma center,hospital,"sitapur road, shervani nagar",lucknow,226001,,,26.9247615,80.9360325,osm,false,node,7035159291
+da8b4362-94ca-5409-91df-73ef84fca363,"national hospital, lucknow",hospital,"64, 65/1 hig lda tikait rai talab , mohaan road , rajajipuram",lucknow,226003,,,26.8499426,80.8864076,osm,false,node,7035159322
+bca3ace3-b1c1-554e-8919-ac583513e73b,sanjivini lung centre,hospital,"2/142, vinay khand ( in fron of st. joseph hospital), gomti nagar",lucknow,226010,,,26.8674679,81.0253572,osm,false,node,7035254921
+2c7932df-2b6a-541d-b537-cf969735cbaf,autar hospital,hospital,"adjacent petrol pump, talkatora road",lucknow,226004,,,26.842774,80.8945911,osm,false,node,7035534786
+52477b98-c536-55ff-a5f1-5285f66af1f0,lucknow eye hospital,hospital,"82/40, lalkuwan, guru govind singh marg",lucknow,226019,,,26.8379372,80.9277794,osm,false,node,7035803370
+64f19ffa-2b5c-5dc4-a3a8-ccfadaa8349a,sunflower medical and gynae centre,hospital,"2-b/6, chandganj garden road",lucknow,226010,,,26.8794264,80.9422727,osm,false,node,7035846137
+42d77644-1055-5435-a7de-6bc87a4a2a5a,forrd hospital / nova hospital ltd.,hospital,"n h -2, ,gomti nagar, vikas khad-1, gomti nagar",lucknow,226010,,,26.853093,80.9980117,osm,false,node,7037430414
+e76421c3-c218-58c2-a1af-3d3173442b3e,aparajita hospital,hospital,"b-1/5, sector -g, oppositebhavana complex, janki puram",lucknow,226021,,,26.9113901,80.9504414,osm,false,node,7037707473
+0abd0b1e-98f1-59a1-8635-b45957d2aa60,savitri devi hospital,hospital,"goyal enclave -1, infront of bbd, chinhat",lucknow,227105,,,26.8890167,81.0562009,osm,false,node,7037707484
+791f0215-0655-5a58-a0b2-5bad1b82fc59,sahar hospital,hospital,"6, nabiullah road, river bank colony,near playway school city station",lucknow,226018,,,26.861037,80.9214449,osm,false,node,7037734272
+d9061442-c2e7-53ea-9e19-6364f78228ae,eras lucknow medical college and hospital - lucknow,hospital,"sarfrazganj, hardoi road",lucknow,226003,,,26.8784473,80.8726466,osm,false,node,7037813506
+72adaf3a-4117-52b9-b48a-92e6e0e6b91a,asha hospital,hospital,utaraithia pgi road,lucknow,226005,,,26.767523,80.9444185,osm,false,node,7038688780
+b422f63e-bebd-586d-85ae-a8e35f25ed35,"balaji hospital, namakkal",hospital,"nh-2, vipulkhand-4, gomti nagar",lucknow,226010,,,26.8458773,80.9871507,osm,false,node,7038745686
+2775478a-4bd4-50f6-bac2-2281ed684ad4,"goel hospital, lucknow",hospital,"goel plaza,opp sahara shopping complex,faizabad road",lucknow,226006,,,26.8697774,80.9723262,osm,false,node,7038760203
+afdf0d5f-97ef-508b-96c1-ba6375258a1d,t.b. hospital thakurganj,hospital,"hardoi road, lucknow, thakurganj, t.b. hospital,thakurganj",lucknow,226003,,,26.8710305,80.8963694,osm,false,node,7167157778
+976e2a8a-450d-5bc8-b531-832f27a361cc,goverment hospital,hospital,"beside post & telegraph office (bsnl), lucknow, chander nagar, urban community health centre and maternity home",lucknow,226005,,,26.813663,80.9036596,osm,false,node,7172783852
+30665db3-5cab-5edf-a702-c3d7cf08e6c2,lokbandhu sri rajnarain combined hospital,hospital,"near bargawa, ashiyana, kanpur road, lda colony,",lucknow,226012,,,26.7934993,80.9011249,osm,false,node,7177530143
+68687f86-d51d-5a1a-89d5-f181ce64416f,rani laxmi bai combined hospital,hospital,"talkatora, lucknow, block a, rajaji puram, r l b hospital",lucknow,226017,,,26.8313411,80.8917412,osm,false,node,7181171105
+e196fe96-8f84-5275-ae94-0e0cbb15c3d1,bhau rao devras hospital,hospital,"mandir marg, lucknow, mahanagar, bhau rao devras combined hospital",lucknow,226006,,,26.8753323,80.9536104,osm,false,node,7182068661
+9b3f46b7-c333-54bc-a66d-9e065e8e0aef,jhalkari bai mahila hospitals,hospital,"major, infront of statue of mahatma gandhi hazratganj lucknow, hazratganj lucknow, veerangana jhalkaribai mahila hospital,",lucknow,,,,26.8460131,80.9452862,osm,false,node,7205453350
+517b71d6-59ba-581a-9ee2-05cdff705198,32intact,hospital,"ugf-101, shiva plaza engineering college chauraha lucknow",lucknow,226021,,,26.9106712,80.9449159,osm,false,node,7279192861
+76ba7013-ed44-54ed-ac8b-31629ac85e50,"base hospital, lucknow",hospital,"lal bahadur shastri marg, neil lines, cantonment, lucknow",lucknow,226002,,,26.8084243,80.9364982,osm,false,node,7510640707
+02dec43a-fe66-5cec-a522-f14c9570066c,om hospital,hospital,"kanpur - lucknow road, hydil colony, gauri bazar, sarojini nagar, lucknow",lucknow,226008,,,26.7411604,80.8588224,osm,false,node,7510640708
+dd445df2-a662-599e-9391-13b452c0bf51,janki eye hospital,hospital,"quila road, ruchi khand 2, lda colony, lucknow",lucknow,226002,,,26.7811435,80.9322093,osm,false,node,7510640709
+d76e3cd9-8f54-5313-822a-1c0d262513d4,mehdi hospital,hospital,"near taxi stand, saadatganj, lucknow",lucknow,226017,,,26.854626,80.8905099,osm,false,node,7510640710
+947565da-70d1-551e-9739-215f85e01587,nadsi hospital,hospital,"mahendi kheda, manak nagar, mahendi kheda lko, manak nagar, alambagh, lucknow",lucknow,226005,,,26.8163759,80.8996572,osm,false,node,7510640711
+3cbefdd1-5d4e-5d6c-9387-a10f0a6d5f87,kiran hospital and maternity home,hospital,"sector h, lda colony, lucknow",lucknow,226012,,,26.7903108,80.9100492,osm,false,node,7510640712
+eb722587-5120-584c-8d70-f1fe2ee7c60e,b hope hospital,hospital,"matadeen road, near kotwali, saadatganj, lucknow",lucknow,226003,,,26.8532026,80.8888975,osm,false,node,7510640713
+b4e91b17-dcda-50b1-bf4f-ca041663f149,shirdi hospital,hospital,"kursi road, jankipuram, lucknow",lucknow,226022,,,26.9140807,80.9588485,osm,false,node,7510640714
+16abc50b-b218-5941-a9b7-d2c528d41bd8,oxford hospital,hospital,"raibareli road, sanjay gandhi postgraduate institute of medical sciences, vrindavan colony, lucknow",lucknow,226014,,,26.7507776,80.9503758,osm,false,node,7510640716
+50ea5102-9177-56e3-bc14-89f4f30cde00,saha hospital,hospital,"kanpur road, sector d, lda colony, lucknow",lucknow,226012,,,26.7906841,80.9001343,osm,false,node,7510640717
+1180965d-efa1-50b0-9ce9-0f7b4fb0507b,autar hospital,hospital,"everady chauraha, talkatora road, tanki, bulaki adda, talkatora, aishbagh, lucknow",lucknow,226005,,,26.8455789,80.897317,osm,false,node,7510640718
+7004cc18-a644-521b-934d-84ffa2367cf6,globe city hospital,hospital,"lda colony, rajajipuram, lucknow",lucknow,226003,,,26.848008,80.8900013,osm,false,node,7510640719
+d5832d40-54dd-509c-bd25-05f22b1640aa,nayab hospital,hospital,"ram gopal vidyant road, lalkuan, lucknow",lucknow,226001,,,26.8401445,80.9285055,osm,false,node,7510640720
+886d61ed-63a5-5a58-8cc6-091e411e7211,eye hospital,hospital,"c-1637, block c, rajajipuram, lucknow",lucknow,226017,,,26.8398712,80.8885437,osm,false,node,7510640721
+b2c5dfd6-44e3-595f-9317-ec3f4fab0234,sethi hospital,hospital,"patthar katta masjid road, new haiderganj, rajajipuram, lucknow",lucknow,226017,,,26.8466405,80.8852291,osm,false,node,7510640722
+a693224c-4e11-551e-8a22-c5b8f5cc6c47,brhmashree eye hospital,hospital,"sector d1, lda colony, lucknow",lucknow,226012,,,26.780847,80.902821,osm,false,node,7510640723
+860824ad-1f5f-5932-a7b2-f3276b0f1e48,tulip eye hospital,hospital,"near phoenix mall, kanpur road, lucknow",lucknow,226012,,,26.7980082,80.8989469,osm,false,node,7510640724
+68ec78cc-53f1-5c80-9ab7-a440a2c9a60d,greens medical centre,hospital,"kanpur - lucknow road, sector b, bargawan, lda colony, lucknow",lucknow,226012,,,26.796716,80.8976756,osm,false,node,7510640725
+9b96d37a-159d-58ac-8938-e3c3cbccf370,"northern railway divisional hospital, lucknow",hospital,"cantonment, lucknow",lucknow,226002,,,26.821399,80.9241858,osm,false,node,7510640726
+ce968fbc-cc02-5c22-a539-692a7a9f0d25,mother care children hospital,hospital,"raibareli road, above suvidha diagnostics, haibat mau mawaiya, lucknow",lucknow,226014,,,26.7489984,80.9494975,osm,false,node,7510640727
+054b5a8b-94df-5e31-8e46-a94c1d2696ab,brahmashree netra chikitsalaya,hospital,"brahmashree plaza, parag dairy group, lda colony, lucknow",lucknow,226012,,,26.7793175,80.9046607,osm,false,node,7510640728
+29ac3652-9ff9-55b2-9f41-6cdf7fd5c55e,singh hospital,hospital,"sector 10, vrindavan colony, baraulikhalilabad",lucknow,226002,,,26.7659805,80.9712574,osm,false,node,7510640729
+ea2c742e-2d4f-53c0-a826-f98b2746bf56,rama hospital,hospital,harikansh garhi,lucknow,226301,,,26.7212102,80.9690533,osm,false,node,7510640731
+8b6ae838-34a9-5d63-90b8-a3f6747a1f0d,cantonment board hospital,hospital,"nehru road, sadar bazaar, cantonment, lucknow",lucknow,226002,,,26.8257088,80.9444723,osm,false,node,7510640732
+91086f6f-042f-5de6-b348-321b23c3e730,holy family hospital,hospital,"alamnagar mohan road, shahganj, lucknow",lucknow,226003,,,26.8565387,80.9011295,osm,false,node,7510640733
+b6d98dd6-692c-55f5-a265-2b7db295b99e,medwell hospital,hospital,"burlington crossing, 37, cantonment road, lucknow",lucknow,226001,,,26.84184,80.9369666,osm,false,node,7510640734
+54a71d35-7868-5865-ada4-2d51b929bba0,st. mary's hospital,hospital,"5-laxmanganj, tikaitganj, near bulaki adda, talkatora road, lucknow",lucknow,226004,,,26.8473332,80.8981588,osm,false,node,7510640735
+829704e9-b6a9-5c8f-881d-67b01b2ccde2,ram prakash gupta mother and child state referral hospital,hospital,"amar shaheed path, gomti nagar, lucknow",lucknow,226002,,,26.8083739,81.0088859,osm,false,node,7510640736
+f85b5a3a-c142-513e-a09c-0a84cf9cebdf,ram swaroop hospital,hospital,"subhash marg, birhana, rajendra nagar, lucknow",lucknow,226004,,,26.8444993,80.9185079,osm,false,node,7510640737
+7784b476-8203-5a47-bc15-82a7ad2a5941,welcome hospital & trauma centre,hospital,"near iim tiraha,inderpuri colony,sitapur road, lucknow",lucknow,226020,,,26.8845556,80.9308593,osm,false,node,7510640738
+b468397f-21ba-5b9c-b6f6-d5da0ebac5f5,career institute of medical sciences and hospital,hospital,"sitapur - hardoi bypass road, ghailla, lucknow",lucknow,226020,,,26.918186,80.885981,osm,false,node,7510640739
+5d2909cc-c6dd-5385-859c-8a48b2c7e1fa,ali hospital,hospital,"sardari khera, sector j, aliganj, lucknow",lucknow,226001,,,26.8166802,80.9061501,osm,false,node,7510640740
+3d3ee4ec-48f1-5528-b2f0-e307d3f7fc94,sun hospital,hospital,narona,lucknow,226101,,,26.835048,80.824775,osm,false,node,7510640741
+1b33790d-a114-5e50-87ce-651ecfe5036e,dr. sahani hospital,hospital,"alambagh marg, adarsh nagar, alambagh, lucknow",lucknow,226005,,,26.8217475,80.9120612,osm,false,node,7510640742
+a887fba2-475e-5d5b-ac8f-65fb054d3a3a,zenith hospital,hospital,"hashmi house, nadwa college road, mukarimnagar, hasanganj, lucknow",lucknow,226007,,,26.8668996,80.9288802,osm,false,node,7510640743
+76ab76f5-e55d-5f3b-8176-508291fc0c11,esic hospital,hospital,"overhead water tank, vijay nagar colony, alambagh, lucknow",lucknow,226023,,,26.7858387,80.8855539,osm,false,node,7510640744
+84e0900e-6526-54d5-ae3e-c0ee37184a5d,rajpoot hospital,hospital,"sanjay gandhi marg, pakri ka pul, ramprasad bismil nagar, alambagh, lucknow",lucknow,226005,,,26.8030319,80.9128033,osm,false,node,7510640745
+81f6a2af-a7bd-5380-886b-9360e1ba8452,cghs wellness centre-3,hospital,"prem plaza, sector g, lda colony, lucknow",lucknow,226012,,,26.7907714,80.9044492,osm,false,node,7510640746
+62e238fc-8ac5-5d97-a6a6-f5994e52ba3c,fehmina hospital and blood bank,hospital,"victoria ganj, near sunni inter college, lucknow",lucknow,226003,,,26.8548711,80.9047437,osm,false,node,7510640747
+c0df080a-0c12-577f-ae85-543a15528f66,moon hospital,hospital,"alamnagar mohan road, ashok vihar, alamnagar, rajajipuram, lucknow",lucknow,226017,,,26.847925,80.866146,osm,false,node,7510640748
+ec4c5174-7ad8-5b8d-a015-623ebf0d529e,silverline hospital,hospital,"gopal nagar, krishna nagar, alambagh, lucknow",lucknow,226023,,,26.7977709,80.8869151,osm,false,node,7510640749
+c7d93232-96da-50dc-97ba-111a278c2255,sai hospital,hospital,"rajajipuram, lucknow",lucknow,226017,,,26.8454545,80.8746359,osm,false,node,7510640750
+ac1f84a4-f2d9-5566-89a2-b90acf244270,shatabdi hospital,hospital,"shah mina road, king george's medical university, lucknow",lucknow,226003,,,26.8667223,80.9180576,osm,false,node,7510640751
+8ebc46c7-d391-53c4-bd50-c2b7c6591480,chandra hospital,hospital,"kanpur road, alambagh, near shringar nagar, lucknow",lucknow,226005,,,26.809509,80.8993645,osm,false,node,7510640752
+74bceded-a7c5-520c-845a-bece3be6f238,noor hospital,hospital,"balrampur hospital, motilal nehru marg, golaganj, maulviganj, wazirganj, lucknow",lucknow,226018,,,26.8557166,80.9214015,osm,false,node,7510640753
+75e065fc-098e-5691-96cd-e2953a670de8,health city,hospital,"health city hospital road, vijay khand 2, lucknow",lucknow,226010,,,26.8566599,80.9934592,osm,false,node,7510640754
+4832cf96-7d2d-5aba-97cc-8269cde0eddd,bajrang hospital,hospital,"gauri, kanpur - lucknow road, bijnor road, sarojini nagar, lucknow",lucknow,226401,,,26.7374437,80.8595461,osm,false,node,7510640755
+50401ab3-c277-5a19-9fdb-418557300d45,"a m s hospital, lucknow",hospital,"victoria street, jauhari mohalla, raja bazar chowk, lucknow",lucknow,226003,,,26.8623674,80.9097648,osm,false,node,7510640756
+09088551-e106-52b8-8a26-5b84026f27aa,buddheshwar hospital,hospital,"mohan road, lucknow",lucknow,226017,,,26.8398049,80.8500146,osm,false,node,7510640757
+ec8f32bf-0690-53a9-928e-4b5b24cd3870,field hospital,hospital,"padmini line, near fish pond, neil lines, cantonment, lucknow",lucknow,226002,,,26.8019891,80.9439518,osm,false,node,7510640758
+86ed5ffb-b59d-5423-a0b3-ca038c2fd9e9,suraj multispeciality hospital,hospital,"rae bareily road, bangla bazar, lucknow",lucknow,226016,,,26.8183398,80.9478626,osm,false,node,7510640759
+fbd82721-8aa4-56ba-92fe-ff5f27d2032d,charak hospital,hospital,"hardoi road, near safed masjid, dubagga, lucknow",lucknow,226003,,,26.872571,80.871309,osm,false,node,7510640760
+00659180-0cec-5362-816a-27510b6f977f,hitech hospital & trauma centre,hospital,"ring road masjid, lala bagh, near railway crossing, dubagga, lucknow",lucknow,226017,,,26.8524846,80.8580979,osm,false,node,7510640761
+0bd10996-5e04-5e45-9bda-80e09cf201a5,new govind hospital & trauma centre,hospital,"rajni khand road, ratan khand, rajni khand, sharda nagar, lucknow",lucknow,226012,,,26.7780283,80.9306196,osm,false,node,7510640762
+99e1b330-671c-501c-b8d0-33d14e2ed527,medanta lucknow hospital,hospital,"amar shaheed path, golf city, sector a, lucknow",lucknow,226030,,,26.7776953,80.9856814,osm,false,node,7510640763
+95a91047-93b6-541b-a32e-7bca935efef7,unique hospital and trauma centre,hospital,"campbell road, lakshman vihar colony, karim ganj, lucknow",lucknow,226003,,,26.8714561,80.881432,osm,false,node,7510640764
+47cff0ab-627e-5798-968a-07df3760ae88,saina charitable hospital,hospital,"station road, cipet college, gindan khera, lucknow",lucknow,226008,,,26.7913344,80.8897137,osm,false,node,7510640765
+853d8600-394a-592f-84ac-8b89fd29eac1,eye q super speciality eye hospital,hospital,"manokanika road, vijay nagar colony, krishna nagar, alambagh, lucknow",lucknow,226005,,,26.7935391,80.888399,osm,false,node,7510640766
+a3d7a7f8-e162-5ea9-847a-a6d180aefe58,u.p. hospital,hospital,"sarfarazganj, lucknow",lucknow,226003,,,26.872799,80.8733019,osm,false,node,7510640767
+c0d5bb59-bd17-5228-90ab-95a62d69c9ff,vinayak medicare hospital,hospital,bijnor,lucknow,226301,,,26.732054,80.902046,osm,false,node,7510640769
+01994f66-1908-5ae8-b99f-0bc09a914885,city hospital,hospital,"sardari khera, railway colony, alambagh, lucknow",lucknow,226005,,,26.8167521,80.9049302,osm,false,node,7510640770
+e95a63df-718a-5543-9715-09948e0d292d,kalyan sewa hospital eye centre,hospital,"sundarkhera, lucknow",lucknow,226009,,,26.8222844,80.8731967,osm,false,node,7510640771
+22de2447-ad1f-5bfb-abd4-2d955a1fe6f6,radha hospital,hospital,"block c, rajajipuram, lucknow",lucknow,226017,,,26.8376948,80.8820987,osm,false,node,7510640772
+fbd4d4b8-15b2-5078-a258-ef5f49709f1e,scope hospital,hospital,"vrindavan yojna, raebareli road, shahid path, telibagh, lucknow",lucknow,226001,,,26.76562,80.9638961,osm,false,node,7510640773
+5b5b30e3-26d2-5c52-b76e-c2720d4e9f51,plus hospital,hospital,"victoria street chowk, lucknow",lucknow,226003,,,26.8619784,80.9073273,osm,false,node,7510640774
+7f5145fa-d093-5ba5-ae11-04caf8193c48,mariyam hospital,hospital,"ashok marg, block e, narhi, hazratganj, lucknow",lucknow,226001,,,26.8472761,80.9460149,osm,false,node,7510640775
+009a0764-dc65-545b-9d10-29566e076f07,crop hospital,hospital,"hind nagar, sector c1, lda colony, lucknow",lucknow,226012,,,26.7834712,80.8932889,osm,false,node,7510640776
+1d8cb7d7-4fbb-5e69-b149-1e12138eeaa3,motherhood hospital,hospital,"rajeev nagar, ghosiyana, telibagh, lucknow",lucknow,226002,,,26.7904878,80.9544692,osm,false,node,7510640777
+7dc98579-22b6-5c7e-a77e-8439aa95f2de,india hospital,hospital,"alamnagar mohan road, budheshwar, alamnagar, rajajipuram, lucknow",lucknow,226017,,,26.8434488,80.8600929,osm,false,node,7510640778
+baf566e8-752f-5aea-84f6-0d5b6c3c011a,balaji hospital & eye centre,hospital,"bargawan, l.d.a turn (community), kanpur road, lucknow",lucknow,226012,,,26.7954249,80.8933345,osm,false,node,7510640779
+f12fa4bd-ec1b-5d31-9a86-a92854ef60d2,rahat hospital & trauma care,hospital,"subash chandra bose complex, tulsidas marg, raja bazar chowk, lucknow",lucknow,226003,,,26.8641485,80.9114721,osm,false,node,7510640780
+d66e6485-0229-5e6c-9022-48112643e328,anand hospital,hospital,"indalganj, sitapur road, bharat nagar, mohibullapur, lucknow",lucknow,226021,,,26.910629,80.9365687,osm,false,node,7510640781
+b769b8fd-038b-5dd7-bad4-a825f6fd01c9,general hospital,hospital,"sgpgims, lucknow",lucknow,226014,,,26.7448114,80.9430851,osm,false,node,7510640782
+a525fbed-30e3-53bb-8e3b-75edbf2cf66a,neelkanth hospital,hospital,"kanpur road, near shivalik girls inter college, hind nagar, lucknow",lucknow,226012,,,26.7853909,80.8902143,osm,false,node,7510640783
+12d9cc89-3ab5-5756-aa77-ef6f4bc01271,cmc medical centre,hospital,"vijay nagar colony, krishna nagar, alambagh, lucknow",lucknow,226023,,,26.7928072,80.8891023,osm,false,node,7510640785
+9cf4e1b6-2e15-55fd-a2c7-e68a12e158eb,rajaram hospital,hospital,"kanpur road, sector - b, lda colony, lucknow",lucknow,226012,,,26.8003634,80.8972183,osm,false,node,7510640786
+d308f34c-fdca-5707-bd74-7a8230876cba,balaganj hospital & maternity centre,hospital,"nishad raj marg, near ambedkar park, balaganj, thakurganj, baraura hussain bari, lucknow",lucknow,226010,,,26.8692909,80.8802997,osm,false,node,7510640787
+b9aed1e5-554d-591f-a344-532b64f40240,hope hospital,hospital,"ap sen marg, cash and pay colony, charbagh, lucknow",lucknow,226001,,,26.8340056,80.9296976,osm,false,node,7510640788
+13753611-3793-5c95-8659-bb38c9b5d317,indira gandhi hospital & research centre,hospital,"bijnor bazar, bijnor",lucknow,226002,,,26.745413,80.9056147,osm,false,node,7510640789
+5e30f4e3-ac65-5c8f-8254-93bd02a7473e,galaxy hospital,hospital,"sultanpur road, arjunganj, ahmamau",lucknow,226002,,,26.7979537,81.0109215,osm,false,node,7510640790
+e2906064-aab1-5217-a484-6bfb5e188f94,vardaan children hospital,hospital,"kanpur road, alambagh, near alambagh crossing, lucknow",lucknow,226005,,,26.8095842,80.8994006,osm,false,node,7510640791
+e0515768-135a-5617-bd2a-1e21616bd2e3,indus hospital & trauma centre,hospital,"near a b lawn, dubagga-kanpur ring road, budheshwar, lucknow",lucknow,226017,,,26.8448193,80.8521757,osm,false,node,7510640792
+57a91d8b-6b0f-5180-9dff-bc3348ec795d,janki hospital,hospital,"behsa, amausi, lucknow",lucknow,226008,,,26.774066,80.891097,osm,false,node,7510640793
+62d41036-a40e-5fe5-9eb2-20917c5cc269,jaccha baccha hospital,hospital,"pili colony, old labour colony, lucknow",lucknow,226004,,,26.8469313,80.9046463,osm,false,node,7510640794
+0603784b-512b-5a07-ba27-12af87842baa,"chandra hospital, rajajipuram",hospital,"para road, ram vihar colony, devpur, rajajipuram, lucknow",lucknow,226017,,,26.8323498,80.8782306,osm,false,node,7510640795
+8ee020d5-8081-5f35-9d34-3fc08335d8a5,shine hospital,hospital,"abu market, near hind cinema, bulaki adda, talkatora road, moti jheel colony, aishbagh, lucknow",lucknow,226004,,,26.8451846,80.897102,osm,false,node,7510640796
+23619201-9f52-5017-9083-4446ae24a67c,"singh hospital, lucknow",hospital,"bangala bazar, lucknow",lucknow,226012,,,26.794491,80.9238088,osm,false,node,7510640797
+88bdeb18-4339-5e51-b663-6a0aca7cdbd9,asra hospital,hospital,"kursi road, tedhi pulia ring road, lucknow",lucknow,226026,,,26.908268,80.9587444,osm,false,node,7510640798
+0ec977d0-2b1f-5c6e-86ff-cd05f552ea50,dr.manju pankaj tripathi diagnostics and multi speciality hospital,hospital,"indralok market, indralok colony, krishna nagar, alambagh, lucknow",lucknow,226012,,,26.7980243,80.8858923,osm,false,node,7510640799
+76c76050-3d36-5b1d-b114-cf954c9080c1,rajaji puram hospital and maternity research centre,hospital,"sabji mandi, block e, rajajipuram, lucknow",lucknow,226017,,,26.8382781,80.876143,osm,false,node,7510640800
+d1738dab-fe3f-589e-bd2c-3b55f8f72e7f,shaurya hospital,hospital,"vandana plaza, power house road, sector k, ashiyana, lucknow",lucknow,226012,,,26.7891714,80.9100076,osm,false,node,7510640801
+87fc8524-d3d7-52bf-b565-dcce12a79416,medshine hospital,hospital,"near badi masjid, azad nagar, madhuban nagar, alambagh, lucknow",lucknow,226005,,,26.8053968,80.9108482,osm,false,node,7510640802
+fb371b44-4cde-5195-b2b1-cf630c51e460,arogya hospital,hospital,"kanpur - lucknow road, near vishwanath academy, ashiyana colony, sector m1, lda colony, lucknow",lucknow,226012,,,26.7769975,80.9098691,osm,false,node,7510640803
+6d4ef784-1ed9-560e-99df-623bae59efb2,deo's medical and surgical,hospital,"singar nagar, alambagh, lucknow",lucknow,226005,,,26.8041859,80.8923008,osm,false,node,7510640804
+815fe835-cb4f-5500-a4ae-f3d36fbcba4b,relief hospital,hospital,"sitapur road, yogi nagar, ahibaranpur, triveni nagar, lucknow",lucknow,226020,,,26.8890258,80.9339719,osm,false,node,7510640805
+ce5ffa6e-e0b1-519f-9c2c-21fd60698e60,roy's hospital centre,hospital,"near spring dale college, l.d.a colony, kanpur road, lucknow",lucknow,226012,,,26.7889169,80.9013158,osm,false,node,7510640806
+d43aa403-e5fa-5464-9a9b-aeebc9eb7edd,"avadh hospital, alambagh",hospital,"ram nagar, alambagh, lucknow",lucknow,226005,,,26.8090329,80.8970151,osm,false,node,7510640807
+117f87ab-2457-5c29-b340-088db4d456fe,skd hospital,hospital,"opp. phoenix mall, sector b road, lucknow",lucknow,226012,,,26.797846,80.9000673,osm,false,node,7510640808
+bd21909d-f97d-575d-b34a-439ec2c6c86e,united hospital,hospital,"barabagh colony, zahra colony, husainabad, lucknow",lucknow,226003,,,26.8745265,80.8992596,osm,false,node,7510640809
+bccf92d9-65b2-5555-b820-0b9ba2a73c48,khan hospital,hospital,"near new taxi stand, rajajipuram, lucknow",lucknow,226017,,,26.8504658,80.8798797,osm,false,node,7510640810
+935dad30-7a79-5264-97e8-e47ed0db9d21,sana hospital & research centre,hospital,"tikait rai talaab, mohan road, lda colony, lucknow",lucknow,226017,,,26.8498931,80.8861973,osm,false,node,7510640811
+a52a506e-954b-509d-b52b-a21e04fa34df,"sgpgi, lucknow",hospital,"haibat mau mawaiya, vrindavan colony, lucknow",lucknow,226014,,,26.7464155,80.9360624,osm,false,node,7510640813
+5bf0441d-d370-5ac0-9e3f-8bf517375116,vatsala hospital,hospital,"tulsidas marg, khala bazar, turiya ganj, asharfabad, lucknow",lucknow,226003,,,26.8533879,80.9025334,osm,false,node,7510640814
+b6aa0426-45ff-54ae-9c4c-21e3103504bd,surgical nursing home,hospital,"kanpur road, ashiyana, lucknow",lucknow,226012,,,26.7869465,80.8995506,osm,false,node,7510640815
+509b9233-a144-59b9-82e9-907a275c08c7,varsha hospital,hospital,,lucknow,,,,26.8893661,80.9921386,osm,false,node,8860945278
+91e0607a-5e9e-5bee-b523-92f776655aaf,cghs hospital,hospital,,lucknow,,,,26.8629327,80.9954584,osm,false,node,8860945287
+3f83ad52-fc00-52aa-9924-8c4090135311,indu medical center,hospital,,lucknow,,,,26.8989354,80.9448174,osm,false,node,8911017295
+05765c4f-e63c-550a-a77b-2d2b05bdf712,indu hospital aliganj,hospital,,lucknow,,,,26.9010096,80.9417117,osm,false,node,8911017316
+91d2641a-fdb3-5692-a7fe-c972862a39c2,aparna medical store,pharmacy,telibagh lucknow,lucknow,226029,,,26.7786121,80.9425956,osm,false,node,9817516890
+fb446dc4-126f-5014-bd41-5c64e5a3a5cd,highway hospital & trauma centre,hospital,"snehi nagar, 373, sitapur rd, tarikhana,uttar pradesh, india lucknow",lucknow,226024,,,26.9050701,80.9386332,osm,false,node,9844152417
+f3937bf6-e95e-585c-a464-08b138f5aa2e,apollo pharmacy,pharmacy,,lucknow,,,,26.8763066,80.9845078,osm,false,node,10605470644
+92834549-1d24-5fc4-882f-1c6671d47aa1,jai medicals,pharmacy,,lucknow,,,,26.8833594,80.9911906,osm,false,node,10605651817
+790f1b7c-ad9e-55ab-8726-597ed6416412,shiva medicine store,pharmacy,,lucknow,,,,26.8832277,80.9911816,osm,false,node,10605651818
+86a4f4d1-6420-549d-8a43-1fc9d4008be2,rishi hospital,hospital,vijayant khand chinhat road lucknow,lucknow,226010,,,26.8665293,81.0220699,osm,false,node,10959597112
+edc6fa36-4c79-5c30-af56-c7eba6fe6492,galaxy hospital,hospital,,lucknow,,,,26.7979262,81.0109279,osm,false,node,10959923984
+c637af86-b3bf-500f-afef-4dc38c331151,davainya,pharmacy,,lucknow,,,,26.8830376,80.9911897,osm,false,node,11404750537
+5a2409bf-1514-5dc3-9926-e02c89457e1f,nidhish medicals,pharmacy,,lucknow,,,,26.883201,80.9911825,osm,false,node,11404750538
+2879079e-41e7-51a6-a595-052e521c9a00,apollo pharmacy,pharmacy,,lucknow,,,,26.8854325,80.9982049,osm,false,node,11690648412
+0ebdb485-0fce-55c7-8f2f-19a13818f1df,medical store,pharmacy,,lucknow,,,,26.8853821,81.0040451,osm,false,node,11711413531
+ca209a8a-7f11-5cc0-9521-88bd295938f0,medical store,pharmacy,,lucknow,,,,26.8853027,81.0041331,osm,false,node,11716024188
+e758e02f-46aa-5d35-b243-94fb338de803,adil medical store,pharmacy,,lucknow,,,,26.8854004,81.0064626,osm,false,node,11716239453
+7f436298-9e8e-5a0f-b834-9696e8045290,apollo medics super speciality hospital,hospital,"kanpur - lucknow rd, sector b, bargawan, lda colony, lucknow, uttar pradesh 226012 lucknow",lucknow,226012,,,26.7981769,80.9015504,osm,false,node,12041178534
+78baa607-04de-5af2-80d8-d8c666efc9cc,site,hospital,,lucknow,,,,26.7571278,80.9607484,osm,false,node,12505663930
+ae72b9d7-8109-5e0c-b7a4-787e65f6b347,lifecare medicals,pharmacy,509 kursi road lucknow,lucknow,226026,,mo-su 09:00-23:00,26.9718108,81.009197,osm,false,node,12643048042
+8b19cafb-4e5c-5878-b558-382cadfacf8e,govind pharmacy,pharmacy,,lucknow,,,,26.8777079,81.0265847,osm,false,node,13043015711
+1ea918f2-68e7-5b60-a1f3-918c1c1fa723,sm hospital,hospital,iim road,lucknow,,,,26.9335057,80.9128296,osm,false,node,13131013263
+8ac33203-429a-5215-b989-d47044b4bfbb,dr kanchan srivastava dermatologist,hospital,b-18 sector g purania road lucknow,lucknow,,,,26.8910856,80.9469963,osm,false,node,13203445281
+b18f8154-77cb-517a-a727-b49b5c3534b3,the doctors corner,hospital,c20 sector h lucknow,lucknow,226024,,,26.8926942,80.9460553,osm,false,node,13203468894
+1caa5769-4c40-52ba-89d7-0b5d9ebed82f,nirvan hospital,hospital,,lucknow,,,,26.8988093,80.9675295,osm,false,node,13344392294
+83686113-9860-5daa-b4ca-58d6bb3c5c8b,shristi hospital and neoborn care centre,hospital,,lucknow,,,,26.8825041,80.993757,osm,false,node,13359215289
+4842956c-2926-5829-b34a-7c0a23a25bc2,amar hospital,hospital,,lucknow,,,,26.8920082,80.9747252,osm,false,node,13368772863
+79d5958a-a772-56d6-a783-832bb08f5a55,shakun medical store,pharmacy,,lucknow,,,,26.8744705,80.9577248,osm,false,node,13390483036
+baf1c5e3-7227-58c7-8f1e-b981f95661e1,wellsun medicity,hospital,shaheed path,lucknow,226029,,24/7,26.7717095,80.9652655,osm,false,node,13418196601
+4d32c35d-27b6-5eab-94b9-5d39c142ed83,sahiyog medicals,pharmacy,,lucknow,,,,26.8711306,80.946698,osm,false,node,13426592963
+2b53f37f-4b92-5ae8-8281-e54eec3ea9ac,jan aushadhi,pharmacy,,lucknow,,05224916810,,26.8744154,80.9578752,osm,false,node,13426620297
+b12e1222-5392-515c-8a6c-3a583698ce68,m.r. pharma,pharmacy,,lucknow,,05224950477,,26.8731546,80.957415,osm,false,node,13447389377
+730f8a27-ddc0-5bff-b7f6-64687cd9d9a4,titan medics hospital,hospital,nahar road lucknow,lucknow,226021,,,26.9307933,80.9621147,osm,false,node,13594670513
+532d5854-f9a8-5490-9c82-c60e398e6c93,shukla medical store,pharmacy,,lucknow,,,,26.8741435,80.9572101,osm,false,node,13721026832
+42e65b55-8736-5549-978d-c33ad5be0620,"st joseph's hospital, lucknow",hospital,"gomti nagar, vishal khand. 5, near gomti nagar police station",lucknow,226002,,,26.8538253,80.9923073,osm,false,way,211366357
+4f550438-3c90-52b4-b0d9-2223ff95d61f,satya hospital and research institute,hospital,"nh-3, vishwas khand -3, gomti nagar",lucknow,226001,,,26.86381,80.983577,osm,false,way,211461013
+001a46b1-7870-532d-a950-e7ca60afcc68,sahara hospital,hospital,virajkhandgomtinagar,lucknow,226010,,,26.8497583,81.0231148,osm,false,way,211490103
+0d4bda5a-4dc4-5c82-bd9a-e752fb0caea1,ram manohar lohia combined hospital,hospital,gomti nagar,lucknow,226010,,,26.8697891,81.0017,osm,false,way,211515015
+12f8e96a-062a-513c-8a85-d98c924f651f,divine heart hospital and research centre,hospital,"viraj khand road, institutional area, gomti nagar",lucknow,226010,,,26.8589359,81.0234476,osm,false,way,211550498
+cc1b7c8a-ac51-5b51-af1c-969a615591c3,fatima general hospital,hospital,,lucknow,,,,26.8714916,80.9521367,osm,false,way,211742439
+c1de15b6-a425-5535-846b-724b98ebac8f,"icon hospital, lucknow",hospital,"nh-1 sector f , sahara state road, jankipuram",lucknow,226021,,,26.9139109,80.9505162,osm,false,way,212076043
+0b3a33ca-bc27-5543-8c12-cbc858f47747,king george's medical university,hospital,shah mina road,lucknow,226003,+91 522 225 7452,,26.8670308,80.9159432,osm,false,way,212500773
+2a8b63fd-dd15-5dbe-a994-1bb6f039a21b,"balrampur hospital,lucknow ( district hospital )",hospital,"lucknow, kaisher bagh lucknow, balrampur hospital, lucknow",lucknow,206018,,,26.8572923,80.9259393,osm,false,way,212503396
+ab089697-932c-5f0a-bb98-578003a79ab3,awanti bai mahila hospitals,hospital,"opp. balrampur hospital, lucknow., christian college golaganj, lucknow, golaganj, lucknow, dwh vab lko",lucknow,226001,,,26.8568308,80.9250269,osm,false,way,212503397
+ff114433-9ac1-555d-9f29-d0e487e557c3,krishna medical center,hospital,,lucknow,,,,26.8570056,80.9385741,osm,false,way,212818781
+5023e1b5-c531-5b12-b998-2d03ed54c288,unnamed hospital,hospital,,lucknow,,,,26.8501108,80.9009523,osm,false,way,213889364
+0b538967-d985-5499-b6f3-b598733738f5,unnamed hospital,hospital,,lucknow,,,,26.87747,80.8716991,osm,false,way,214190054
+4429a5b2-ac34-5928-acfd-c5a98525daac,sanjay gandhi postgraduate institute of medical sciences & hospital,hospital,"rae bareli road, lucknow",lucknow,226014,,,26.7490794,80.9374606,osm,false,way,214823970
+d6ac7b7e-cd80-5df3-8c26-b1b596061d3a,sushma hospital,hospital,"sector 8, cp-102, indra nagar faizabad road",lucknow,226016,,,26.8735898,81.0026797,osm,false,way,232975260
+55a81826-909e-5c49-ad95-2d5dedcfcc8d,unnamed pharmacy,pharmacy,,lucknow,,,,26.8779409,80.9971901,osm,false,way,232975269
+7cb5e60a-8b8d-5b96-9027-74492eb3fee8,vivekananda polyclinic and institute of medical sciences,hospital,"vivekananda puram,near it college fly over",lucknow,226007,,,26.8751248,80.9435713,osm,false,way,263974835
+607de2be-bd52-53e7-a9c9-839140d2cab6,aarogyam narayana,hospital,,lucknow,,,,26.8048836,81.0098808,osm,false,way,510239078
+2093ad80-a31a-55fe-ba39-6f8586d49f3f,chc indira nagar,hospital,,lucknow,,,,26.879369,80.9865382,osm,false,way,752830439
+cb81d5b1-8463-5f4f-96a8-1aeda892ddc0,health and family welfare training centre,hospital,,lucknow,,,,26.879915,80.9860452,osm,false,way,1140814494
+10d2e7ff-c6ba-5c31-9366-553dd1e1599b,medanta hospital,hospital,,lucknow,,,,26.7772831,80.9856534,osm,false,way,1271226407
+c427bcde-e6f7-5888-8b3f-0113ee819ddb,unani hospital,hospital,,lucknow,,,,26.7696175,80.9183167,osm,false,way,1356602368
+01798ba8-e370-5952-b41d-28b859258318,avicenna hospital,hospital,,lucknow,,,,26.8831579,80.9673368,osm,false,way,1455075291
+a1e38ef4-3332-5da7-b5fa-fd65fa262d6f,regency health hospital,hospital,,lucknow,,,,26.8985049,80.9678538,osm,false,way,1455128007
+fa927325-bb39-5549-a044-e575d4da2d7d,shekhar hospital,hospital,,lucknow,,,,26.8764994,80.9856301,osm,false,way,1457991543
+695c69da-71f3-59d3-9eec-1b48bd472ae0,ram manohar lohia combined hospital - admin block,hospital,,lucknow,,,,26.8706492,81.0049412,osm,false,way,1471870906
+dd7f8324-6d78-563c-965a-3527f3ebe8f2,h.a.l. hospital,hospital,,lucknow,,,,26.8680617,80.9879503,osm,false,way,1521361645
+68342460-9ef1-5f91-bba2-d31645db8353,talwar skin centre,hospital,,lucknow,,,,26.8764299,80.9880601,osm,false,way,1544593202
