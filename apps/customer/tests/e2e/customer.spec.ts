@@ -211,9 +211,10 @@ test("medicine catalog search opens reference details and links to pharmacy comp
   page,
 }) => {
   await page.route("**/v1/catalog/search?*", async (route) => {
-    expect(new URL(route.request().url()).searchParams.get("q")).toBe(
-      "Augmentin 625",
-    );
+    const requestUrl = new URL(route.request().url());
+    expect(requestUrl.origin).toBe("http://localhost:3000");
+    expect(requestUrl.pathname).toBe("/api/backend/v1/catalog/search");
+    expect(requestUrl.searchParams.get("q")).toBe("Augmentin 625");
     await route.fulfill({
       headers: { "access-control-allow-origin": "*" },
       json: [

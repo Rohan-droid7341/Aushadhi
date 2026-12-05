@@ -15,26 +15,32 @@ export const demo =
   process.env.NODE_ENV !== "production" &&
   process.env.NEXT_PUBLIC_USE_MOCKS !== "0";
 
+// A development preview or SSH tunnel only needs to expose the web port.
+const apiBase =
+  process.env.NODE_ENV === "development"
+    ? "/api/backend"
+    : (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(
+        /\/+$/,
+        "",
+      );
+
 export async function api<T>(
   path: string,
   body?: unknown,
   signal?: AbortSignal,
 ): Promise<T> {
-  const response = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"}${path}`,
-    {
-      signal,
-      method: body === undefined ? "GET" : "POST",
-      headers:
-        body instanceof FormData ? {} : { "Content-Type": "application/json" },
-      body:
-        body === undefined
-          ? undefined
-          : body instanceof FormData
-            ? body
-            : JSON.stringify(body),
-    },
-  );
+  const response = await fetch(`${apiBase}${path}`, {
+    signal,
+    method: body === undefined ? "GET" : "POST",
+    headers:
+      body instanceof FormData ? {} : { "Content-Type": "application/json" },
+    body:
+      body === undefined
+        ? undefined
+        : body instanceof FormData
+          ? body
+          : JSON.stringify(body),
+  });
   if (!response.ok) {
     const error = await response.json().catch(() => ({}));
     throw new Error(
