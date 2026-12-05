@@ -6,14 +6,14 @@ from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 from uuid import UUID, uuid4
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 from . import ai, matching, repository, tokens
 from .config import settings
 from .models import (
-    Texts, BasketCheck, Optimize, Plans, Match, Scan, ScanItem, Strip,
+    Texts, BasketCheck, Optimize, Plans, Match, Scan, ScanItem, ScanStock, ScanStockItem, StockOffer, Strip,
     CheckResult, Info, Explainer, ReservationInput, Reservation,
 )
 from .optimizer import optimize
@@ -126,8 +126,8 @@ UPLOAD_SCHEMA = {"requestBody": {"required": True, "content": {"multipart/form-d
                "required": ["image"]}}}}}
 
 
-@app.post("/v1/scan/prescription", response_model=Scan, openapi_extra=UPLOAD_SCHEMA)
-async def scan_prescription(request: Request):
+async def _scan_items(request: Request):
+    """Image -> OCR fields -> catalog match. Shared by the scan routes."""
     parsed = await ai.extract(request)
     data = await run_in_threadpool(repository.catalog)
     items = []
@@ -136,9 +136,56 @@ async def scan_prescription(request: Request):
         result = matching.match(text, data)
         items.append(ScanItem(raw_text=text, parsed=item, match=result, needs_review=result.medicine_id is None))
     covered = [i.match.medicine_id for i in items if i.match.medicine_id]
+    return items, covered
+
+
+@app.post("/v1/scan/prescription", response_model=Scan, openapi_extra=UPLOAD_SCHEMA)
+async def scan_prescription(request: Request):
+    items, covered = await _scan_items(request)
     return Scan(scan_id=uuid4().hex, items=items,
                 warnings=["Review every medicine before continuing. A scan is not clinical verification."],
                 rx_token=tokens.issue(covered) if covered else None)
+
+
+@app.post("/v1/scan/prescription/stock", response_model=ScanStock, openapi_extra=UPLOAD_SCHEMA)
+async def scan_prescription_stock(request: Request,
+                                  lat: float = Query(default=26.8467, ge=-90, le=90),
+                                  lng: float = Query(default=80.9462, ge=-180, le=180),
+                                  radius_km: float = Query(default=10, gt=0, le=100)):
+    """Full pipeline: image -> medicine names -> catalog match -> store stock/offers.
+
+    `offers` are attached only for confidently matched medicines. For
+    ambiguous items `offers` stays empty and `candidate_offers` carries the
+    best candidate's stock for the review screen; nothing is auto-selected.
+    """
+    items, covered = await _scan_items(request)
+    lookup_ids = list(dict.fromkeys([*covered, *(i.match.candidates[0].medicine_id
+                                                  for i in items
+                                                  if i.match.medicine_id is None and i.match.candidates
+                                                  and i.match.candidates[0].score >= 0.6)]))
+    rows = []
+    if lookup_ids:
+        rows = await run_in_threadpool(repository.candidates, lookup_ids, lat, lng, radius_km)
+    offers_by_medicine = defaultdict(list)
+    for row in rows:
+        offers_by_medicine[str(row["medicine_id"])].append(StockOffer(
+            medicine_id=row["medicine_id"], store_id=row["store_id"], price=row["price"],
+            mrp=row["mrp"], availability=row["availability"], distance_km=row["distance_km"]))
+    for offers in offers_by_medicine.values():
+        offers.sort(key=lambda o: o.price)
+    stock_items = []
+    for item in items:
+        confirmed_id = item.match.medicine_id
+        offers = offers_by_medicine[str(confirmed_id)] if confirmed_id is not None else []
+        candidate_offers = []
+        if (confirmed_id is None and item.match.candidates
+                and item.match.candidates[0].score >= 0.6):
+            candidate_offers = offers_by_medicine[str(item.match.candidates[0].medicine_id)]
+        stock_items.append(ScanStockItem(**item.model_dump(), offers=offers,
+                                         candidate_offers=candidate_offers, in_stock=bool(offers)))
+    return ScanStock(scan_id=uuid4().hex, items=stock_items,
+                     warnings=["Review every medicine before continuing. A scan is not clinical verification."],
+                     rx_token=tokens.issue(covered) if covered else None)
 
 
 @app.post("/v1/scan/strip", response_model=Strip, openapi_extra=UPLOAD_SCHEMA)

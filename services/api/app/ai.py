@@ -118,7 +118,7 @@ async def generate(content, schema=None, schema_name="structured_response"):
         async with httpx.AsyncClient(timeout=30) as client:
             response = await post_with_retry(
                 client,
-                "https://api.openai.com/v1/responses",
+                f"{cfg.openai_base_url.rstrip('/')}/responses",
                 {"Authorization": f"Bearer {cfg.openai_api_key}",
                  "Content-Type": "application/json"},
                 payload)

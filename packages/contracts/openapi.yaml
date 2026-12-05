@@ -101,6 +101,92 @@
         }
       }
     },
+    "/v1/scan/prescription/stock": {
+      "post": {
+        "summary": "Scan Prescription Stock",
+        "description": "Full pipeline: image -> medicine names -> catalog match -> store stock/offers.\n\n`offers` are attached only for confidently matched medicines. For\nambiguous items `offers` stays empty and `candidate_offers` carries the\nbest candidate's stock for the review screen; nothing is auto-selected.",
+        "operationId": "scan_prescription_stock_v1_scan_prescription_stock_post",
+        "parameters": [
+          {
+            "name": "lat",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "maximum": 90,
+              "minimum": -90,
+              "default": 26.8467,
+              "title": "Lat"
+            }
+          },
+          {
+            "name": "lng",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "maximum": 180,
+              "minimum": -180,
+              "default": 80.9462,
+              "title": "Lng"
+            }
+          },
+          {
+            "name": "radius_km",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "maximum": 100,
+              "exclusiveMinimum": 0,
+              "default": 10,
+              "title": "Radius Km"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScanStock"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "image": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "required": [
+                  "image"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/scan/strip": {
       "post": {
         "summary": "Scan Strip",
@@ -992,6 +1078,140 @@
           "needs_review"
         ],
         "title": "ScanItem"
+      },
+      "ScanStock": {
+        "properties": {
+          "scan_id": {
+            "type": "string",
+            "title": "Scan Id"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ScanStockItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "rx_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rx Token"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scan_id",
+          "items",
+          "warnings",
+          "rx_token"
+        ],
+        "title": "ScanStock"
+      },
+      "ScanStockItem": {
+        "properties": {
+          "raw_text": {
+            "type": "string",
+            "title": "Raw Text"
+          },
+          "parsed": {
+            "$ref": "#/components/schemas/Parsed"
+          },
+          "match": {
+            "$ref": "#/components/schemas/Match"
+          },
+          "needs_review": {
+            "type": "boolean",
+            "title": "Needs Review"
+          },
+          "offers": {
+            "items": {
+              "$ref": "#/components/schemas/StockOffer"
+            },
+            "type": "array",
+            "title": "Offers"
+          },
+          "candidate_offers": {
+            "items": {
+              "$ref": "#/components/schemas/StockOffer"
+            },
+            "type": "array",
+            "title": "Candidate Offers"
+          },
+          "in_stock": {
+            "type": "boolean",
+            "title": "In Stock"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "raw_text",
+          "parsed",
+          "match",
+          "needs_review",
+          "offers",
+          "candidate_offers",
+          "in_stock"
+        ],
+        "title": "ScanStockItem"
+      },
+      "StockOffer": {
+        "properties": {
+          "medicine_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Medicine Id"
+          },
+          "store_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Store Id"
+          },
+          "price": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Price"
+          },
+          "mrp": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Mrp"
+          },
+          "availability": {
+            "type": "string",
+            "title": "Availability"
+          },
+          "distance_km": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Distance Km"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "medicine_id",
+          "store_id",
+          "price",
+          "mrp",
+          "availability",
+          "distance_km"
+        ],
+        "title": "StockOffer"
       },
       "Strip": {
         "properties": {

@@ -164,12 +164,13 @@ def test_openai_retries_transient_failures(monkeypatch):
                                     openai_response(200, json.dumps({"items": []}))])
     monkeypatch.setattr(ai.httpx, "AsyncClient", lambda **kwargs: client_stub)
     monkeypatch.setattr(ai, "settings",
-                        lambda: SimpleNamespace(openai_api_key="key", openai_model="model"))
+                        lambda: SimpleNamespace(openai_api_key="key", openai_model="model",
+                                                openai_base_url="https://api.example.test/v1"))
     content = [{"type": "input_text", "text": "hello"}]
     assert asyncio.run(ai.generate(content, ai.OCR_SCHEMA, "prescription_scan")) == {"items": []}
     assert client_stub.calls == 2
     url, kwargs = client_stub.requests[-1]
-    assert url == "https://api.openai.com/v1/responses"
+    assert url == "https://api.example.test/v1/responses"
     assert kwargs["headers"]["Authorization"] == "Bearer key"
     assert kwargs["json"]["model"] == "model"
     assert kwargs["json"]["input"] == [{"role": "user", "content": content}]
@@ -181,7 +182,8 @@ def test_openai_gives_up_after_bounded_retries(monkeypatch):
     client_stub = FakeOpenAIClient([openai_response(503, retry_after="0")] * ai.MAX_ATTEMPTS)
     monkeypatch.setattr(ai.httpx, "AsyncClient", lambda **kwargs: client_stub)
     monkeypatch.setattr(ai, "settings",
-                        lambda: SimpleNamespace(openai_api_key="key", openai_model="model"))
+                        lambda: SimpleNamespace(openai_api_key="key", openai_model="model",
+                                                openai_base_url="https://api.example.test/v1"))
     with pytest.raises(HTTPException) as error:
         asyncio.run(ai.generate([{"type": "input_text", "text": "hello"}]))
     assert error.value.status_code == 503
@@ -207,6 +209,62 @@ def test_scan_prescription_sends_image_as_openai_input_image(monkeypatch):
     assert captured["schema_name"] == "prescription_scan"
     assert captured["content"][1]["type"] == "input_image"
     assert captured["content"][1]["image_url"].startswith("data:image/png;base64,")
+
+
+def _stub_generate(monkeypatch, items):
+    async def fake_generate(content, schema=None, schema_name=None):
+        return {"items": items}
+    monkeypatch.setattr(ai, "generate", fake_generate)
+
+
+def test_scan_with_stock_attaches_store_offers(monkeypatch):
+    _stub_generate(monkeypatch, [{"name": "Demo Paracetamol 500", "strength": None,
+                                  "form": None, "dose": None, "frequency": None, "duration": None}])
+    limits.clear()
+    response = client.post("/v1/scan/prescription/stock?lat=26.85&lng=80.95&radius_km=10",
+                           files={"image": ("rx.png", b"\x89PNG\r\n\x1a\nrest", "image/png")})
+    assert response.status_code == 200
+    item = response.json()["items"][0]
+    assert item["match"]["medicine_id"] == MID
+    assert item["needs_review"] is False
+    assert item["in_stock"] is True
+    assert len(item["offers"]) >= 1
+    assert item["candidate_offers"] == []
+    prices = [o["price"] for o in item["offers"]]
+    assert prices == sorted(prices)
+    assert all(o["availability"] in ("in_stock", "low") for o in item["offers"])
+    assert all(o["distance_km"] <= 10 for o in item["offers"])
+
+
+def test_scan_with_stock_unknown_medicine_has_no_offers(monkeypatch):
+    _stub_generate(monkeypatch, [{"name": "Nonexistent Drug", "strength": None,
+                                  "form": "tablet", "dose": None, "frequency": None, "duration": None}])
+    limits.clear()
+    response = client.post("/v1/scan/prescription/stock",
+                           files={"image": ("rx.png", b"\x89PNG\r\n\x1a\nrest", "image/png")})
+    assert response.status_code == 200
+    item = response.json()["items"][0]
+    assert item["match"]["medicine_id"] is None
+    assert item["needs_review"] is True
+    assert item["offers"] == []
+    assert item["in_stock"] is False
+
+
+def test_scan_with_stock_ambiguous_keeps_candidate_offers(monkeypatch):
+    # Generic "Paracetamol 500 mg tablet" ties two demo products: nothing is
+    # auto-selected, but the best candidate's stock is surfaced for review.
+    _stub_generate(monkeypatch, [{"name": "Paracetamol", "strength": "500 mg",
+                                  "form": "tablet", "dose": None, "frequency": None, "duration": None}])
+    limits.clear()
+    response = client.post("/v1/scan/prescription/stock?lat=26.85&lng=80.95&radius_km=10",
+                           files={"image": ("rx.png", b"\x89PNG\r\n\x1a\nrest", "image/png")})
+    assert response.status_code == 200
+    item = response.json()["items"][0]
+    assert item["match"]["medicine_id"] is None
+    assert item["needs_review"] is True
+    assert item["offers"] == []
+    assert item["in_stock"] is False
+    assert len(item["candidate_offers"]) >= 1
 
 
 def test_rate_limit_response_carries_request_id():

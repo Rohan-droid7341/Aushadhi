@@ -66,7 +66,7 @@ http://localhost:54323.
    - `DATABASE_READONLY_URL`: connection URL using `sasta_api_reader`
    - `DATABASE_SERVICE_URL`: connection URL using `sasta_api_writer`
    - `RX_TOKEN_SECRET`: a random secret of at least 32 characters
-   - `OPENAI_API_KEY`: your OpenAI key for OCR/OTC text (`OPENAI_MODEL` defaults to `gpt-4.1-mini`)
+   - `OPENAI_API_KEY`: your OpenAI key for OCR/OTC text (`OPENAI_MODEL` defaults to `gpt-4.1-mini`; `OPENAI_BASE_URL` can point at an OpenAI-compatible provider such as OpenRouter for testing)
 6. Restart the API/apps. Search the medicine in the customer app, sell it from
    the shop, and watch its prices/availability refresh.
 

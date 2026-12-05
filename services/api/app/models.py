@@ -97,6 +97,28 @@ class Strip(StrictModel):
     candidates: list[Candidate]
 
 
+class StockOffer(StrictModel):
+    medicine_id: UUID
+    store_id: UUID
+    price: float = Field(ge=0)
+    mrp: float = Field(ge=0)
+    availability: str
+    distance_km: float = Field(ge=0)
+
+
+class ScanStockItem(ScanItem):
+    offers: list[StockOffer]
+    candidate_offers: list[StockOffer]
+    in_stock: bool
+
+
+class ScanStock(StrictModel):
+    scan_id: str
+    items: list[ScanStockItem]
+    warnings: list[str]
+    rx_token: str | None
+
+
 class Duplicate(StrictModel):
     salt_key: str
     medicine_ids: list[UUID]

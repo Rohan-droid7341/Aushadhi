@@ -56,6 +56,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/scan/prescription/stock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Scan Prescription Stock
+         * @description Full pipeline: image -> medicine names -> catalog match -> store stock/offers.
+         *
+         *     `offers` are attached only for confidently matched medicines. For
+         *     ambiguous items `offers` stays empty and `candidate_offers` carries the
+         *     best candidate's stock for the review screen; nothing is auto-selected.
+         */
+        post: operations["scan_prescription_stock_v1_scan_prescription_stock_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/scan/strip": {
         parameters: {
             query?: never;
@@ -390,6 +414,53 @@ export interface components {
             /** Needs Review */
             needs_review: boolean;
         };
+        /** ScanStock */
+        ScanStock: {
+            /** Scan Id */
+            scan_id: string;
+            /** Items */
+            items: components["schemas"]["ScanStockItem"][];
+            /** Warnings */
+            warnings: string[];
+            /** Rx Token */
+            rx_token: string | null;
+        };
+        /** ScanStockItem */
+        ScanStockItem: {
+            /** Raw Text */
+            raw_text: string;
+            parsed: components["schemas"]["Parsed"];
+            match: components["schemas"]["Match"];
+            /** Needs Review */
+            needs_review: boolean;
+            /** Offers */
+            offers: components["schemas"]["StockOffer"][];
+            /** Candidate Offers */
+            candidate_offers: components["schemas"]["StockOffer"][];
+            /** In Stock */
+            in_stock: boolean;
+        };
+        /** StockOffer */
+        StockOffer: {
+            /**
+             * Medicine Id
+             * Format: uuid
+             */
+            medicine_id: string;
+            /**
+             * Store Id
+             * Format: uuid
+             */
+            store_id: string;
+            /** Price */
+            price: number;
+            /** Mrp */
+            mrp: number;
+            /** Availability */
+            availability: string;
+            /** Distance Km */
+            distance_km: number;
+        };
         /** Strip */
         Strip: {
             /** Candidates */
@@ -511,6 +582,46 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Scan"];
+                };
+            };
+        };
+    };
+    scan_prescription_stock_v1_scan_prescription_stock_post: {
+        parameters: {
+            query?: {
+                lat?: number;
+                lng?: number;
+                radius_km?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    image: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScanStock"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

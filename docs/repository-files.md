@@ -77,7 +77,8 @@ sasta-dawa/
 ├── docs/
 │   ├── PRD.md
 │   ├── architecture.md
-│   └── requirements.md
+│   ├── requirements.md
+│   └── stock-dataset-prompt.md
 ├── eslint.config.mjs
 ├── package-lock.json
 ├── package.json
@@ -178,6 +179,7 @@ DATABASE_READONLY_URL=
 DATABASE_SERVICE_URL=
 OPENAI_API_KEY=
 OPENAI_MODEL=gpt-4.1-mini
+OPENAI_BASE_URL=https://api.openai.com/v1
 # Generate with: python3 -c "import secrets; print(secrets.token_urlsafe(48))"
 RX_TOKEN_SECRET=
 CORS_ORIGINS=http://localhost:3000,http://localhost:3001
@@ -387,7 +389,7 @@ http://localhost:54323.
    - `DATABASE_READONLY_URL`: connection URL using `sasta_api_reader`
    - `DATABASE_SERVICE_URL`: connection URL using `sasta_api_writer`
    - `RX_TOKEN_SECRET`: a random secret of at least 32 characters
-   - `OPENAI_API_KEY`: your OpenAI key for OCR/OTC text (`OPENAI_MODEL` defaults to `gpt-4.1-mini`)
+   - `OPENAI_API_KEY`: your OpenAI key for OCR/OTC text (`OPENAI_MODEL` defaults to `gpt-4.1-mini`; `OPENAI_BASE_URL` can point at an OpenAI-compatible provider such as OpenRouter for testing)
 6. Restart the API/apps. Search the medicine in the customer app, sell it from
    the shop, and watch its prices/availability refresh.
 
@@ -4750,6 +4752,215 @@ No online payment processing, delivery, marketplace scraping, stock/overpricing
 report submission, interaction checks, auto-substitution or dosage advice.
 Delivery/riders/time slots, offline shop synchronization, purchase-bill OCR,
 full accounting and multi-city expansion remain future scope per PRD §17.
+
+````
+
+## `docs/stock-dataset-prompt.md`
+
+````md
+<!-- Owner: Vaidik (P3 / synthetic stock data) -->
+
+# Fabricating a demo stock dataset — copy-paste prompt
+
+Use this prompt with any LLM (or the OpenRouter model) when you need a
+**synthetic, clearly-labelled demo dataset** of medicines, stores, and
+per-store stock — e.g. to exercise the scan → match → stock pipeline
+(`POST /v1/scan/prescription/stock`) without real inventory.
+
+> Preferred alternative: if `services/api/data_out/medicine_normalized.csv`
+> and OSM stores are available, generate offers deterministically with
+> `python3 services/api/data_prep/generate_offers.py` instead of an LLM.
+> Use the prompt below only when you need a self-contained fixture
+> (e.g. `packages/contracts/fixtures/demo.json` shape).
+
+## OSM Lucknow stores with dense stock (scan → stock pipeline)
+
+Use this when stores must be the **real OSM Lucknow pharmacies** from
+`services/api/data_out/stores_osm.csv` (289 places: 23 `pharmacy` + 266
+`hospital`, all `source=osm`, `verified=false`) and each store stocks
+**many** medicines at fabricated prices. Store names/locations are real
+OSM map data (unverified); the stock quantities and prices are synthetic
+and must stay labelled `source=demo`.
+
+```text
+--- PROMPT START ---
+You are a data-generation coding assistant. Write and RUN a Python script
+(do not hand-write thousands of CSV rows in chat) that fabricates dense
+synthetic stock for real OSM stores in Lucknow.
+
+Inputs (files in this repo — join on these IDs, NEVER invent new ones):
+- services/api/data_out/stores_osm.csv
+  columns: store_id,name,amenity,address,city,pincode,phone,hours,lat,lng,
+  source,verified,osm_type,osm_id   (289 rows; 23 amenity=pharmacy)
+- services/api/data_out/medicine_normalized.csv
+  columns include: medicine_id,brand,generic_name,composition,salt_key,
+  strength,form,pack_size,manufacturer,mrp,is_jan_aushadhi,is_discontinued
+
+Parameters:
+- SEED = 42 (Python random.Random(42); same seed + inputs = same output)
+- CENTER = lat 26.8467, lng 80.9462 (used for distance_km)
+- STORES: all amenity=pharmacy rows from stores_osm.csv
+  (if fewer than {{10}} pharmacies, also take hospitals with a pharmacy
+  name, until {{25}} stores)
+- MEDICINES: pick {{150}} eligible medicines — single-salt composition,
+  form in {tablet, capsule, syrup}, is_discontinued != true, 5 <= mrp <= 2000;
+  shuffle eligible rows with Random(SEED) and take the first 150
+  (prefer common generics: paracetamol, amoxicillin, cetirizine, omeprazole,
+  diclofenac, metformin, azithromycin, ibuprofen — include them first if
+  present in the catalog)
+- DENSITY: each store stocks ~80% of the selected medicines
+  (minimum 60 rows per store); every selected medicine is stocked by
+  at least 60% of stores
+
+For each stocked (store, medicine) pair generate:
+- store_price_factor: one per store, uniform(0.92, 1.05), seeded
+- price = round(min(mrp, mrp * uniform(0.55, 0.98) * store_price_factor), 2),
+  always >= 1.0 and <= mrp
+- qty: weighted choice [0:5%, 2:10%, 5:15%, 10:25%, 15:20%, 25:15%, 40:10%]
+- availability: qty=0 -> out_of_stock, 1-5 -> low, >5 -> in_stock
+- distance_km: haversine(CENTER, store lat/lng), rounded to 4 decimals
+  (same value for every row of that store)
+- source = "demo"  (stock/prices are fabricated even though stores are OSM)
+
+Output: services/api/data_out/offers_dense.csv with EXACTLY this header:
+source,store_id,medicine_id,price,mrp,qty,availability,distance_km
+Rows sorted by store_id then medicine_id. Expected row count is roughly
+stores x medicines_per_store — print the actual count, do not fake it.
+
+Validation (assert in the script, fix silently and rerun):
+- every store_id exists in stores_osm.csv; every medicine_id in the selection
+- no duplicate (store_id, medicine_id) pairs
+- price <= mrp, qty >= 0, availability matches the qty rule above
+- distance_km recomputes from CENTER within 0.01 km
+Print a summary: stores used, medicines used, rows written,
+% out_of_stock, min/max discount vs mrp.
+--- PROMPT END ---
+```
+
+If the model cannot run code, use the same rules but generate CSV in
+batches of 5 stores at a time, copying `store_id`/`medicine_id` values
+exactly from the input files (never invent IDs).
+
+## Master prompt
+
+Copy everything between the markers, fill the `{{...}}` placeholders, and
+paste your medicine list after it (optional — the model invents common
+generics if you don't):
+
+```text
+--- PROMPT START ---
+You are generating a SYNTHETIC DEMO dataset for a medicine price/stock app.
+This is fabricated test data, never real-world stock, prices, stores, or
+people. Label everything as demo. Output VALID JSON ONLY — no markdown,
+no prose, no comments.
+
+Parameters:
+- CITY: {{Lucknow}}
+- CENTER: {{lat 26.8467, lng 80.9462}}
+- STORE_COUNT: {{12}}
+- MEDICINE_COUNT: {{10}}
+- RADIUS_KM: {{10}}
+- SEED: {{42}}  (same seed + same parameters must reproduce the same dataset)
+
+Output format (target: {{demo.json | offers.csv}}). If target is demo.json,
+output exactly this shape:
+
+{
+  "medicines": [ {
+    "medicine_id": "10000000-0000-4000-8000-000000000001",
+    "brand": "Demo Paracetamol 500",
+    "generic_name": "Paracetamol",
+    "composition": [ {"salt": "paracetamol", "strength": "500 mg"} ],
+    "salt_key": "paracetamol:500mg",
+    "strength": "500 mg",
+    "form": "tablet",
+    "pack_size": "10 tablets",
+    "manufacturer": "Demo catalog",
+    "category": "Pain relief",
+    "mrp": 20.0,
+    "rx_required": false,
+    "is_jan_aushadhi": false,
+    "min_price": 12.0,
+    "stores_count": 2
+  } ],
+  "stores": [ {
+    "store_id": "20000000-0000-4000-8000-000000000001",
+    "store_name": "Demo Hazratganj Pharmacy",
+    "address": "Hazratganj, {{Lucknow}}",
+    "phone": "",
+    "lat": 26.85, "lng": 80.95,
+    "badges": ["Demo store"],
+    "source": "demo",
+    "pharmacist_name": null,
+    "verified": false,
+    "is_open": null
+  } ],
+  "offers": [ {"store": 0, "medicine": 0, "price": 14.0, "qty": 20} ]
+}
+
+If target is offers.csv, output CSV with exactly this header:
+source,store_id,medicine_id,price,mrp,qty,availability,distance_km
+
+Rules (all targets):
+1. IDs: deterministic UUIDs. Medicines: 10000000-0000-4000-8000-{i:012d}
+   (i starting at 1). Stores: 20000000-0000-4000-8000-{i:012d}.
+   Sort medicines by salt_key, stores by store_name, before numbering.
+2. brand must be fictional demo branding: "Demo <GenericName> <strength>"
+   (e.g. "Demo Amoxicillin 500"). Never imply a real pharmacy stocks it.
+3. salt is lowercase. salt_key joins each salt as "<salt>:<strength>" with
+   "|", strength lowercased, spaces removed, mcg/µg normalized to ug
+   (e.g. "amoxycillin:500mg|clavulanic acid:125mg").
+4. form is one of: tablet, capsule, syrup, injection, cream, drops.
+5. mrp > 0, rounded to 2 decimals. rx_required=true for antibiotics and
+   anything schedule-H-like; false only for plain OTC (paracetamol,
+   cetirizine, ORS, etc.). is_jan_aushadhi=false unless the medicine is a
+   known Jan Aushadhi generic.
+6. Stores: store_name = "Demo <area> Pharmacy" using real locality names
+   of {{Lucknow}}; lat/lng inside RADIUS_KM of CENTER (spread them out,
+   do not cluster all at the center). source="demo", verified=false.
+7. Offers: offer.price = round(mrp * uniform(0.55, 0.98), 2), always
+   <= mrp. qty is an integer from {2, 5, 10, 15, 25, 40}. No duplicate
+   (store, medicine) pairs. Each medicine appears in at least 2 stores
+   and at most 60% of stores. Each store has at least 1 offer.
+   Represent out-of-stock by the ABSENCE of an offer row (for demo.json);
+   for offers.csv you may include qty=0 rows marked out_of_stock.
+8. Availability (offers.csv): qty=0 -> out_of_stock, 1-5 -> low,
+   >5 -> in_stock. distance_km is the haversine distance from CENTER,
+   rounded to 4 decimals.
+9. For demo.json, after generating offers set each medicine's min_price
+   to its cheapest offer price and stores_count to its offer count.
+10. No real phone numbers, licence numbers, personal names, or street
+    addresses. No dosing instructions anywhere.
+
+Before answering, silently verify: ids unique; offer indices in range;
+price <= mrp for every offer; salt_key recomputed matches; every
+medicine has >= 2 offers; JSON parses. If any check fails, fix silently.
+
+{{Optional: paste a list of medicines to use (brand/generic, strength,
+form, mrp) or leave empty to invent {{MEDICINE_COUNT}} common generics.}}
+--- PROMPT END ---
+```
+
+## How to use the output
+
+- `demo.json` target → save as a fixture and point the API at it
+  (shape matches `packages/contracts/fixtures/demo.json`, which
+  `repository.candidates()` reads in demo mode). Validate first:
+
+  ```bash
+  python3 -m json.tool your_dataset.json > /dev/null && echo OK
+  ```
+
+- `offers.csv` target → save as
+  `services/api/data_out/offers_demo.csv` (same schema produced by
+  `services/api/data_prep/generate_offers.py`); load it into
+  `public.store_stock` / batches for live-DB mode, or feed it to the
+  optimizer timing script.
+
+- Either way, smoke-test the pipeline end to end: scan a prescription
+  image via `POST /v1/scan/prescription/stock` and confirm matched
+  medicines return non-empty `offers` (or `candidate_offers` when the
+  match needs review).
 
 ````
 
@@ -12853,6 +13064,92 @@ export default ts.config(
         }
       }
     },
+    "/v1/scan/prescription/stock": {
+      "post": {
+        "summary": "Scan Prescription Stock",
+        "description": "Full pipeline: image -> medicine names -> catalog match -> store stock/offers.\n\n`offers` are attached only for confidently matched medicines. For\nambiguous items `offers` stays empty and `candidate_offers` carries the\nbest candidate's stock for the review screen; nothing is auto-selected.",
+        "operationId": "scan_prescription_stock_v1_scan_prescription_stock_post",
+        "parameters": [
+          {
+            "name": "lat",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "maximum": 90,
+              "minimum": -90,
+              "default": 26.8467,
+              "title": "Lat"
+            }
+          },
+          {
+            "name": "lng",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "maximum": 180,
+              "minimum": -180,
+              "default": 80.9462,
+              "title": "Lng"
+            }
+          },
+          {
+            "name": "radius_km",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "maximum": 100,
+              "exclusiveMinimum": 0,
+              "default": 10,
+              "title": "Radius Km"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScanStock"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "image": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "required": [
+                  "image"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/scan/strip": {
       "post": {
         "summary": "Scan Strip",
@@ -13745,6 +14042,140 @@ export default ts.config(
         ],
         "title": "ScanItem"
       },
+      "ScanStock": {
+        "properties": {
+          "scan_id": {
+            "type": "string",
+            "title": "Scan Id"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ScanStockItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "rx_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rx Token"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scan_id",
+          "items",
+          "warnings",
+          "rx_token"
+        ],
+        "title": "ScanStock"
+      },
+      "ScanStockItem": {
+        "properties": {
+          "raw_text": {
+            "type": "string",
+            "title": "Raw Text"
+          },
+          "parsed": {
+            "$ref": "#/components/schemas/Parsed"
+          },
+          "match": {
+            "$ref": "#/components/schemas/Match"
+          },
+          "needs_review": {
+            "type": "boolean",
+            "title": "Needs Review"
+          },
+          "offers": {
+            "items": {
+              "$ref": "#/components/schemas/StockOffer"
+            },
+            "type": "array",
+            "title": "Offers"
+          },
+          "candidate_offers": {
+            "items": {
+              "$ref": "#/components/schemas/StockOffer"
+            },
+            "type": "array",
+            "title": "Candidate Offers"
+          },
+          "in_stock": {
+            "type": "boolean",
+            "title": "In Stock"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "raw_text",
+          "parsed",
+          "match",
+          "needs_review",
+          "offers",
+          "candidate_offers",
+          "in_stock"
+        ],
+        "title": "ScanStockItem"
+      },
+      "StockOffer": {
+        "properties": {
+          "medicine_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Medicine Id"
+          },
+          "store_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Store Id"
+          },
+          "price": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Price"
+          },
+          "mrp": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Mrp"
+          },
+          "availability": {
+            "type": "string",
+            "title": "Availability"
+          },
+          "distance_km": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Distance Km"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "medicine_id",
+          "store_id",
+          "price",
+          "mrp",
+          "availability",
+          "distance_km"
+        ],
+        "title": "StockOffer"
+      },
       "Strip": {
         "properties": {
           "candidates": {
@@ -13919,6 +14350,30 @@ export interface paths {
         put?: never;
         /** Scan Prescription */
         post: operations["scan_prescription_v1_scan_prescription_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/scan/prescription/stock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Scan Prescription Stock
+         * @description Full pipeline: image -> medicine names -> catalog match -> store stock/offers.
+         *
+         *     `offers` are attached only for confidently matched medicines. For
+         *     ambiguous items `offers` stays empty and `candidate_offers` carries the
+         *     best candidate's stock for the review screen; nothing is auto-selected.
+         */
+        post: operations["scan_prescription_stock_v1_scan_prescription_stock_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -14259,6 +14714,53 @@ export interface components {
             /** Needs Review */
             needs_review: boolean;
         };
+        /** ScanStock */
+        ScanStock: {
+            /** Scan Id */
+            scan_id: string;
+            /** Items */
+            items: components["schemas"]["ScanStockItem"][];
+            /** Warnings */
+            warnings: string[];
+            /** Rx Token */
+            rx_token: string | null;
+        };
+        /** ScanStockItem */
+        ScanStockItem: {
+            /** Raw Text */
+            raw_text: string;
+            parsed: components["schemas"]["Parsed"];
+            match: components["schemas"]["Match"];
+            /** Needs Review */
+            needs_review: boolean;
+            /** Offers */
+            offers: components["schemas"]["StockOffer"][];
+            /** Candidate Offers */
+            candidate_offers: components["schemas"]["StockOffer"][];
+            /** In Stock */
+            in_stock: boolean;
+        };
+        /** StockOffer */
+        StockOffer: {
+            /**
+             * Medicine Id
+             * Format: uuid
+             */
+            medicine_id: string;
+            /**
+             * Store Id
+             * Format: uuid
+             */
+            store_id: string;
+            /** Price */
+            price: number;
+            /** Mrp */
+            mrp: number;
+            /** Availability */
+            availability: string;
+            /** Distance Km */
+            distance_km: number;
+        };
         /** Strip */
         Strip: {
             /** Candidates */
@@ -14380,6 +14882,46 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Scan"];
+                };
+            };
+        };
+    };
+    scan_prescription_stock_v1_scan_prescription_stock_post: {
+        parameters: {
+            query?: {
+                lat?: number;
+                lng?: number;
+                radius_km?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    image: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScanStock"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -16061,7 +16603,7 @@ async def generate(content, schema=None, schema_name="structured_response"):
         async with httpx.AsyncClient(timeout=30) as client:
             response = await post_with_retry(
                 client,
-                "https://api.openai.com/v1/responses",
+                f"{cfg.openai_base_url.rstrip('/')}/responses",
                 {"Authorization": f"Bearer {cfg.openai_api_key}",
                  "Content-Type": "application/json"},
                 payload)
@@ -16125,6 +16667,7 @@ class Settings(BaseSettings):
     database_service_url: str = ""
     openai_api_key: str = ""
     openai_model: str = "gpt-4.1-mini"
+    openai_base_url: str = "https://api.openai.com/v1"
     rx_token_secret: str = ""
     cors_origins: str = "http://localhost:3000,http://localhost:3001"
     enable_reservations: bool = False
@@ -16154,14 +16697,14 @@ from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 from uuid import UUID, uuid4
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 from . import ai, matching, repository, tokens
 from .config import settings
 from .models import (
-    Texts, BasketCheck, Optimize, Plans, Match, Scan, ScanItem, Strip,
+    Texts, BasketCheck, Optimize, Plans, Match, Scan, ScanItem, ScanStock, ScanStockItem, StockOffer, Strip,
     CheckResult, Info, Explainer, ReservationInput, Reservation,
 )
 from .optimizer import optimize
@@ -16274,8 +16817,8 @@ UPLOAD_SCHEMA = {"requestBody": {"required": True, "content": {"multipart/form-d
                "required": ["image"]}}}}}
 
 
-@app.post("/v1/scan/prescription", response_model=Scan, openapi_extra=UPLOAD_SCHEMA)
-async def scan_prescription(request: Request):
+async def _scan_items(request: Request):
+    """Image -> OCR fields -> catalog match. Shared by the scan routes."""
     parsed = await ai.extract(request)
     data = await run_in_threadpool(repository.catalog)
     items = []
@@ -16284,9 +16827,56 @@ async def scan_prescription(request: Request):
         result = matching.match(text, data)
         items.append(ScanItem(raw_text=text, parsed=item, match=result, needs_review=result.medicine_id is None))
     covered = [i.match.medicine_id for i in items if i.match.medicine_id]
+    return items, covered
+
+
+@app.post("/v1/scan/prescription", response_model=Scan, openapi_extra=UPLOAD_SCHEMA)
+async def scan_prescription(request: Request):
+    items, covered = await _scan_items(request)
     return Scan(scan_id=uuid4().hex, items=items,
                 warnings=["Review every medicine before continuing. A scan is not clinical verification."],
                 rx_token=tokens.issue(covered) if covered else None)
+
+
+@app.post("/v1/scan/prescription/stock", response_model=ScanStock, openapi_extra=UPLOAD_SCHEMA)
+async def scan_prescription_stock(request: Request,
+                                  lat: float = Query(default=26.8467, ge=-90, le=90),
+                                  lng: float = Query(default=80.9462, ge=-180, le=180),
+                                  radius_km: float = Query(default=10, gt=0, le=100)):
+    """Full pipeline: image -> medicine names -> catalog match -> store stock/offers.
+
+    `offers` are attached only for confidently matched medicines. For
+    ambiguous items `offers` stays empty and `candidate_offers` carries the
+    best candidate's stock for the review screen; nothing is auto-selected.
+    """
+    items, covered = await _scan_items(request)
+    lookup_ids = list(dict.fromkeys([*covered, *(i.match.candidates[0].medicine_id
+                                                  for i in items
+                                                  if i.match.medicine_id is None and i.match.candidates
+                                                  and i.match.candidates[0].score >= 0.6)]))
+    rows = []
+    if lookup_ids:
+        rows = await run_in_threadpool(repository.candidates, lookup_ids, lat, lng, radius_km)
+    offers_by_medicine = defaultdict(list)
+    for row in rows:
+        offers_by_medicine[str(row["medicine_id"])].append(StockOffer(
+            medicine_id=row["medicine_id"], store_id=row["store_id"], price=row["price"],
+            mrp=row["mrp"], availability=row["availability"], distance_km=row["distance_km"]))
+    for offers in offers_by_medicine.values():
+        offers.sort(key=lambda o: o.price)
+    stock_items = []
+    for item in items:
+        confirmed_id = item.match.medicine_id
+        offers = offers_by_medicine[str(confirmed_id)] if confirmed_id is not None else []
+        candidate_offers = []
+        if (confirmed_id is None and item.match.candidates
+                and item.match.candidates[0].score >= 0.6):
+            candidate_offers = offers_by_medicine[str(item.match.candidates[0].medicine_id)]
+        stock_items.append(ScanStockItem(**item.model_dump(), offers=offers,
+                                         candidate_offers=candidate_offers, in_stock=bool(offers)))
+    return ScanStock(scan_id=uuid4().hex, items=stock_items,
+                     warnings=["Review every medicine before continuing. A scan is not clinical verification."],
+                     rx_token=tokens.issue(covered) if covered else None)
 
 
 @app.post("/v1/scan/strip", response_model=Strip, openapi_extra=UPLOAD_SCHEMA)
@@ -16564,6 +17154,28 @@ class Scan(StrictModel):
 
 class Strip(StrictModel):
     candidates: list[Candidate]
+
+
+class StockOffer(StrictModel):
+    medicine_id: UUID
+    store_id: UUID
+    price: float = Field(ge=0)
+    mrp: float = Field(ge=0)
+    availability: str
+    distance_km: float = Field(ge=0)
+
+
+class ScanStockItem(ScanItem):
+    offers: list[StockOffer]
+    candidate_offers: list[StockOffer]
+    in_stock: bool
+
+
+class ScanStock(StrictModel):
+    scan_id: str
+    items: list[ScanStockItem]
+    warnings: list[str]
+    rx_token: str | None
 
 
 class Duplicate(StrictModel):
@@ -16917,11 +17529,10 @@ Licences and flags: [`LICENSES.md`](LICENSES.md).
 
 ## Eval result
 
-100 lines (70 positives, 30 null labels). Top-1 **88.6%** (target 85%: PASS),
-top-3 **100%**, review rate 11.4% of positives. Misspellings are the weakest
-case (70.6% top-1). Every strength/form-conflict line is reviewed; one ambiguous
-salt-only line is auto-selected because the top candidate shares the requested
-salt, strength and form. See `matcher_report.json`.
+100 lines (70 positives, 30 null labels). Top-1 **87.1%** (target 85%: PASS),
+top-3 **100%**, review rate 12.9% of positives. Misspellings are the weakest
+case (64.7% top-1). Every ambiguous, strength-conflict and form-conflict line
+is routed to review. See `matcher_report.json`.
 
 ## Constraints
 
@@ -18457,12 +19068,13 @@ def test_openai_retries_transient_failures(monkeypatch):
                                     openai_response(200, json.dumps({"items": []}))])
     monkeypatch.setattr(ai.httpx, "AsyncClient", lambda **kwargs: client_stub)
     monkeypatch.setattr(ai, "settings",
-                        lambda: SimpleNamespace(openai_api_key="key", openai_model="model"))
+                        lambda: SimpleNamespace(openai_api_key="key", openai_model="model",
+                                                openai_base_url="https://api.example.test/v1"))
     content = [{"type": "input_text", "text": "hello"}]
     assert asyncio.run(ai.generate(content, ai.OCR_SCHEMA, "prescription_scan")) == {"items": []}
     assert client_stub.calls == 2
     url, kwargs = client_stub.requests[-1]
-    assert url == "https://api.openai.com/v1/responses"
+    assert url == "https://api.example.test/v1/responses"
     assert kwargs["headers"]["Authorization"] == "Bearer key"
     assert kwargs["json"]["model"] == "model"
     assert kwargs["json"]["input"] == [{"role": "user", "content": content}]
@@ -18474,7 +19086,8 @@ def test_openai_gives_up_after_bounded_retries(monkeypatch):
     client_stub = FakeOpenAIClient([openai_response(503, retry_after="0")] * ai.MAX_ATTEMPTS)
     monkeypatch.setattr(ai.httpx, "AsyncClient", lambda **kwargs: client_stub)
     monkeypatch.setattr(ai, "settings",
-                        lambda: SimpleNamespace(openai_api_key="key", openai_model="model"))
+                        lambda: SimpleNamespace(openai_api_key="key", openai_model="model",
+                                                openai_base_url="https://api.example.test/v1"))
     with pytest.raises(HTTPException) as error:
         asyncio.run(ai.generate([{"type": "input_text", "text": "hello"}]))
     assert error.value.status_code == 503
@@ -18500,6 +19113,62 @@ def test_scan_prescription_sends_image_as_openai_input_image(monkeypatch):
     assert captured["schema_name"] == "prescription_scan"
     assert captured["content"][1]["type"] == "input_image"
     assert captured["content"][1]["image_url"].startswith("data:image/png;base64,")
+
+
+def _stub_generate(monkeypatch, items):
+    async def fake_generate(content, schema=None, schema_name=None):
+        return {"items": items}
+    monkeypatch.setattr(ai, "generate", fake_generate)
+
+
+def test_scan_with_stock_attaches_store_offers(monkeypatch):
+    _stub_generate(monkeypatch, [{"name": "Demo Paracetamol 500", "strength": None,
+                                  "form": None, "dose": None, "frequency": None, "duration": None}])
+    limits.clear()
+    response = client.post("/v1/scan/prescription/stock?lat=26.85&lng=80.95&radius_km=10",
+                           files={"image": ("rx.png", b"\x89PNG\r\n\x1a\nrest", "image/png")})
+    assert response.status_code == 200
+    item = response.json()["items"][0]
+    assert item["match"]["medicine_id"] == MID
+    assert item["needs_review"] is False
+    assert item["in_stock"] is True
+    assert len(item["offers"]) >= 1
+    assert item["candidate_offers"] == []
+    prices = [o["price"] for o in item["offers"]]
+    assert prices == sorted(prices)
+    assert all(o["availability"] in ("in_stock", "low") for o in item["offers"])
+    assert all(o["distance_km"] <= 10 for o in item["offers"])
+
+
+def test_scan_with_stock_unknown_medicine_has_no_offers(monkeypatch):
+    _stub_generate(monkeypatch, [{"name": "Nonexistent Drug", "strength": None,
+                                  "form": "tablet", "dose": None, "frequency": None, "duration": None}])
+    limits.clear()
+    response = client.post("/v1/scan/prescription/stock",
+                           files={"image": ("rx.png", b"\x89PNG\r\n\x1a\nrest", "image/png")})
+    assert response.status_code == 200
+    item = response.json()["items"][0]
+    assert item["match"]["medicine_id"] is None
+    assert item["needs_review"] is True
+    assert item["offers"] == []
+    assert item["in_stock"] is False
+
+
+def test_scan_with_stock_ambiguous_keeps_candidate_offers(monkeypatch):
+    # Generic "Paracetamol 500 mg tablet" ties two demo products: nothing is
+    # auto-selected, but the best candidate's stock is surfaced for review.
+    _stub_generate(monkeypatch, [{"name": "Paracetamol", "strength": "500 mg",
+                                  "form": "tablet", "dose": None, "frequency": None, "duration": None}])
+    limits.clear()
+    response = client.post("/v1/scan/prescription/stock?lat=26.85&lng=80.95&radius_km=10",
+                           files={"image": ("rx.png", b"\x89PNG\r\n\x1a\nrest", "image/png")})
+    assert response.status_code == 200
+    item = response.json()["items"][0]
+    assert item["match"]["medicine_id"] is None
+    assert item["needs_review"] is True
+    assert item["offers"] == []
+    assert item["in_stock"] is False
+    assert len(item["candidate_offers"]) >= 1
 
 
 def test_rate_limit_response_carries_request_id():

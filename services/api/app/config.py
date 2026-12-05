@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     database_service_url: str = ""
     openai_api_key: str = ""
     openai_model: str = "gpt-4.1-mini"
+    openai_base_url: str = "https://api.openai.com/v1"
     rx_token_secret: str = ""
     cors_origins: str = "http://localhost:3000,http://localhost:3001"
     enable_reservations: bool = False
