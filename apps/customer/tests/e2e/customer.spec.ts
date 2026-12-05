@@ -110,3 +110,72 @@ test("scan-to-stock keeps ambiguous offers behind mandatory review", async ({
     "Rx: prescription review required",
   );
 });
+
+test("keyboard navigation and denied geolocation have accessible fallbacks", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    navigator.geolocation.getCurrentPosition = (_success, failure) => {
+      failure?.({
+        code: 1,
+        message: "Denied",
+        PERMISSION_DENIED: 1,
+        POSITION_UNAVAILABLE: 2,
+        TIMEOUT: 3,
+      });
+    };
+  });
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  await expect(
+    page.getByRole("link", { name: "Skip to medicine results" }),
+  ).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#compare")).toBeFocused();
+
+  await page.getByRole("button", { name: "Use my location" }).click();
+  await expect(
+    page.getByRole("alert").filter({ hasText: "Location unavailable" }),
+  ).toBeVisible();
+  await expect(page.getByLabel("Area / pincode")).toBeFocused();
+
+  const medicine = page.getByRole("button", {
+    name: "Demo Paracetamol 500",
+    exact: true,
+  });
+  await medicine.click();
+  await expect(
+    page
+      .getByRole("heading", { name: "Demo Paracetamol 500", exact: true })
+      .last(),
+  ).toBeFocused();
+  await page.getByRole("button", { name: "Close medicine details" }).click();
+  await expect(medicine).toBeFocused();
+});
+
+test("Hindi preference persists and pharmacy list survives unavailable map tiles", async ({
+  page,
+}) => {
+  await page.route("https://tile.openstreetmap.org/**", (route) =>
+    route.abort(),
+  );
+  await page.goto("/");
+  await page.getByRole("button", { name: "English / हिन्दी" }).click();
+  await page.reload();
+  await expect(page.getByLabel("पर्चे की तस्वीर", { exact: true })).toBeDisabled();
+  await expect(
+    page.getByRole("button", { name: "नामों का मिलान करें" }),
+  ).toBeVisible();
+
+  const map = page.getByRole("region", { name: "दवा दुकानों का नक्शा" });
+  await map.scrollIntoViewIfNeeded();
+  await expect(map.getByRole("status")).toContainText(
+    "नक्शे की पृष्ठभूमि उपलब्ध नहीं है",
+  );
+  await page
+    .getByRole("button", { name: "Demo Hazratganj Pharmacy", exact: true })
+    .click();
+  await expect(
+    page.getByRole("complementary", { name: "चुनी हुई दवा दुकान की जानकारी" }),
+  ).toBeVisible();
+});

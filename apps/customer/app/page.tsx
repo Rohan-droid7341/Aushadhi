@@ -4,7 +4,6 @@ import dynamic from "next/dynamic";
 import { useEffect, useState, useRef } from "react";
 import {
   LUCKNOW,
-  DISCLAIMER,
   type Medicine,
   type Price,
   type Store,
@@ -70,7 +69,11 @@ export default function Home() {
   const [manual, setManual] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const [info, setInfo] = useState("");
+  const [info, setInfo] = useState<
+    | { kind: "generic"; data: ApiComponents["schemas"]["Explainer"] }
+    | { kind: "otc"; data: ApiComponents["schemas"]["Info"] }
+    | null
+  >(null);
   const [large, setLarge] = useState(false);
   const [contrast, setContrast] = useState(false);
   const [deals, setDeals] = useState<Deal[]>([]);
@@ -78,6 +81,7 @@ export default function Home() {
   const [categoryList, setCategoryList] = useState<string[]>([]);
   const [searchError, setSearchError] = useState("");
   const [searching, setSearching] = useState(true);
+  const [loadedSearch, setLoadedSearch] = useState("");
   const [retry, setRetry] = useState(0);
   const [availabilityRevision, setAvailabilityRevision] = useState(0);
   const [status, setStatus] = useState("");
@@ -89,12 +93,17 @@ export default function Home() {
   const tripVersion = useRef(0);
   const detailVersion = useRef(0);
   const areaPicker = useRef<HTMLSelectElement>(null);
+  const detailsHeading = useRef<HTMLHeadingElement>(null);
+  const detailsTrigger = useRef<HTMLButtonElement | null>(null);
   const [saved, setSaved] = useState<Plan[]>([]);
+  const [showSaved, setShowSaved] = useState(false);
   const [refill, setRefill] = useState("");
   const [rxFilter, setRxFilter] = useState("all");
   const [priceLimit, setPriceLimit] = useState("");
   const [sortBy, setSortBy] = useState("price");
   const t = copy[lang];
+  const searchKey = JSON.stringify([query.trim(), category, location, retry]);
+  const loadingSearch = searching && loadedSearch !== searchKey;
 
   async function action(work: () => Promise<void>) {
     setError("");
@@ -102,7 +111,7 @@ export default function Home() {
     try {
       await work();
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Something went wrong");
+      setError(e instanceof Error ? e.message : t.unknownError);
     } finally {
       setBusy(false);
     }
@@ -134,17 +143,14 @@ export default function Home() {
         ]);
         if (!current || generation !== request) return;
         setMedicines(meds);
+        setLoadedSearch(searchKey);
         setStores(shops);
         setDeals(localDeals);
         setOffers(selectedOffers);
         setSearchError("");
       } catch (error) {
         if (current && generation === request)
-          setSearchError(
-            error instanceof Error
-              ? error.message
-              : "Could not load local results.",
-          );
+          setSearchError(error instanceof Error ? error.message : t.loadError);
       } finally {
         if (current && generation === request) setSearching(false);
       }
@@ -155,7 +161,16 @@ export default function Home() {
       current = false;
       clearTimeout(debounce);
     };
-  }, [query, category, location, selected, retry, availabilityRevision]);
+  }, [
+    query,
+    category,
+    location,
+    selected,
+    retry,
+    availabilityRevision,
+    searchKey,
+    t,
+  ]);
   useEffect(() => {
     if (demo || !supabase) return;
     const client = supabase;
@@ -193,12 +208,12 @@ export default function Home() {
         if (current) setAlternatives(items);
       })
       .catch(() => {
-        if (current) setError("Could not load same-salt alternatives.");
+        if (current) setError(t.alternativesError);
       });
     return () => {
       current = false;
     };
-  }, [selected, location]);
+  }, [selected, location, t]);
   useEffect(() => {
     setProfile(null);
     setProfileError("");
@@ -209,18 +224,18 @@ export default function Home() {
         if (current) setProfile(data);
       })
       .catch(() => {
-        if (current)
-          setProfileError("Additional store details are unavailable.");
+        if (current) setProfileError(t.profileError);
       });
     return () => {
       current = false;
     };
-  }, [activeStore]);
+  }, [activeStore, t]);
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
   useEffect(() => {
     try {
+      if (localStorage.getItem("sasta.language") === "hi") setLang("hi");
       const stored = localStorage.getItem("sasta.location");
       if (stored) {
         const parsed = JSON.parse(stored);
@@ -239,12 +254,27 @@ export default function Home() {
               : LUCKNOW.radius_km,
           });
       }
-      if (features.offline)
-        setSaved(JSON.parse(localStorage.getItem("sasta.plans") || "[]"));
+      if (features.offline) {
+        const storedPlans: unknown = JSON.parse(
+          localStorage.getItem("sasta.plans") || "[]",
+        );
+        if (Array.isArray(storedPlans))
+          setSaved(
+            storedPlans.filter(
+              (plan): plan is Plan =>
+                plan != null &&
+                ["cheapest", "nearest", "balanced", "partial"].includes(
+                  plan.plan_id,
+                ) &&
+                Number.isFinite(plan.total) &&
+                Number.isFinite(plan.total_distance_km),
+            ),
+          );
+      }
       if (features.tracker)
         setRefill(localStorage.getItem("sasta.refill") || "");
     } catch {
-      setError("Saved settings could not be loaded.");
+      setError(copy.en.settingsError);
     }
   }, []);
   function invalidateTrip() {
@@ -274,7 +304,7 @@ export default function Home() {
     try {
       localStorage.setItem("sasta.location", JSON.stringify(next));
     } catch {
-      setStatus("Your location is set for this visit.");
+      setStatus(t.locationSet);
     }
   }
   function addMedicines(medicines: Medicine[]) {
@@ -297,8 +327,12 @@ export default function Home() {
     detailVersion.current++;
     setSelected(medicine);
     setOffers([]);
-    setInfo("");
+    setInfo(null);
   }
+  useEffect(() => {
+    if (selected) detailsHeading.current?.focus();
+  }, [selected]);
+
   async function uploadPrescription(file: File) {
     const body = new FormData();
     body.append("image", file);
@@ -317,9 +351,7 @@ export default function Home() {
   }
   async function reviewTexts(texts: string[]) {
     if (texts.length > 50 || texts.some((text) => !text || text.length > 300))
-      throw new Error(
-        "Enter up to 50 medicine names, with at most 300 characters per line.",
-      );
+      throw new Error(t.limitNames);
     const matches = await api<Match[]>("/v1/match", { texts });
     setToken(null);
     setReviewed(false);
@@ -331,7 +363,7 @@ export default function Home() {
         match,
         needs_review: true,
       })),
-      warnings: ["Manual entry does not verify a prescription."],
+      warnings: [t.manualWarning],
       rx_token: null,
     });
   }
@@ -357,6 +389,12 @@ export default function Home() {
         (medicine.min_price != null &&
           medicine.min_price <= Number(priceLimit))),
   );
+  const browsing = !query.trim() && !category;
+  const displayedMedicines = browsing
+    ? [...visibleMedicines]
+        .sort((a, b) => b.stores_count - a.stores_count)
+        .slice(0, 12)
+    : visibleMedicines;
   const orderedOffers = [...offers].sort((a, b) =>
     sortBy === "price" ? a.price - b.price : a.distance_km - b.distance_km,
   );
@@ -367,11 +405,11 @@ export default function Home() {
   return (
     <main className={`${large ? "large" : ""} ${contrast ? "contrast" : ""}`}>
       <a className="skip-link" href="#compare">
-        Skip to medicine results
+        {t.skip}
       </a>
       <header>
         <a href="/" className="logo">
-          Sasta Dawa<span>Lucknow</span>
+          Sasta Dawa<span>{t.city}</span>
         </a>
         <p>{t.tagline}</p>
         {(process.env.NEXT_PUBLIC_SHOP_URL || demo) && (
@@ -380,15 +418,11 @@ export default function Home() {
               process.env.NEXT_PUBLIC_SHOP_URL || "http://localhost:3001/shop"
             }
           >
-            Shop portal ↗
+            {t.shop}
           </a>
         )}
       </header>
-      {demo && (
-        <aside className="notice">
-          DEMO DATA — simulated medicines, stores and prices.
-        </aside>
-      )}
+      {demo && <aside className="notice">{t.demoNotice}</aside>}
       <section className="hero">
         <h1>{t.heading}</h1>
         <p>{t.intro}</p>
@@ -400,7 +434,7 @@ export default function Home() {
             type="button"
             onClick={() => {
               const unavailable = () => {
-                setError("Location unavailable. Choose an area below.");
+                setError(t.locationError);
                 areaPicker.current?.focus();
               };
               if (!navigator.geolocation) {
@@ -432,7 +466,7 @@ export default function Home() {
               }}
             >
               <option value="gps" disabled>
-                Current location
+                {t.currentLocation}
               </option>
               {areas.map(([value, name]) => (
                 <option key={value} value={value}>
@@ -449,7 +483,7 @@ export default function Home() {
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Try paracetamol…"
+            placeholder={t.searchHint}
             type="search"
           />
         </label>
@@ -458,18 +492,28 @@ export default function Home() {
         </a>
       </div>
       {features.accessibility && (
-        <nav className="row" aria-label="Accessibility">
-          <Button onClick={() => setLang(lang === "en" ? "hi" : "en")}>
+        <nav className="row" aria-label={t.accessibility}>
+          <Button
+            onClick={() => {
+              const next = lang === "en" ? "hi" : "en";
+              setLang(next);
+              try {
+                localStorage.setItem("sasta.language", next);
+              } catch {
+                setStatus(copy[next].languageForVisit);
+              }
+            }}
+          >
             English / हिन्दी
           </Button>
           <Button aria-pressed={large} onClick={() => setLarge(!large)}>
-            Large text
+            {t.largeText}
           </Button>
           <Button
             aria-pressed={contrast}
             onClick={() => setContrast(!contrast)}
           >
-            High contrast
+            {t.contrast}
           </Button>
         </nav>
       )}
@@ -478,39 +522,56 @@ export default function Home() {
           {error}
         </p>
       )}
-      {busy && <p role="status">Working…</p>}
+      {busy && <p role="status">{t.working}</p>}
       {status && <p role="status">{status}</p>}
-      <nav className="rail" aria-label="Categories">
+      <nav className="rail" aria-label={t.categories}>
         {["", ...categoryList].map((value) => (
           <Button
             key={value}
             aria-pressed={category === value}
             onClick={() => setCategory(value)}
           >
-            {value || "All categories"}
+            {value === "Pain relief"
+              ? t.painRelief
+              : value === "Prescription"
+                ? t.prescriptionCategory
+                : value || t.allCategories}
           </Button>
         ))}
       </nav>
-      <section aria-label="Local deals" className="rail">
+      <section aria-labelledby="local-deals-title">
+        <h2 id="local-deals-title">{t.localDeals}</h2>
         {deals.length ? (
-          deals.map((deal) => (
-            <article key={deal.id}>
-              Local deal · {deal.discount_pct}% off
-            </article>
-          ))
+          <ul
+            className="deals-carousel"
+            tabIndex={0}
+            aria-labelledby="local-deals-title"
+          >
+            {deals.map((deal) => (
+              <li key={deal.id}>
+                <strong>
+                  {stores.find((store) => store.store_id === deal.store_id)
+                    ?.store_name ?? t.localDeals}
+                </strong>
+                <span>
+                  {t.discount} {deal.discount_pct}%
+                </span>
+              </li>
+            ))}
+          </ul>
         ) : (
-          <p>No active deals in this area. Prices are per catalog pack.</p>
+          <p>{t.noDeals}</p>
         )}
       </section>
-      <section id="compare" aria-busy={searching}>
+      <section id="compare" tabIndex={-1} aria-busy={loadingSearch}>
         <h2>{query || category ? t.compare : t.browse}</h2>
         {searchError && (
           <p role="alert" className="error">
             {searchError}{" "}
-            <Button onClick={() => setRetry(retry + 1)}>Retry</Button>
+            <Button onClick={() => setRetry(retry + 1)}>{t.retry}</Button>
           </p>
         )}
-        {searching && <p role="status">Loading medicines…</p>}
+        {loadingSearch && <p role="status">{t.loading}</p>}
         <div className="row">
           <label>
             {t.rxFilter}
@@ -518,9 +579,9 @@ export default function Home() {
               value={rxFilter}
               onChange={(e) => setRxFilter(e.target.value)}
             >
-              <option value="all">All medicines</option>
-              <option value="otc">OTC only</option>
-              <option value="rx">Prescription only</option>
+              <option value="all">{t.allMedicines}</option>
+              <option value="otc">{t.otcOnly}</option>
+              <option value="rx">{t.rxOnly}</option>
             </select>
           </label>
           <label>
@@ -553,23 +614,37 @@ export default function Home() {
           <label>
             {t.storeOrder}
             <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
-              <option value="price">Cheapest</option>
-              <option value="distance">Nearest</option>
+              <option value="price">{t.cheapest}</option>
+              <option value="distance">{t.nearest}</option>
             </select>
           </label>
         </div>
+        {browsing &&
+          !loadingSearch &&
+          !searchError &&
+          displayedMedicines.length > 0 && <p>{t.browseRanking}</p>}
         <div className="grid">
-          {!searching &&
+          {!loadingSearch &&
             !searchError &&
-            visibleMedicines.map((medicine) => (
+            displayedMedicines.map((medicine) => (
               <article key={medicine.medicine_id}>
                 <span className="pill">
-                  {medicine.rx_required ? "Rx · prescription required" : "OTC"}
+                  {medicine.rx_required ? t.rxBadge : t.otcBadge}
                 </span>
                 <h3>
                   <button
                     className="text-button"
-                    onClick={() => show(medicine)}
+                    aria-expanded={
+                      selected?.medicine_id === medicine.medicine_id
+                    }
+                    onClick={(event) => {
+                      detailsTrigger.current = event.currentTarget;
+                      if (selected?.medicine_id === medicine.medicine_id) {
+                        detailsHeading.current?.focus();
+                      } else {
+                        show(medicine);
+                      }
+                    }}
                   >
                     {medicine.brand}
                   </button>
@@ -579,8 +654,10 @@ export default function Home() {
                 </p>
                 <p className="price">
                   {medicine.min_price == null
-                    ? "No local stock"
-                    : `From ₹${medicine.min_price}`}
+                    ? t.noStock
+                    : lang === "hi"
+                      ? `₹${medicine.min_price} ${t.from}`
+                      : `${t.from} ₹${medicine.min_price}`}
                 </p>
                 <Button onClick={() => addMedicines([medicine])}>
                   {t.add}
@@ -588,119 +665,153 @@ export default function Home() {
               </article>
             ))}
         </div>
-        {!searching && !searchError && !visibleMedicines.length && (
-          <p>No matches. Try a different search or clear a filter.</p>
+        {!loadingSearch && !searchError && !visibleMedicines.length && (
+          <p>{t.noMatches}</p>
         )}
       </section>
       {selected && (
-        <section className="panel">
-          <h2>{selected.brand}</h2>
-          <p>{DISCLAIMER}</p>
+        <section
+          id="medicine-detail"
+          className="panel"
+          aria-labelledby="medicine-title"
+        >
+          <h2 id="medicine-title" ref={detailsHeading} tabIndex={-1}>
+            {selected.brand}
+          </h2>
+          <Button
+            onClick={() => {
+              detailVersion.current++;
+              setSelected(null);
+              setOffers([]);
+              setAlternatives([]);
+              detailsTrigger.current?.focus();
+            }}
+          >
+            {t.closeDetails}
+          </Button>
+          <p>{t.availabilityDisclaimer}</p>
           <p>
             {selected.generic_name} · {selected.strength} · {selected.form} ·{" "}
             {selected.pack_size}
           </p>
-          <p>
-            {selected.rx_required
-              ? "Prescription required"
-              : "Over the counter"}
-          </p>
-          {!offers.length && !searching && <p>No local offers available.</p>}
+          <p>{selected.rx_required ? t.rxRequired : t.otc}</p>
+          {!offers.length && !searching && <p>{t.noOffers}</p>}
           {orderedOffers.map((offer) => (
             <article key={offer.store_id}>
               <h3>
                 {offer.store_name} · ₹{offer.price}
               </h3>
               <p>
-                {offer.availability === "low" ? "Low stock" : "In stock"} ·{" "}
-                {offer.distance_km.toFixed(1)} km · {ageLabel(offer.updated_at)}
+                {offer.availability === "low" ? t.low : t.stock} ·{" "}
+                {offer.distance_km.toFixed(1)} km ·{" "}
+                {ageLabel(offer.updated_at, undefined, lang)}
               </p>
               {!!offer.deals.length && (
                 <p>
-                  Active discounts:{" "}
+                  {t.discounts}:{" "}
                   {offer.deals
                     .map((deal) => `${deal.discount_pct}%`)
                     .join(", ")}
                 </p>
               )}
               <p>
-                Call to confirm.{" "}
+                {t.callConfirm}{" "}
                 {Date.now() - Date.parse(offer.updated_at) > 3_600_000
-                  ? "Stock information may be stale."
+                  ? t.stale
                   : ""}
               </p>
             </article>
           ))}
-          <h3>Same-salt alternatives</h3>
+          {orderedOffers.length > 0 && (
+            <details className="map-details">
+              <summary>{t.offerMap}</summary>
+              <StoreMap
+                stores={orderedOffers}
+                selected={activeStore}
+                onSelect={setActiveStore}
+                lang={lang}
+                compact
+              />
+            </details>
+          )}
+          <h3>{t.alternatives}</h3>
           {alternatives.map((m) => (
             <p key={m.medicine_id}>
               {m.brand} ·{" "}
-              {m.min_price === null ? "Unavailable" : `₹${m.min_price}`} · Ask
-              your pharmacist before switching.
+              {m.min_price === null ? t.unavailable : `₹${m.min_price}`} ·{" "}
+              {t.checkSwitch}
             </p>
           ))}
-          {!alternatives.length && (
-            <p>No matching alternatives found nearby.</p>
-          )}
+          {!alternatives.length && <p>{t.noAlternatives}</p>}
           <Button
             onClick={() =>
               action(async () => {
                 const request = detailVersion.current;
-                const result = await api<{
-                  why_same: string[];
-                  ask_your_pharmacist: string[];
-                }>(`/v1/medicines/${selected.medicine_id}/generic-explainer`);
-                if (request !== detailVersion.current) return;
-                setInfo(
-                  [...result.why_same, ...result.ask_your_pharmacist].join(" "),
+                const data = await api<ApiComponents["schemas"]["Explainer"]>(
+                  `/v1/medicines/${selected.medicine_id}/generic-explainer`,
                 );
+                if (request === detailVersion.current)
+                  setInfo({ kind: "generic", data });
               })
             }
           >
-            Why generics?
+            {t.genericInfo}
           </Button>{" "}
           {!selected.rx_required && (
             <Button
               onClick={() =>
                 action(async () => {
                   const request = detailVersion.current;
-                  const result = await api<{
-                    uses: string[];
-                    side_effects: string[];
-                    precautions: string[];
-                    source: string;
-                    generated_at: string;
-                    disclaimer: string;
-                  }>(`/v1/medicines/${selected.medicine_id}/info`);
-                  if (request !== detailVersion.current) return;
-                  setInfo(
-                    `${result.uses.join(" ")} Side effects: ${result.side_effects.join(" ")} ${result.precautions.join(" ")} ${result.disclaimer} Source: ${result.source} · ${result.generated_at}`,
+                  const data = await api<ApiComponents["schemas"]["Info"]>(
+                    `/v1/medicines/${selected.medicine_id}/info`,
                   );
+                  if (request === detailVersion.current)
+                    setInfo({ kind: "otc", data });
                 })
               }
             >
-              OTC information
+              {t.otcInfo}
             </Button>
           )}
-          {info && <p>{info}</p>}
+          {info && (
+            <div aria-live="polite">
+              {lang === "hi" && <p>{t.apiLanguage}</p>}
+              {info.kind === "generic" ? (
+                <div lang="en">
+                  <p>{info.data.why_same.join(" ")}</p>
+                  <p>{info.data.ask_your_pharmacist.join(" ")}</p>
+                </div>
+              ) : (
+                <>
+                  <h3>{t.uses}</h3>
+                  <p lang="en">{info.data.uses.join(" ")}</p>
+                  <h3>{t.sideEffects}</h3>
+                  <p lang="en">{info.data.side_effects.join(" ")}</p>
+                  <h3>{t.precautions}</h3>
+                  <p lang="en">{info.data.precautions.join(" ")}</p>
+                  <p lang="en">{info.data.disclaimer}</p>
+                  <p>
+                    {t.source}: {info.data.source} · {info.data.generated_at}
+                  </p>
+                </>
+              )}
+            </div>
+          )}
         </section>
       )}
       <section id="scan" className="panel">
         <h2>{t.scan}</h2>
-        <p>
-          The image is processed in memory by this service and sent to OpenAI
-          for reading. It is not saved by Sasta Dawa. Review every result.
-        </p>
+        <p>{t.imageDisclosure}</p>
         <label className="row">
           <input
             type="checkbox"
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
           />
-          I consent to image processing.
+          {t.consent}
         </label>
         <label>
-          Prescription image
+          {t.image}
           <input
             type="file"
             accept="image/png,image/jpeg,image/webp"
@@ -719,7 +830,7 @@ export default function Home() {
         {features.strip && (
           <>
             <label>
-              Strip image
+              {t.strip}
               <input
                 type="file"
                 accept="image/png,image/jpeg,image/webp"
@@ -743,7 +854,7 @@ export default function Home() {
             </label>
             {stripResult && (
               <div aria-live="polite">
-                <h3>Possible strip matches</h3>
+                <h3>{t.stripResults}</h3>
                 {stripResult.length ? (
                   <ul>
                     {stripResult.map((candidate, index) => (
@@ -753,14 +864,14 @@ export default function Home() {
                     ))}
                   </ul>
                 ) : (
-                  <p>No match found. Enter the medicine name manually.</p>
+                  <p>{t.noStrip}</p>
                 )}
               </div>
             )}
           </>
         )}
         <label>
-          Or enter one medicine per line
+          {t.manual}
           <textarea
             value={manual}
             onChange={(e) => setManual(e.target.value)}
@@ -779,28 +890,28 @@ export default function Home() {
             )
           }
         >
-          Match names
+          {t.matchNames}
         </Button>
         {scan && (
           <fieldset disabled={busy}>
-            <legend className="sr-only">Prescription review</legend>
-            <h3>Mandatory review</h3>
+            <legend className="sr-only">{t.reviewGroup}</legend>
+            <h3>{t.review}</h3>
             {scan.warnings.map((warning) => (
               <p key={warning}>{warning}</p>
             ))}
             {scan.items.map((item, index) => (
               <article key={index}>
-                <h4>Medicine {index + 1}</h4>
+                <h4>
+                  {t.medicine} {index + 1}
+                </h4>
                 <p>
                   {[item.parsed.name, item.parsed.strength, item.parsed.form]
                     .filter(Boolean)
                     .join(" · ")}
                 </p>
-                {item.needs_review && (
-                  <p>Needs review. Check the name, strength and form.</p>
-                )}
+                {item.needs_review && <p>{t.needsReview}</p>}
                 <input
-                  aria-label={`Correct medicine ${index + 1}`}
+                  aria-label={`${t.correct} ${index + 1}`}
                   value={item.raw_text}
                   onChange={(e) => {
                     const items = [...scan.items];
@@ -838,10 +949,10 @@ export default function Home() {
                     })
                   }
                 >
-                  Re-match corrected name
+                  {t.rematch}
                 </Button>
                 <label>
-                  Catalog match for medicine {index + 1}
+                  {t.catalogMatch} {index + 1}
                   <select
                     value={item.match.medicine_id || ""}
                     onChange={(e) => {
@@ -860,9 +971,7 @@ export default function Home() {
                       setToken(null);
                     }}
                   >
-                    <option value="">
-                      Unmatched — remove or enter a corrected name
-                    </option>
+                    <option value="">{t.unmatched}</option>
                     {item.match.candidates.map((candidate) => (
                       <option
                         key={candidate.medicine_id}
@@ -875,10 +984,7 @@ export default function Home() {
                 </label>
                 {item.offers?.length || item.candidate_offers?.length ? (
                   <p>
-                    {item.offers?.length
-                      ? "Nearby offers"
-                      : "Top candidate’s offers — verify the match"}
-                    :{" "}
+                    {item.offers?.length ? t.nearbyOffers : t.candidateOffers}:{" "}
                     {(item.offers?.length ? item.offers : item.candidate_offers)
                       ?.map(
                         (offer) =>
@@ -896,7 +1002,7 @@ export default function Home() {
                     setReviewed(false);
                   }}
                 >
-                  Remove item
+                  {t.removeItem}
                 </Button>
               </article>
             ))}
@@ -906,7 +1012,7 @@ export default function Home() {
                 checked={reviewed}
                 onChange={(e) => setReviewed(e.target.checked)}
               />
-              I checked every medicine, strength and form.
+              {t.checked}
             </label>
             <Button
               disabled={
@@ -928,20 +1034,17 @@ export default function Home() {
                       const medicine = catalog.find(
                         (row) => row.medicine_id === item.match.medicine_id,
                       );
-                      if (!medicine)
-                        throw new Error(
-                          "A reviewed medicine could not be found. Try a corrected name.",
-                        );
+                      if (!medicine) throw new Error(t.reviewLookupError);
                       return medicine;
                     }),
                   );
                   addMedicines(reviewedMedicines);
-                  setStatus("Reviewed medicines added to your basket.");
+                  setStatus(t.reviewAdded);
                   setScan(null);
                 })
               }
             >
-              Confirm reviewed list
+              {t.confirm}
             </Button>
           </fieldset>
         )}
@@ -952,7 +1055,7 @@ export default function Home() {
           <div className="row" key={item.medicine.medicine_id}>
             <span>{item.medicine.brand}</span>
             <label>
-              Quantity
+              {t.qty}
               <input
                 type="number"
                 min="1"
@@ -976,28 +1079,18 @@ export default function Home() {
                 invalidateTrip();
               }}
             >
-              Remove
+              {t.remove}
             </Button>
-            {item.medicine.rx_required && (
-              <span>Rx: prescription review required at the pharmacy.</span>
-            )}
+            {item.medicine.rx_required && <span>{t.rxBasket}</span>}
           </div>
         ))}
-        {!basket.length && <p>Add medicines to compare a complete trip.</p>}
-        {duplicate && (
-          <p role="alert">
-            Duplicate salt detected. Do not take both without professional
-            advice.
-          </p>
-        )}
+        {!basket.length && <p>{t.emptyBasket}</p>}
+        {duplicate && <p role="alert">{t.duplicates}</p>}
         <Button
           disabled={!basket.length || busy}
           onClick={() =>
             action(async () => {
-              if (basket.length > 50)
-                throw new Error(
-                  "Compare up to 50 different medicines at a time.",
-                );
+              if (basket.length > 50) throw new Error(t.basketLimit);
               const version = ++tripVersion.current;
               const result = await api<{ plans: Plan[] }>(
                 "/v1/basket/optimize",
@@ -1013,15 +1106,11 @@ export default function Home() {
               setPlans(result.plans);
               setActivePlan(0);
               setActiveStore(null);
-              setStatus(
-                result.plans.length
-                  ? "Pharmacy plans are ready below."
-                  : "No pharmacy plans found in this area.",
-              );
+              setStatus(result.plans.length ? t.plansReady : t.noPlans);
             })
           }
         >
-          Find cheapest / nearest / balanced plans
+          {t.findPlans}
         </Button>
         {features.reservations && (
           <Button
@@ -1029,19 +1118,17 @@ export default function Home() {
             onClick={() =>
               action(async () => {
                 if (basket.length !== 1 || !currentPlan?.stores.length)
-                  throw new Error("Select one medicine to reserve.");
+                  throw new Error(t.reserveSingle);
                 const item = basket[0];
                 if (item.medicine.rx_required && !token)
-                  throw new Error("Scan and review a prescription first.");
+                  throw new Error(t.reserveRx);
                 if (
                   !currentPlan.stores[0].items.some(
                     (entry) => entry.medicine_id === item.medicine.medicine_id,
                   )
                 )
-                  throw new Error(
-                    "This pharmacy plan does not include the selected medicine.",
-                  );
-                const contact = window.prompt("Contact number for pickup");
+                  throw new Error(t.reserveMissing);
+                const contact = window.prompt(t.pickupPhone);
                 if (!contact) return;
                 await api("/v1/reservations", {
                   store_id: currentPlan.stores[0].store_id,
@@ -1050,20 +1137,18 @@ export default function Home() {
                   contact,
                   rx_token: token,
                 });
-                setStatus(
-                  "Stock held for 15 minutes. Bring the original prescription.",
-                );
+                setStatus(t.reserveSuccess);
               })
             }
           >
-            Reserve for pickup
+            {t.reserve}
           </Button>
         )}
       </section>
       <section>
         <h2>{t.options}</h2>
         {plans.length > 0 && (
-          <nav className="rail" aria-label="Pharmacy plans">
+          <nav className="rail" aria-label={t.plans}>
             {plans.map((plan, index) => (
               <Button
                 key={plan.plan_id}
@@ -1073,25 +1158,26 @@ export default function Home() {
                   setActiveStore(null);
                 }}
               >
-                {plan.plan_id} · ₹{plan.total}
+                {t[plan.plan_id]} · ₹{plan.total}
               </Button>
             ))}
           </nav>
         )}
         {currentPlan && (
           <p>
-            ₹{currentPlan.total} · {currentPlan.total_distance_km} km
-            straight-line · saves ₹{currentPlan.savings_vs_mrp} vs MRP ·{" "}
+            ₹{currentPlan.total} · {currentPlan.total_distance_km} km (
+            {t.straightLine}) · {t.savings} ₹{currentPlan.savings_vs_mrp} ·{" "}
             {currentPlan.missing.length
-              ? `Missing: ${currentPlan.missing.map((id) => basket.find((item) => item.medicine.medicine_id === id)?.medicine.brand ?? "Medicine").join(", ")}. `
-              : "All items covered. "}
-            Availability is indicative; quantities are confirmed by the shop.
+              ? `${t.missing}: ${currentPlan.missing.map((id) => basket.find((item) => item.medicine.medicine_id === id)?.medicine.brand ?? t.medicine).join(", ")}. `
+              : t.allCovered}
+            {t.indicative}
           </p>
         )}
         <StoreMap
           stores={mappedStores}
           selected={activeStore}
           onSelect={setActiveStore}
+          lang={lang}
         />
         <div className="grid">
           {mappedStores.map((store) => (
@@ -1116,12 +1202,12 @@ export default function Home() {
               </p>
               <p>
                 {store.pharmacist_name
-                  ? `Pharmacist: ${store.pharmacist_name}`
-                  : "Pharmacist details not supplied"}{" "}
-                · {store.verified ? "Verified" : "Unverified"}
+                  ? `${t.pharmacist}: ${store.pharmacist_name}`
+                  : t.noPharmacist}{" "}
+                · {store.verified ? t.verified : t.unverified}
               </p>
               {store.is_open !== null && (
-                <p>{store.is_open ? "Listed as open" : "Listed as closed"}</p>
+                <p>{store.is_open ? t.open : t.closed}</p>
               )}
               {currentPlan?.stores
                 .find((entry) => entry.store_id === store.store_id)
@@ -1130,33 +1216,33 @@ export default function Home() {
                     {basket.find(
                       (entry) =>
                         entry.medicine.medicine_id === item.medicine_id,
-                    )?.medicine.brand ?? "Medicine"}{" "}
+                    )?.medicine.brand ?? t.medicine}{" "}
                     · {item.qty} × ₹{item.price}
                   </p>
                 ))}
               {!!deals.filter((deal) => deal.store_id === store.store_id)
                 .length && (
                 <p>
-                  Active discounts:{" "}
+                  {t.discounts}:{" "}
                   {deals
                     .filter((deal) => deal.store_id === store.store_id)
                     .map((deal) => `${deal.discount_pct}%`)
                     .join(", ")}
                 </p>
               )}
-              {store.phone && <a href={`tel:${store.phone}`}>Call</a>}{" "}
+              {store.phone && <a href={`tel:${store.phone}`}>{t.call}</a>}{" "}
               <a
                 href={`https://www.openstreetmap.org/directions?to=${store.lat},${store.lng}`}
                 target="_blank"
                 rel="noreferrer"
               >
-                Directions ↗
+                {t.directions}
               </a>
             </article>
           ))}
         </div>
         {selectedStore && (
-          <aside className="panel" aria-label="Selected pharmacy details">
+          <aside className="panel" aria-label={t.storeDetails}>
             <h3>{selectedStore.store_name}</h3>
             <p>{selectedStore.address}</p>
             {typeof profile?.hours?.text === "string" && (
@@ -1164,7 +1250,7 @@ export default function Home() {
             )}
             {profileError && <p>{profileError}</p>}
             {selectedStore.phone && (
-              <a href={`tel:${selectedStore.phone}`}>Call pharmacy</a>
+              <a href={`tel:${selectedStore.phone}`}>{t.callPharmacy}</a>
             )}
           </aside>
         )}
@@ -1172,7 +1258,7 @@ export default function Home() {
           <a
             href={`https://wa.me/?text=${encodeURIComponent(`Sasta Dawa plan: ₹${currentPlan.total}, ${currentPlan.total_distance_km} km. Call stores to confirm. ${demo ? "DEMO DATA" : ""}`)}`}
           >
-            Share on WhatsApp
+            {t.share}
           </a>
         )}
         {features.offline && (
@@ -1184,33 +1270,44 @@ export default function Home() {
                 setSaved(plans);
               }}
             >
-              Save price results on this device
+              {t.saveResults}
             </Button>
             <Button
               disabled={!saved.length}
               onClick={() => {
-                tripVersion.current++;
-                setPlans(saved);
-                setActivePlan(0);
-                setActiveStore(null);
-                setStatus("Saved results may be stale. Call to confirm.");
+                setShowSaved(true);
               }}
             >
-              Load saved results
+              {t.loadResults}
             </Button>
             <Button
               onClick={() => {
                 localStorage.removeItem("sasta.plans");
                 setSaved([]);
+                setShowSaved(false);
               }}
             >
-              Delete saved results
+              {t.deleteResults}
             </Button>
+            {showSaved && saved.length > 0 && (
+              <section className="panel" aria-label={t.savedResults}>
+                <h3>{t.savedResults}</h3>
+                <p role="status">{t.savedStale}</p>
+                <ul>
+                  {saved.map((plan) => (
+                    <li key={plan.plan_id}>
+                      {t[plan.plan_id]} · ₹{plan.total} ·{" "}
+                      {plan.total_distance_km} km
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
           </div>
         )}
         {features.tracker && (
           <label>
-            Optional refill reminder date (stored on this device)
+            {t.refill}
             <input
               type="date"
               value={refill}
@@ -1221,17 +1318,16 @@ export default function Home() {
             />
             {currentPlan && (
               <span>
-                Potential savings this trip: ₹{currentPlan.savings_vs_mrp}
+                {t.savings}: ₹{currentPlan.savings_vs_mrp}
               </span>
             )}
           </label>
         )}
       </section>
       <footer>
-        {DISCLAIMER}
+        {t.availabilityDisclaimer}
         <br />
-        No online payments or delivery. Prices and availability come from shop
-        records.
+        {t.noCommerce}
       </footer>
     </main>
   );

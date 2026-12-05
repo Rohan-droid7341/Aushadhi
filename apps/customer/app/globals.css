@@ -306,3 +306,42 @@ h4 {
     padding: 16px;
   }
 }
+
+.map-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+  padding: 16px;
+  border: 1px solid #d9e2d9;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.map-placeholder.compact {
+  min-height: 220px;
+}
+
+.map-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  margin-block: 12px;
+}
+
+.deals-carousel {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px 4px 12px;
+}
+
+.deals-carousel li {
+  display: grid;
+  flex: 0 0 min(240px, 86%);
+  gap: 4px;
+  padding: 12px 16px;
+  border: 1px solid #d9e2d9;
+  border-radius: 12px;
+  background: #fff;
+  scroll-snap-align: start;
+}

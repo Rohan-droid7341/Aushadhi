@@ -121,10 +121,20 @@ export async function nearby(location: Location): Promise<Store[]> {
     .filter((store) => store.distance_km <= location.radius_km)
     .sort((left, right) => left.distance_km - right.distance_km);
 }
-export function ageLabel(timestamp: string, now = Date.now()) {
+export function ageLabel(
+  timestamp: string,
+  now = Date.now(),
+  lang: "en" | "hi" = "en",
+) {
   const time = Date.parse(timestamp);
-  if (!Number.isFinite(time)) return "Update time unavailable";
+  if (!Number.isFinite(time))
+    return lang === "hi" ? "अपडेट का समय उपलब्ध नहीं" : "Update time unavailable";
   const minutes = Math.max(0, Math.floor((now - time) / 60_000));
+  if (lang === "hi") {
+    if (minutes < 1) return "अभी अपडेट हुआ";
+    const elapsed = new Intl.RelativeTimeFormat("hi", { numeric: "always" });
+    return `अपडेट: ${minutes < 60 ? elapsed.format(-minutes, "minutes") : elapsed.format(-Math.floor(minutes / 60), "hours")}`;
+  }
   return minutes < 1
     ? "Updated just now"
     : `Updated ${minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} hr`} ago`;
