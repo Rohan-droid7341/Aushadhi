@@ -9,3 +9,6 @@ supabase/migrations
 *.sql
 *.py
 .venv
+.agents
+services/api/data/raw
+services/api/data_out

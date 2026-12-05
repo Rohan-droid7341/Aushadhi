@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "code-review": {
+      "commit": "f72828b1963140a33111a18bb3c4c64ebac305bc",
+      "computedHash": "0754aabfc90c431bd4c6136283c4f950deaec881673747d2e4ea01c5d6081e39",
+      "skillPath": "skills/engineering/code-review/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "qa-testing-specialist": {
+      "commit": "fd45079ea5864d34083ef97d6f4427950f1f7510",
+      "computedHash": "00dfa2ab70f91bc314c17c42712370de421db193e8ec66db51ae80888e65bd5e",
+      "skillPath": "skills/qa-testing-specialist/SKILL.md",
+      "source": "NaveedTechLab/skills-library",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
